@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de apoio à decisão no monitoramento de culturas agrícolas. A cultura escolhida para o experimento é o **tomateiro**.
 
-O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos) e a geração do dataset sintético de avaliação (Sprint 2).
+O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2) e o agente simbólico (Sprint 3).
 
 ## Escopo experimental e limitações
 
@@ -10,7 +10,7 @@ O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas 
 - Os dados, rótulos e regras serão **sintéticos**, gerados em Python.
 - Nada neste repositório representa recomendação agronômica validada.
 - Os intervalos de validação (por exemplo, umidade do solo entre 0 e 100) são limites técnicos do protótipo, não faixas agronômicas.
-- Nesta etapa **não há** agentes, coordenador, banco de dados, interface web nem integração com LLM.
+- Nesta etapa **não há** agente Bayesiano, agente neuro-simbólico, coordenador, banco de dados, interface web nem integração com LLM.
 
 ## Tecnologias
 
@@ -201,22 +201,54 @@ for case in dataset.cases:
     label = case.expected_class      # somente para avaliação
 ```
 
+## Agente simbólico
+
+O agente simbólico aplica **regras explícitas e determinísticas** a um caso agrícola (`AgriculturalCase`) e retorna as evidências de cada regra ativada, associadas às hipóteses H0 a H4 (mesmo significado das classes do dataset). Ele não calcula probabilidades, não usa aprendizado de máquina nem LLM, e **não está exposto na API** nesta etapa.
+
+> **Atenção:** os limiares são artificiais, definidos para o experimento acadêmico, e não foram validados agronomicamente. O resultado não é diagnóstico agronômico. Uma hipótese com evidência significa apenas que uma regra foi ativada.
+
+| ID da regra | Hipótese | Condição |
+|---|---|---|
+| `RULE_WATER_001` | H1 | `soil_moisture < 30` **E** `days_since_last_irrigation >= 3` |
+| `RULE_THERMAL_001` | H2 | `temperature > 35` |
+| `RULE_NUTRITION_001` | H3 | `nutritional_indicator == "baixo"` |
+| `RULE_BIOTIC_001` | H4 | `insects_observed` **OU** `spots_observed` |
+| `RULE_BASELINE_001` | H0 | nenhuma das quatro regras anteriores foi ativada |
+
+Várias regras podem ser ativadas no mesmo caso. H0 aparece somente sozinha e não afirma que a planta está saudável. Os limiares ficam centralizados em `app/agents/symbolic/thresholds.py`.
+
+```python
+from app.agents.symbolic import SymbolicAgent
+from app.models.case import AgriculturalCase
+
+case = AgriculturalCase(
+    case_id="CASE-001", crop="tomateiro", soil_moisture=25, temperature=38,
+    days_since_last_irrigation=4, nutritional_indicator="normal", insects_observed=True,
+)
+result = SymbolicAgent().analyze(case)
+
+result.hypotheses       # ['H1', 'H2', 'H4']
+result.triggered_rules  # ['RULE_WATER_001', 'RULE_THERMAL_001', 'RULE_BIOTIC_001']
+result.evidences[0]     # rule_id, hypothesis, description e observed_values
+```
+
+Para interpretar o resultado, leia `evidences`: cada item identifica a regra, a hipótese e os valores do caso que justificaram a ativação (`observed_values`). O agente só aceita `AgriculturalCase`; casos do dataset devem passar por `to_input_case()`, que remove `expected_class`. Mais detalhes, formato do resultado e limitações em [docs/agente_simbolico.md](docs/agente_simbolico.md).
+
 ## Testes
 
 ```powershell
 python -m pytest -v
 ```
 
-Os testes cobrem a API (`tests/test_api.py`) e o dataset (`tests/test_dataset.py`).
+Os testes cobrem a API (`tests/test_api.py`), o dataset (`tests/test_dataset.py`) e o agente simbólico (`tests/test_symbolic_agent.py` e, com os 200 casos do dataset, `tests/test_symbolic_agent_dataset.py`).
 
 ## Próximas sprints
 
-Já implementados: fundação da API e validação de casos (Sprint 1) e geração do dataset sintético (Sprint 2).
+Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2) e agente simbólico (Sprint 3).
 
 Ainda **não implementados**:
 
-- Agente simbólico, baseado em regras explícitas (próxima etapa).
-- Agente Bayesiano, baseado em rede Bayesiana.
+- Agente Bayesiano, baseado em rede Bayesiana (próxima etapa).
 - Agente neuro-simbólico, combinando aprendizado de máquina e regras simbólicas.
 - Coordenador que integra os resultados dos agentes e os expõe pela API.
 - Uso de LLM (somente na última fase) para extrair informações de descrições em linguagem natural e explicar resultados já calculados, sem alterar regras, probabilidades ou resultados dos agentes.
