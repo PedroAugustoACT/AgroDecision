@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de apoio à decisão no monitoramento de culturas agrícolas. A cultura escolhida para o experimento é o **tomateiro**.
 
-O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2) e o agente simbólico (Sprint 3), o agente Bayesiano (Sprint 4) e o agente neuro-simbólico (Sprint 5).
+O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2), o agente simbólico (Sprint 3), o agente Bayesiano (Sprint 4), o agente neuro-simbólico (Sprint 5) e a avaliação experimental comparativa dos três agentes (Sprint 6).
 
 ## Escopo experimental e limitações
 
@@ -309,17 +309,33 @@ python -m app.evaluation.neurosymbolic_exploratory
 
 Fórmula, pesos, tratamento de concordância e divergência, diferença em relação a abordagens com redes neurais ou LLM e limitações em [docs/agente_neurosimbolico.md](docs/agente_neurosimbolico.md).
 
+## Avaliação experimental e comparação dos agentes
+
+O módulo `app/evaluation` executa a **avaliação experimental e comparativa** dos três agentes sobre os 200 casos sintéticos usando **validação cruzada estratificada com 5 folds** (semente fixa `42`), sem vazamento de `expected_class` durante o treinamento ou a inferência:
+
+- Em cada fold, a rede Bayesiana é treinada exclusivamente com os 160 casos de treinamento (32 por classe) e os três agentes são avaliados sobre os mesmos 40 casos de avaliação (8 por classe) convertidos em `AgriculturalCase`.
+- O agente simbólico é avaliado tanto em seu formato nativo **multirrótulo** (VP/FP/FN/VN binários por hipótese, micro/macro F1, *hit rate* e *subset accuracy*) quanto por **conversão determinística top-1** (`rule_order`, com análise de sensibilidade para `reverse_rule_order` e desempate uniforme).
+- São gerados métricas gerais (Macro F1 como métrica principal, acurácia, precisão macro, revocação macro e acurácia balanceada), métricas por classe (`H0` a `H4`), matrizes de confusão, análise de erros e divergências, testes estatísticos exploratórios (McNemar exato e bootstrap pareado) e gráficos SVG reproduzíveis.
+
+Para executar a avaliação completa a partir da raiz do projeto:
+
+```powershell
+python -m app.evaluation.runner
+```
+
+Os artefatos tabulares (`.csv`), estruturados (`.json`), relatório (`.md`) e gráficos (`.svg`) são salvos em `data/evaluation/`. A metodologia detalhada, os resultados e as limitações estão em [docs/avaliacao_experimental.md](docs/avaliacao_experimental.md).
+
 ## Testes
 
 ```powershell
 python -m pytest -v
 ```
 
-Os testes cobrem a API (`tests/test_api.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`) e o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`) e o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`).
+Os testes cobrem a API (`tests/test_api.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`), o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`), o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`) e a avaliação experimental (`tests/test_evaluation_cross_validation.py`, `tests/test_evaluation_metrics.py`, `tests/test_evaluation_symbolic_top1.py` e `tests/test_evaluation_runner.py`).
 
 ## Próximas sprints
 
-Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2), agente simbólico (Sprint 3), agente Bayesiano (Sprint 4) e agente neuro-simbólico, como integração híbrida dos dois anteriores (Sprint 5).
+Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2), agente simbólico (Sprint 3), agente Bayesiano (Sprint 4), agente neuro-simbólico como integração híbrida dos dois anteriores (Sprint 5) e avaliação experimental comparativa dos agentes (Sprint 6).
 
 Ainda **não implementados**:
 

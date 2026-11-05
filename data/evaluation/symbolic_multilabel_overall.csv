@@ -1,0 +1,13 @@
+metric,pooled,fold_mean,fold_std
+micro_precision,0.641026,0.638994,0.047511
+micro_recall,0.75,0.75,0.10155
+micro_f1,0.691244,0.689308,0.070341
+macro_precision,0.691807,0.70504,0.045855
+macro_recall,0.75,0.75,0.10155
+macro_f1,0.701388,0.698971,0.079924
+subset_accuracy,0.605,0.605,0.044721
+hit_rate,0.75,0.75,0.10155
+hamming_loss,0.134,0.134,0.025593
+mean_set_size,1.17,1.17,0.087321
+multiple_hypotheses_rate,0.15,0.15,0.079057
+expected_accuracy_uniform_tie,0.674167,0.674167,0.066236

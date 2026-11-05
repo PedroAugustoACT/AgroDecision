@@ -1,0 +1,16 @@
+agent,metric,pooled,fold_mean,fold_std
+symbolic_top1,accuracy,0.72,0.72,0.103682
+symbolic_top1,macro_precision,0.763868,0.777837,0.067259
+symbolic_top1,macro_recall,0.72,0.72,0.103682
+symbolic_top1,macro_f1,0.727716,0.721547,0.102059
+symbolic_top1,balanced_accuracy,0.72,0.72,0.103682
+bayesian,accuracy,0.655,0.655,0.062249
+bayesian,macro_precision,0.683695,0.730893,0.054395
+bayesian,macro_recall,0.655,0.655,0.062249
+bayesian,macro_f1,0.660957,0.655948,0.055338
+bayesian,balanced_accuracy,0.655,0.655,0.062249
+neurosymbolic,accuracy,0.665,0.665,0.065192
+neurosymbolic,macro_precision,0.703089,0.745023,0.050242
+neurosymbolic,macro_recall,0.665,0.665,0.065192
+neurosymbolic,macro_f1,0.672023,0.668144,0.058715
+neurosymbolic,balanced_accuracy,0.665,0.665,0.065192

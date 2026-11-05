@@ -1,0 +1,1670 @@
+{
+  "notice": "AVALIAÇÃO EXPERIMENTAL E EXPLORATÓRIA sobre dataset sintético. Os resultados descrevem o reconhecimento dos padrões do gerador e não demonstram desempenho em lavouras reais nem constituem diagnóstico agronômico.",
+  "metadata": {
+    "evaluation": "validacao_cruzada_estratificada",
+    "seed": 42,
+    "n_splits": 5,
+    "n_cases": 200,
+    "class_order": [
+      "H0",
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "primary_metric": "macro_f1",
+    "std_definition": "desvio-padrão amostral (n-1) entre os folds; descritivo",
+    "zero_division": "0",
+    "confidence_definition": "Confiança = probabilidade (Bayesiano) ou pontuação final (neuro-simbólico) atribuída à hipótese mais provável; margem = diferença entre a primeira e a segunda hipótese. Não são probabilidades calibradas.",
+    "dataset": {
+      "file": "tomato_cases.json",
+      "sha256": "90269fcbbb07a77dc6d4708369826ea613d332ff24c8dcc13a033681685779e9",
+      "dataset_name": "tomato_cases",
+      "version": "1.0",
+      "seed": 42,
+      "total_cases": 200,
+      "cases_per_class": 40,
+      "crop": "tomateiro",
+      "synthetic": true,
+      "disclaimer": "Dados artificiais gerados em Python. Rótulos e regras de geração não foram validados agronomicamente; não constituem diagnóstico nem recomendação."
+    },
+    "agent_versions": {
+      "symbolic": "1.0.0",
+      "bayesian": "1.0.0",
+      "neurosymbolic": "1.0.0"
+    },
+    "neurosymbolic_config": {
+      "symbolic_weight": 0.3,
+      "baseline_factor": 0.5,
+      "tie_margin": 0.1,
+      "rule_relevance": {},
+      "origin": "valores padrão da Sprint 5; não ajustados com dados de avaliação"
+    },
+    "symbolic_top1_strategy": "rule_order",
+    "environment": {
+      "python": "3.12.0",
+      "pgmpy": "1.1.2"
+    }
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 160,
+      "n_test": 40,
+      "train_class_counts": {
+        "H0": 32,
+        "H1": 32,
+        "H2": 32,
+        "H3": 32,
+        "H4": 32
+      },
+      "test_class_counts": {
+        "H0": 8,
+        "H1": 8,
+        "H2": 8,
+        "H3": 8,
+        "H4": 8
+      }
+    },
+    {
+      "fold": 2,
+      "n_train": 160,
+      "n_test": 40,
+      "train_class_counts": {
+        "H0": 32,
+        "H1": 32,
+        "H2": 32,
+        "H3": 32,
+        "H4": 32
+      },
+      "test_class_counts": {
+        "H0": 8,
+        "H1": 8,
+        "H2": 8,
+        "H3": 8,
+        "H4": 8
+      }
+    },
+    {
+      "fold": 3,
+      "n_train": 160,
+      "n_test": 40,
+      "train_class_counts": {
+        "H0": 32,
+        "H1": 32,
+        "H2": 32,
+        "H3": 32,
+        "H4": 32
+      },
+      "test_class_counts": {
+        "H0": 8,
+        "H1": 8,
+        "H2": 8,
+        "H3": 8,
+        "H4": 8
+      }
+    },
+    {
+      "fold": 4,
+      "n_train": 160,
+      "n_test": 40,
+      "train_class_counts": {
+        "H0": 32,
+        "H1": 32,
+        "H2": 32,
+        "H3": 32,
+        "H4": 32
+      },
+      "test_class_counts": {
+        "H0": 8,
+        "H1": 8,
+        "H2": 8,
+        "H3": 8,
+        "H4": 8
+      }
+    },
+    {
+      "fold": 5,
+      "n_train": 160,
+      "n_test": 40,
+      "train_class_counts": {
+        "H0": 32,
+        "H1": 32,
+        "H2": 32,
+        "H3": 32,
+        "H4": 32
+      },
+      "test_class_counts": {
+        "H0": 8,
+        "H1": 8,
+        "H2": 8,
+        "H3": 8,
+        "H4": 8
+      }
+    }
+  ],
+  "agents": {
+    "symbolic_top1": {
+      "display_name": "Simbólico (top-1)",
+      "overall": {
+        "accuracy": {
+          "pooled": 0.72,
+          "fold_mean": 0.72,
+          "fold_std": 0.103682
+        },
+        "macro_precision": {
+          "pooled": 0.763868,
+          "fold_mean": 0.777837,
+          "fold_std": 0.067259
+        },
+        "macro_recall": {
+          "pooled": 0.72,
+          "fold_mean": 0.72,
+          "fold_std": 0.103682
+        },
+        "macro_f1": {
+          "pooled": 0.727716,
+          "fold_mean": 0.721547,
+          "fold_std": 0.102059
+        },
+        "balanced_accuracy": {
+          "pooled": 0.72,
+          "fold_mean": 0.72,
+          "fold_std": 0.103682
+        }
+      },
+      "per_class": {
+        "H0": {
+          "precision": 0.515152,
+          "recall": 0.85,
+          "f1": 0.641509,
+          "support": 40,
+          "f1_fold_mean": 0.646593,
+          "f1_fold_std": 0.074031
+        },
+        "H1": {
+          "precision": 0.90625,
+          "recall": 0.725,
+          "f1": 0.805556,
+          "support": 40,
+          "f1_fold_mean": 0.795458,
+          "f1_fold_std": 0.163134
+        },
+        "H2": {
+          "precision": 0.866667,
+          "recall": 0.65,
+          "f1": 0.742857,
+          "support": 40,
+          "f1_fold_mean": 0.728162,
+          "f1_fold_std": 0.185117
+        },
+        "H3": {
+          "precision": 0.702703,
+          "recall": 0.65,
+          "f1": 0.675325,
+          "support": 40,
+          "f1_fold_mean": 0.674524,
+          "f1_fold_std": 0.163576
+        },
+        "H4": {
+          "precision": 0.828571,
+          "recall": 0.725,
+          "f1": 0.773333,
+          "support": 40,
+          "f1_fold_mean": 0.762996,
+          "f1_fold_std": 0.09761
+        }
+      },
+      "confusion_matrix": [
+        [
+          34,
+          0,
+          0,
+          3,
+          3
+        ],
+        [
+          7,
+          29,
+          0,
+          1,
+          3
+        ],
+        [
+          9,
+          2,
+          26,
+          3,
+          0
+        ],
+        [
+          12,
+          0,
+          2,
+          26,
+          0
+        ],
+        [
+          4,
+          1,
+          2,
+          4,
+          29
+        ]
+      ],
+      "by_fold": [
+        {
+          "fold": 1,
+          "n_cases": 40,
+          "accuracy": 0.65,
+          "macro_precision": 0.758974,
+          "macro_recall": 0.65,
+          "macro_f1": 0.664322,
+          "balanced_accuracy": 0.65
+        },
+        {
+          "fold": 2,
+          "n_cases": 40,
+          "accuracy": 0.6,
+          "macro_precision": 0.69402,
+          "macro_recall": 0.6,
+          "macro_f1": 0.605498,
+          "balanced_accuracy": 0.6
+        },
+        {
+          "fold": 3,
+          "n_cases": 40,
+          "accuracy": 0.8,
+          "macro_precision": 0.838889,
+          "macro_recall": 0.8,
+          "macro_f1": 0.805658,
+          "balanced_accuracy": 0.8
+        },
+        {
+          "fold": 4,
+          "n_cases": 40,
+          "accuracy": 0.85,
+          "macro_precision": 0.853968,
+          "macro_recall": 0.85,
+          "macro_f1": 0.849412,
+          "balanced_accuracy": 0.85
+        },
+        {
+          "fold": 5,
+          "n_cases": 40,
+          "accuracy": 0.7,
+          "macro_precision": 0.743333,
+          "macro_recall": 0.7,
+          "macro_f1": 0.682842,
+          "balanced_accuracy": 0.7
+        }
+      ]
+    },
+    "bayesian": {
+      "display_name": "Bayesiano",
+      "overall": {
+        "accuracy": {
+          "pooled": 0.655,
+          "fold_mean": 0.655,
+          "fold_std": 0.062249
+        },
+        "macro_precision": {
+          "pooled": 0.683695,
+          "fold_mean": 0.730893,
+          "fold_std": 0.054395
+        },
+        "macro_recall": {
+          "pooled": 0.655,
+          "fold_mean": 0.655,
+          "fold_std": 0.062249
+        },
+        "macro_f1": {
+          "pooled": 0.660957,
+          "fold_mean": 0.655948,
+          "fold_std": 0.055338
+        },
+        "balanced_accuracy": {
+          "pooled": 0.655,
+          "fold_mean": 0.655,
+          "fold_std": 0.062249
+        }
+      },
+      "per_class": {
+        "H0": {
+          "precision": 0.482759,
+          "recall": 0.7,
+          "f1": 0.571429,
+          "support": 40,
+          "f1_fold_mean": 0.559812,
+          "f1_fold_std": 0.085514
+        },
+        "H1": {
+          "precision": 0.787879,
+          "recall": 0.65,
+          "f1": 0.712329,
+          "support": 40,
+          "f1_fold_mean": 0.707563,
+          "f1_fold_std": 0.068027
+        },
+        "H2": {
+          "precision": 0.833333,
+          "recall": 0.625,
+          "f1": 0.714286,
+          "support": 40,
+          "f1_fold_mean": 0.698824,
+          "f1_fold_std": 0.16122
+        },
+        "H3": {
+          "precision": 0.631579,
+          "recall": 0.6,
+          "f1": 0.615385,
+          "support": 40,
+          "f1_fold_mean": 0.623834,
+          "f1_fold_std": 0.049713
+        },
+        "H4": {
+          "precision": 0.682927,
+          "recall": 0.7,
+          "f1": 0.691358,
+          "support": 40,
+          "f1_fold_mean": 0.689708,
+          "f1_fold_std": 0.12994
+        }
+      },
+      "confusion_matrix": [
+        [
+          28,
+          4,
+          2,
+          3,
+          3
+        ],
+        [
+          6,
+          26,
+          0,
+          2,
+          6
+        ],
+        [
+          9,
+          1,
+          25,
+          4,
+          1
+        ],
+        [
+          12,
+          0,
+          1,
+          24,
+          3
+        ],
+        [
+          3,
+          2,
+          2,
+          5,
+          28
+        ]
+      ],
+      "by_fold": [
+        {
+          "fold": 1,
+          "n_cases": 40,
+          "accuracy": 0.6,
+          "macro_precision": 0.719481,
+          "macro_recall": 0.6,
+          "macro_f1": 0.614354,
+          "balanced_accuracy": 0.6
+        },
+        {
+          "fold": 2,
+          "n_cases": 40,
+          "accuracy": 0.6,
+          "macro_precision": 0.69402,
+          "macro_recall": 0.6,
+          "macro_f1": 0.605498,
+          "balanced_accuracy": 0.6
+        },
+        {
+          "fold": 3,
+          "n_cases": 40,
+          "accuracy": 0.65,
+          "macro_precision": 0.702381,
+          "macro_recall": 0.65,
+          "macro_f1": 0.651111,
+          "balanced_accuracy": 0.65
+        },
+        {
+          "fold": 4,
+          "n_cases": 40,
+          "accuracy": 0.675,
+          "macro_precision": 0.711919,
+          "macro_recall": 0.675,
+          "macro_f1": 0.664031,
+          "balanced_accuracy": 0.675
+        },
+        {
+          "fold": 5,
+          "n_cases": 40,
+          "accuracy": 0.75,
+          "macro_precision": 0.826667,
+          "macro_recall": 0.75,
+          "macro_f1": 0.744747,
+          "balanced_accuracy": 0.75
+        }
+      ],
+      "confidence": {
+        "mean_confidence": 0.703151,
+        "mean_confidence_when_correct": 0.754876,
+        "mean_confidence_when_wrong": 0.604949,
+        "mean_margin": 0.53612,
+        "mean_probability_of_expected_class": 0.551139
+      }
+    },
+    "neurosymbolic": {
+      "display_name": "Neuro-simbólico",
+      "overall": {
+        "accuracy": {
+          "pooled": 0.665,
+          "fold_mean": 0.665,
+          "fold_std": 0.065192
+        },
+        "macro_precision": {
+          "pooled": 0.703089,
+          "fold_mean": 0.745023,
+          "fold_std": 0.050242
+        },
+        "macro_recall": {
+          "pooled": 0.665,
+          "fold_mean": 0.665,
+          "fold_std": 0.065192
+        },
+        "macro_f1": {
+          "pooled": 0.672023,
+          "fold_mean": 0.668144,
+          "fold_std": 0.058715
+        },
+        "balanced_accuracy": {
+          "pooled": 0.665,
+          "fold_mean": 0.665,
+          "fold_std": 0.065192
+        }
+      },
+      "per_class": {
+        "H0": {
+          "precision": 0.483871,
+          "recall": 0.75,
+          "f1": 0.588235,
+          "support": 40,
+          "f1_fold_mean": 0.584113,
+          "f1_fold_std": 0.078945
+        },
+        "H1": {
+          "precision": 0.866667,
+          "recall": 0.65,
+          "f1": 0.742857,
+          "support": 40,
+          "f1_fold_mean": 0.739048,
+          "f1_fold_std": 0.111188
+        },
+        "H2": {
+          "precision": 0.833333,
+          "recall": 0.625,
+          "f1": 0.714286,
+          "support": 40,
+          "f1_fold_mean": 0.698824,
+          "f1_fold_std": 0.16122
+        },
+        "H3": {
+          "precision": 0.648649,
+          "recall": 0.6,
+          "f1": 0.623377,
+          "support": 40,
+          "f1_fold_mean": 0.629029,
+          "f1_fold_std": 0.039854
+        },
+        "H4": {
+          "precision": 0.682927,
+          "recall": 0.7,
+          "f1": 0.691358,
+          "support": 40,
+          "f1_fold_mean": 0.689708,
+          "f1_fold_std": 0.12994
+        }
+      },
+      "confusion_matrix": [
+        [
+          30,
+          2,
+          2,
+          3,
+          3
+        ],
+        [
+          7,
+          26,
+          0,
+          1,
+          6
+        ],
+        [
+          9,
+          1,
+          25,
+          4,
+          1
+        ],
+        [
+          12,
+          0,
+          1,
+          24,
+          3
+        ],
+        [
+          4,
+          1,
+          2,
+          5,
+          28
+        ]
+      ],
+      "by_fold": [
+        {
+          "fold": 1,
+          "n_cases": 40,
+          "accuracy": 0.6,
+          "macro_precision": 0.718498,
+          "macro_recall": 0.6,
+          "macro_f1": 0.614286,
+          "balanced_accuracy": 0.6
+        },
+        {
+          "fold": 2,
+          "n_cases": 40,
+          "accuracy": 0.6,
+          "macro_precision": 0.69402,
+          "macro_recall": 0.6,
+          "macro_f1": 0.605498,
+          "balanced_accuracy": 0.6
+        },
+        {
+          "fold": 3,
+          "n_cases": 40,
+          "accuracy": 0.675,
+          "macro_precision": 0.735281,
+          "macro_recall": 0.675,
+          "macro_f1": 0.67584,
+          "balanced_accuracy": 0.675
+        },
+        {
+          "fold": 4,
+          "n_cases": 40,
+          "accuracy": 0.7,
+          "macro_precision": 0.750649,
+          "macro_recall": 0.7,
+          "macro_f1": 0.700351,
+          "balanced_accuracy": 0.7
+        },
+        {
+          "fold": 5,
+          "n_cases": 40,
+          "accuracy": 0.75,
+          "macro_precision": 0.826667,
+          "macro_recall": 0.75,
+          "macro_f1": 0.744747,
+          "balanced_accuracy": 0.75
+        }
+      ],
+      "confidence": {
+        "mean_confidence": 0.740925,
+        "mean_confidence_when_correct": 0.789247,
+        "mean_confidence_when_wrong": 0.645003,
+        "mean_margin": 0.587682,
+        "mean_probability_of_expected_class": 0.58041
+      }
+    }
+  },
+  "symbolic_multilabel": {
+    "description": "Cada hipótese é uma classe binária independente: VP = esperada identificada; FP = não esperada identificada; FN = esperada não identificada; VN = não esperada não identificada.",
+    "per_hypothesis": {
+      "H0": {
+        "tp": 34,
+        "fp": 32,
+        "fn": 6,
+        "tn": 128,
+        "precision": 0.515152,
+        "recall": 0.85,
+        "f1": 0.641509,
+        "specificity": 0.8
+      },
+      "H1": {
+        "tp": 29,
+        "fp": 3,
+        "fn": 11,
+        "tn": 157,
+        "precision": 0.90625,
+        "recall": 0.725,
+        "f1": 0.805556,
+        "specificity": 0.98125
+      },
+      "H2": {
+        "tp": 27,
+        "fp": 4,
+        "fn": 13,
+        "tn": 156,
+        "precision": 0.870968,
+        "recall": 0.675,
+        "f1": 0.760563,
+        "specificity": 0.975
+      },
+      "H3": {
+        "tp": 27,
+        "fp": 15,
+        "fn": 13,
+        "tn": 145,
+        "precision": 0.642857,
+        "recall": 0.675,
+        "f1": 0.658537,
+        "specificity": 0.90625
+      },
+      "H4": {
+        "tp": 33,
+        "fp": 30,
+        "fn": 7,
+        "tn": 130,
+        "precision": 0.52381,
+        "recall": 0.825,
+        "f1": 0.640777,
+        "specificity": 0.8125
+      }
+    },
+    "overall": {
+      "micro_precision": {
+        "pooled": 0.641026,
+        "fold_mean": 0.638994,
+        "fold_std": 0.047511
+      },
+      "micro_recall": {
+        "pooled": 0.75,
+        "fold_mean": 0.75,
+        "fold_std": 0.10155
+      },
+      "micro_f1": {
+        "pooled": 0.691244,
+        "fold_mean": 0.689308,
+        "fold_std": 0.070341
+      },
+      "macro_precision": {
+        "pooled": 0.691807,
+        "fold_mean": 0.70504,
+        "fold_std": 0.045855
+      },
+      "macro_recall": {
+        "pooled": 0.75,
+        "fold_mean": 0.75,
+        "fold_std": 0.10155
+      },
+      "macro_f1": {
+        "pooled": 0.701388,
+        "fold_mean": 0.698971,
+        "fold_std": 0.079924
+      },
+      "subset_accuracy": {
+        "pooled": 0.605,
+        "fold_mean": 0.605,
+        "fold_std": 0.044721
+      },
+      "hit_rate": {
+        "pooled": 0.75,
+        "fold_mean": 0.75,
+        "fold_std": 0.10155
+      },
+      "hamming_loss": {
+        "pooled": 0.134,
+        "fold_mean": 0.134,
+        "fold_std": 0.025593
+      },
+      "mean_set_size": {
+        "pooled": 1.17,
+        "fold_mean": 1.17,
+        "fold_std": 0.087321
+      },
+      "multiple_hypotheses_rate": {
+        "pooled": 0.15,
+        "fold_mean": 0.15,
+        "fold_std": 0.079057
+      },
+      "expected_accuracy_uniform_tie": {
+        "pooled": 0.674167,
+        "fold_mean": 0.674167,
+        "fold_std": 0.066236
+      }
+    }
+  },
+  "symbolic_top1_sensitivity": {
+    "primary_strategy": "rule_order",
+    "primary_strategy_description": "primeira regra de estresse ativada na ordem de ALL_RULES (H1 > H2 > H3 > H4); H0 se só a baseline foi ativada. É um critério de desempate, não uma prioridade definida pela especificação.",
+    "rule_order": {
+      "accuracy": 0.72,
+      "macro_precision": 0.763868,
+      "macro_recall": 0.72,
+      "macro_f1": 0.727716,
+      "balanced_accuracy": 0.72
+    },
+    "reverse_rule_order": {
+      "accuracy": 0.625,
+      "macro_precision": 0.698277,
+      "macro_recall": 0.625,
+      "macro_f1": 0.620682,
+      "balanced_accuracy": 0.625
+    },
+    "expected_accuracy_uniform_tie": 0.674167,
+    "hit_rate_expected_in_set": 0.75,
+    "cases_with_multiple_hypotheses": 30,
+    "note": "A diferença entre as estratégias mostra quanto o top-1 simbólico depende da convenção de desempate adotada."
+  },
+  "statistical_tests": {
+    "note": "Testes exploratórios. McNemar exato compara apenas a taxa de acerto (acurácia) em predições pareadas dos mesmos 200 casos; o bootstrap pareado descreve a incerteza da diferença de Macro F1 por reamostragem dos casos. Nenhum dos dois considera a variabilidade do treinamento por fold nem a dependência entre folds (treinos sobrepostos), e três comparações foram feitas (p ajustado por Bonferroni). Um p-valor pequeno ou um intervalo que exclui 0 seriam apenas indícios dentro do dataset sintético, nunca prova de superioridade geral.",
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 42,
+    "comparisons": [
+      {
+        "agent_a": "neurosymbolic",
+        "agent_b": "bayesian",
+        "mcnemar_only_a_correct": 2,
+        "mcnemar_only_b_correct": 0,
+        "mcnemar_discordant": 2,
+        "mcnemar_p_value": 0.5,
+        "mcnemar_p_value_bonferroni": 1.0,
+        "macro_f1_difference_a_minus_b": 0.011065,
+        "macro_f1_difference_ci95_low": 0.000247,
+        "macro_f1_difference_ci95_high": 0.025322
+      },
+      {
+        "agent_a": "neurosymbolic",
+        "agent_b": "symbolic_top1",
+        "mcnemar_only_a_correct": 2,
+        "mcnemar_only_b_correct": 13,
+        "mcnemar_discordant": 15,
+        "mcnemar_p_value": 0.007385,
+        "mcnemar_p_value_bonferroni": 0.022156,
+        "macro_f1_difference_a_minus_b": -0.055693,
+        "macro_f1_difference_ci95_low": -0.096045,
+        "macro_f1_difference_ci95_high": -0.018152
+      },
+      {
+        "agent_a": "bayesian",
+        "agent_b": "symbolic_top1",
+        "mcnemar_only_a_correct": 2,
+        "mcnemar_only_b_correct": 15,
+        "mcnemar_discordant": 17,
+        "mcnemar_p_value": 0.00235,
+        "mcnemar_p_value_bonferroni": 0.00705,
+        "macro_f1_difference_a_minus_b": -0.066759,
+        "macro_f1_difference_ci95_low": -0.109393,
+        "macro_f1_difference_ci95_high": -0.02687
+      }
+    ]
+  },
+  "error_analysis": {
+    "misclassified_counts": {
+      "symbolic_top1": 56,
+      "bayesian": 69,
+      "neurosymbolic": 67
+    },
+    "misclassified_case_ids": {
+      "symbolic_top1": [
+        "CASE-0011",
+        "CASE-0013",
+        "CASE-0014",
+        "CASE-0017",
+        "CASE-0018",
+        "CASE-0020",
+        "CASE-0023",
+        "CASE-0027",
+        "CASE-0029",
+        "CASE-0034",
+        "CASE-0039",
+        "CASE-0044",
+        "CASE-0046",
+        "CASE-0048",
+        "CASE-0050",
+        "CASE-0058",
+        "CASE-0062",
+        "CASE-0066",
+        "CASE-0068",
+        "CASE-0070",
+        "CASE-0071",
+        "CASE-0073",
+        "CASE-0078",
+        "CASE-0082",
+        "CASE-0085",
+        "CASE-0086",
+        "CASE-0093",
+        "CASE-0094",
+        "CASE-0095",
+        "CASE-0102",
+        "CASE-0103",
+        "CASE-0104",
+        "CASE-0105",
+        "CASE-0108",
+        "CASE-0110",
+        "CASE-0111",
+        "CASE-0116",
+        "CASE-0119",
+        "CASE-0120",
+        "CASE-0123",
+        "CASE-0130",
+        "CASE-0133",
+        "CASE-0135",
+        "CASE-0137",
+        "CASE-0145",
+        "CASE-0147",
+        "CASE-0156",
+        "CASE-0160",
+        "CASE-0164",
+        "CASE-0171",
+        "CASE-0176",
+        "CASE-0179",
+        "CASE-0182",
+        "CASE-0184",
+        "CASE-0189",
+        "CASE-0193"
+      ],
+      "bayesian": [
+        "CASE-0009",
+        "CASE-0011",
+        "CASE-0013",
+        "CASE-0017",
+        "CASE-0018",
+        "CASE-0019",
+        "CASE-0020",
+        "CASE-0023",
+        "CASE-0027",
+        "CASE-0029",
+        "CASE-0034",
+        "CASE-0035",
+        "CASE-0039",
+        "CASE-0041",
+        "CASE-0043",
+        "CASE-0044",
+        "CASE-0046",
+        "CASE-0048",
+        "CASE-0050",
+        "CASE-0056",
+        "CASE-0058",
+        "CASE-0062",
+        "CASE-0066",
+        "CASE-0068",
+        "CASE-0070",
+        "CASE-0071",
+        "CASE-0073",
+        "CASE-0078",
+        "CASE-0082",
+        "CASE-0085",
+        "CASE-0086",
+        "CASE-0090",
+        "CASE-0093",
+        "CASE-0094",
+        "CASE-0102",
+        "CASE-0103",
+        "CASE-0104",
+        "CASE-0105",
+        "CASE-0106",
+        "CASE-0108",
+        "CASE-0110",
+        "CASE-0111",
+        "CASE-0116",
+        "CASE-0119",
+        "CASE-0120",
+        "CASE-0123",
+        "CASE-0129",
+        "CASE-0130",
+        "CASE-0133",
+        "CASE-0135",
+        "CASE-0136",
+        "CASE-0137",
+        "CASE-0141",
+        "CASE-0145",
+        "CASE-0147",
+        "CASE-0151",
+        "CASE-0156",
+        "CASE-0160",
+        "CASE-0164",
+        "CASE-0168",
+        "CASE-0171",
+        "CASE-0176",
+        "CASE-0179",
+        "CASE-0182",
+        "CASE-0183",
+        "CASE-0184",
+        "CASE-0187",
+        "CASE-0189",
+        "CASE-0193"
+      ],
+      "neurosymbolic": [
+        "CASE-0009",
+        "CASE-0011",
+        "CASE-0013",
+        "CASE-0017",
+        "CASE-0018",
+        "CASE-0019",
+        "CASE-0020",
+        "CASE-0023",
+        "CASE-0027",
+        "CASE-0029",
+        "CASE-0034",
+        "CASE-0039",
+        "CASE-0041",
+        "CASE-0043",
+        "CASE-0044",
+        "CASE-0046",
+        "CASE-0048",
+        "CASE-0050",
+        "CASE-0056",
+        "CASE-0058",
+        "CASE-0062",
+        "CASE-0066",
+        "CASE-0068",
+        "CASE-0070",
+        "CASE-0071",
+        "CASE-0073",
+        "CASE-0078",
+        "CASE-0082",
+        "CASE-0085",
+        "CASE-0086",
+        "CASE-0090",
+        "CASE-0093",
+        "CASE-0094",
+        "CASE-0102",
+        "CASE-0103",
+        "CASE-0104",
+        "CASE-0105",
+        "CASE-0106",
+        "CASE-0108",
+        "CASE-0110",
+        "CASE-0111",
+        "CASE-0116",
+        "CASE-0119",
+        "CASE-0120",
+        "CASE-0123",
+        "CASE-0129",
+        "CASE-0130",
+        "CASE-0133",
+        "CASE-0135",
+        "CASE-0136",
+        "CASE-0137",
+        "CASE-0141",
+        "CASE-0145",
+        "CASE-0147",
+        "CASE-0151",
+        "CASE-0156",
+        "CASE-0160",
+        "CASE-0164",
+        "CASE-0171",
+        "CASE-0176",
+        "CASE-0179",
+        "CASE-0182",
+        "CASE-0183",
+        "CASE-0184",
+        "CASE-0187",
+        "CASE-0189",
+        "CASE-0193"
+      ]
+    },
+    "confusion_pairs": {
+      "symbolic_top1": [
+        {
+          "true": "H3",
+          "predicted": "H0",
+          "count": 12
+        },
+        {
+          "true": "H2",
+          "predicted": "H0",
+          "count": 9
+        },
+        {
+          "true": "H1",
+          "predicted": "H0",
+          "count": 7
+        },
+        {
+          "true": "H4",
+          "predicted": "H0",
+          "count": 4
+        },
+        {
+          "true": "H4",
+          "predicted": "H3",
+          "count": 4
+        },
+        {
+          "true": "H0",
+          "predicted": "H3",
+          "count": 3
+        },
+        {
+          "true": "H0",
+          "predicted": "H4",
+          "count": 3
+        },
+        {
+          "true": "H1",
+          "predicted": "H4",
+          "count": 3
+        },
+        {
+          "true": "H2",
+          "predicted": "H3",
+          "count": 3
+        },
+        {
+          "true": "H2",
+          "predicted": "H1",
+          "count": 2
+        },
+        {
+          "true": "H3",
+          "predicted": "H2",
+          "count": 2
+        },
+        {
+          "true": "H4",
+          "predicted": "H2",
+          "count": 2
+        },
+        {
+          "true": "H1",
+          "predicted": "H3",
+          "count": 1
+        },
+        {
+          "true": "H4",
+          "predicted": "H1",
+          "count": 1
+        }
+      ],
+      "bayesian": [
+        {
+          "true": "H3",
+          "predicted": "H0",
+          "count": 12
+        },
+        {
+          "true": "H2",
+          "predicted": "H0",
+          "count": 9
+        },
+        {
+          "true": "H1",
+          "predicted": "H0",
+          "count": 6
+        },
+        {
+          "true": "H1",
+          "predicted": "H4",
+          "count": 6
+        },
+        {
+          "true": "H4",
+          "predicted": "H3",
+          "count": 5
+        },
+        {
+          "true": "H0",
+          "predicted": "H1",
+          "count": 4
+        },
+        {
+          "true": "H2",
+          "predicted": "H3",
+          "count": 4
+        },
+        {
+          "true": "H0",
+          "predicted": "H3",
+          "count": 3
+        },
+        {
+          "true": "H0",
+          "predicted": "H4",
+          "count": 3
+        },
+        {
+          "true": "H3",
+          "predicted": "H4",
+          "count": 3
+        },
+        {
+          "true": "H4",
+          "predicted": "H0",
+          "count": 3
+        },
+        {
+          "true": "H0",
+          "predicted": "H2",
+          "count": 2
+        },
+        {
+          "true": "H1",
+          "predicted": "H3",
+          "count": 2
+        },
+        {
+          "true": "H4",
+          "predicted": "H1",
+          "count": 2
+        },
+        {
+          "true": "H4",
+          "predicted": "H2",
+          "count": 2
+        },
+        {
+          "true": "H2",
+          "predicted": "H1",
+          "count": 1
+        },
+        {
+          "true": "H2",
+          "predicted": "H4",
+          "count": 1
+        },
+        {
+          "true": "H3",
+          "predicted": "H2",
+          "count": 1
+        }
+      ],
+      "neurosymbolic": [
+        {
+          "true": "H3",
+          "predicted": "H0",
+          "count": 12
+        },
+        {
+          "true": "H2",
+          "predicted": "H0",
+          "count": 9
+        },
+        {
+          "true": "H1",
+          "predicted": "H0",
+          "count": 7
+        },
+        {
+          "true": "H1",
+          "predicted": "H4",
+          "count": 6
+        },
+        {
+          "true": "H4",
+          "predicted": "H3",
+          "count": 5
+        },
+        {
+          "true": "H2",
+          "predicted": "H3",
+          "count": 4
+        },
+        {
+          "true": "H4",
+          "predicted": "H0",
+          "count": 4
+        },
+        {
+          "true": "H0",
+          "predicted": "H3",
+          "count": 3
+        },
+        {
+          "true": "H0",
+          "predicted": "H4",
+          "count": 3
+        },
+        {
+          "true": "H3",
+          "predicted": "H4",
+          "count": 3
+        },
+        {
+          "true": "H0",
+          "predicted": "H1",
+          "count": 2
+        },
+        {
+          "true": "H0",
+          "predicted": "H2",
+          "count": 2
+        },
+        {
+          "true": "H4",
+          "predicted": "H2",
+          "count": 2
+        },
+        {
+          "true": "H1",
+          "predicted": "H3",
+          "count": 1
+        },
+        {
+          "true": "H2",
+          "predicted": "H1",
+          "count": 1
+        },
+        {
+          "true": "H2",
+          "predicted": "H4",
+          "count": 1
+        },
+        {
+          "true": "H3",
+          "predicted": "H2",
+          "count": 1
+        },
+        {
+          "true": "H4",
+          "predicted": "H1",
+          "count": 1
+        }
+      ]
+    },
+    "top1_disagreement": {
+      "all_three_agree": 181,
+      "disagree": 19,
+      "disagreement_case_ids": [
+        "CASE-0009",
+        "CASE-0014",
+        "CASE-0019",
+        "CASE-0035",
+        "CASE-0041",
+        "CASE-0043",
+        "CASE-0056",
+        "CASE-0070",
+        "CASE-0090",
+        "CASE-0095",
+        "CASE-0106",
+        "CASE-0123",
+        "CASE-0129",
+        "CASE-0136",
+        "CASE-0141",
+        "CASE-0151",
+        "CASE-0168",
+        "CASE-0183",
+        "CASE-0187"
+      ],
+      "pairwise_disagreements": {
+        "symbolic_top1__bayesian": 19,
+        "symbolic_top1__neurosymbolic": 15,
+        "bayesian__neurosymbolic": 4
+      }
+    },
+    "neurosymbolic_agreement_status": {
+      "agreement": {
+        "cases": 161,
+        "bayesian_accuracy": 0.708075,
+        "neurosymbolic_accuracy": 0.708075,
+        "symbolic_top1_accuracy": 0.708075
+      },
+      "partial_agreement": {
+        "cases": 30,
+        "bayesian_accuracy": 0.566667,
+        "neurosymbolic_accuracy": 0.566667,
+        "symbolic_top1_accuracy": 0.766667
+      },
+      "divergence": {
+        "cases": 9,
+        "bayesian_accuracy": 0.0,
+        "neurosymbolic_accuracy": 0.222222,
+        "symbolic_top1_accuracy": 0.777778
+      }
+    },
+    "neurosymbolic_effect": {
+      "counts": {
+        "all_correct": 129,
+        "ns_corrected_error": 4,
+        "ns_introduced_error": 0,
+        "ns_wrong_one_individual_correct": 13,
+        "all_wrong": 54
+      },
+      "case_ids": {
+        "all_correct": [
+          "CASE-0001",
+          "CASE-0002",
+          "CASE-0003",
+          "CASE-0004",
+          "CASE-0005",
+          "CASE-0006",
+          "CASE-0007",
+          "CASE-0008",
+          "CASE-0010",
+          "CASE-0012",
+          "CASE-0015",
+          "CASE-0016",
+          "CASE-0021",
+          "CASE-0022",
+          "CASE-0024",
+          "CASE-0025",
+          "CASE-0026",
+          "CASE-0028",
+          "CASE-0030",
+          "CASE-0031",
+          "CASE-0032",
+          "CASE-0033",
+          "CASE-0036",
+          "CASE-0037",
+          "CASE-0038",
+          "CASE-0040",
+          "CASE-0042",
+          "CASE-0045",
+          "CASE-0047",
+          "CASE-0049",
+          "CASE-0051",
+          "CASE-0052",
+          "CASE-0053",
+          "CASE-0054",
+          "CASE-0055",
+          "CASE-0057",
+          "CASE-0059",
+          "CASE-0060",
+          "CASE-0061",
+          "CASE-0063",
+          "CASE-0064",
+          "CASE-0065",
+          "CASE-0067",
+          "CASE-0069",
+          "CASE-0072",
+          "CASE-0074",
+          "CASE-0075",
+          "CASE-0076",
+          "CASE-0077",
+          "CASE-0079",
+          "CASE-0080",
+          "CASE-0081",
+          "CASE-0083",
+          "CASE-0084",
+          "CASE-0087",
+          "CASE-0088",
+          "CASE-0089",
+          "CASE-0091",
+          "CASE-0092",
+          "CASE-0096",
+          "CASE-0097",
+          "CASE-0098",
+          "CASE-0099",
+          "CASE-0100",
+          "CASE-0101",
+          "CASE-0107",
+          "CASE-0109",
+          "CASE-0112",
+          "CASE-0113",
+          "CASE-0114",
+          "CASE-0115",
+          "CASE-0117",
+          "CASE-0118",
+          "CASE-0121",
+          "CASE-0122",
+          "CASE-0124",
+          "CASE-0125",
+          "CASE-0126",
+          "CASE-0127",
+          "CASE-0128",
+          "CASE-0131",
+          "CASE-0132",
+          "CASE-0134",
+          "CASE-0138",
+          "CASE-0139",
+          "CASE-0140",
+          "CASE-0142",
+          "CASE-0143",
+          "CASE-0144",
+          "CASE-0146",
+          "CASE-0148",
+          "CASE-0149",
+          "CASE-0150",
+          "CASE-0152",
+          "CASE-0153",
+          "CASE-0154",
+          "CASE-0155",
+          "CASE-0157",
+          "CASE-0158",
+          "CASE-0159",
+          "CASE-0161",
+          "CASE-0162",
+          "CASE-0163",
+          "CASE-0165",
+          "CASE-0166",
+          "CASE-0167",
+          "CASE-0169",
+          "CASE-0170",
+          "CASE-0172",
+          "CASE-0173",
+          "CASE-0174",
+          "CASE-0175",
+          "CASE-0177",
+          "CASE-0178",
+          "CASE-0180",
+          "CASE-0181",
+          "CASE-0185",
+          "CASE-0186",
+          "CASE-0188",
+          "CASE-0190",
+          "CASE-0191",
+          "CASE-0192",
+          "CASE-0194",
+          "CASE-0195",
+          "CASE-0196",
+          "CASE-0197",
+          "CASE-0198",
+          "CASE-0199",
+          "CASE-0200"
+        ],
+        "ns_corrected_error": [
+          "CASE-0014",
+          "CASE-0035",
+          "CASE-0095",
+          "CASE-0168"
+        ],
+        "ns_introduced_error": [],
+        "ns_wrong_one_individual_correct": [
+          "CASE-0009",
+          "CASE-0019",
+          "CASE-0041",
+          "CASE-0043",
+          "CASE-0056",
+          "CASE-0090",
+          "CASE-0106",
+          "CASE-0129",
+          "CASE-0136",
+          "CASE-0141",
+          "CASE-0151",
+          "CASE-0183",
+          "CASE-0187"
+        ],
+        "all_wrong": [
+          "CASE-0011",
+          "CASE-0013",
+          "CASE-0017",
+          "CASE-0018",
+          "CASE-0020",
+          "CASE-0023",
+          "CASE-0027",
+          "CASE-0029",
+          "CASE-0034",
+          "CASE-0039",
+          "CASE-0044",
+          "CASE-0046",
+          "CASE-0048",
+          "CASE-0050",
+          "CASE-0058",
+          "CASE-0062",
+          "CASE-0066",
+          "CASE-0068",
+          "CASE-0070",
+          "CASE-0071",
+          "CASE-0073",
+          "CASE-0078",
+          "CASE-0082",
+          "CASE-0085",
+          "CASE-0086",
+          "CASE-0093",
+          "CASE-0094",
+          "CASE-0102",
+          "CASE-0103",
+          "CASE-0104",
+          "CASE-0105",
+          "CASE-0108",
+          "CASE-0110",
+          "CASE-0111",
+          "CASE-0116",
+          "CASE-0119",
+          "CASE-0120",
+          "CASE-0123",
+          "CASE-0130",
+          "CASE-0133",
+          "CASE-0135",
+          "CASE-0137",
+          "CASE-0145",
+          "CASE-0147",
+          "CASE-0156",
+          "CASE-0160",
+          "CASE-0164",
+          "CASE-0171",
+          "CASE-0176",
+          "CASE-0179",
+          "CASE-0182",
+          "CASE-0184",
+          "CASE-0189",
+          "CASE-0193"
+        ]
+      },
+      "corrected_vs_bayesian": [
+        "CASE-0035",
+        "CASE-0168"
+      ],
+      "regressed_vs_bayesian": [],
+      "corrected_vs_symbolic_top1": [
+        "CASE-0014",
+        "CASE-0095"
+      ],
+      "regressed_vs_symbolic_top1": [
+        "CASE-0009",
+        "CASE-0019",
+        "CASE-0041",
+        "CASE-0043",
+        "CASE-0056",
+        "CASE-0090",
+        "CASE-0106",
+        "CASE-0129",
+        "CASE-0136",
+        "CASE-0141",
+        "CASE-0151",
+        "CASE-0183",
+        "CASE-0187"
+      ]
+    },
+    "correctness_patterns": [
+      {
+        "symbolic_top1_correct": true,
+        "bayesian_correct": true,
+        "neurosymbolic_correct": true,
+        "cases": 129
+      },
+      {
+        "symbolic_top1_correct": true,
+        "bayesian_correct": false,
+        "neurosymbolic_correct": true,
+        "cases": 2
+      },
+      {
+        "symbolic_top1_correct": true,
+        "bayesian_correct": false,
+        "neurosymbolic_correct": false,
+        "cases": 13
+      },
+      {
+        "symbolic_top1_correct": false,
+        "bayesian_correct": true,
+        "neurosymbolic_correct": true,
+        "cases": 2
+      },
+      {
+        "symbolic_top1_correct": false,
+        "bayesian_correct": false,
+        "neurosymbolic_correct": false,
+        "cases": 54
+      }
+    ],
+    "symbolic_multilabel": {
+      "cases_with_multiple_hypotheses": 30,
+      "cases_where_expected_not_identified": 50,
+      "expected_not_identified_case_ids": [
+        "CASE-0011",
+        "CASE-0013",
+        "CASE-0017",
+        "CASE-0018",
+        "CASE-0020",
+        "CASE-0023",
+        "CASE-0027",
+        "CASE-0029",
+        "CASE-0034",
+        "CASE-0039",
+        "CASE-0044",
+        "CASE-0046",
+        "CASE-0048",
+        "CASE-0050",
+        "CASE-0058",
+        "CASE-0062",
+        "CASE-0066",
+        "CASE-0068",
+        "CASE-0070",
+        "CASE-0071",
+        "CASE-0073",
+        "CASE-0078",
+        "CASE-0082",
+        "CASE-0086",
+        "CASE-0093",
+        "CASE-0094",
+        "CASE-0102",
+        "CASE-0103",
+        "CASE-0104",
+        "CASE-0108",
+        "CASE-0110",
+        "CASE-0111",
+        "CASE-0116",
+        "CASE-0119",
+        "CASE-0120",
+        "CASE-0123",
+        "CASE-0130",
+        "CASE-0133",
+        "CASE-0135",
+        "CASE-0145",
+        "CASE-0147",
+        "CASE-0156",
+        "CASE-0160",
+        "CASE-0164",
+        "CASE-0171",
+        "CASE-0176",
+        "CASE-0179",
+        "CASE-0182",
+        "CASE-0189",
+        "CASE-0193"
+      ]
+    }
+  },
+  "limitations": [
+    "O dataset é sintético: rótulos e atributos foram gerados em Python, sem validação agronômica.",
+    "Os padrões de geração dos dados (distribuições, sobreposição entre classes, co-ocorrência) determinam os resultados.",
+    "O agente Bayesiano é treinado com dados gerados pelo mesmo processo que produz os casos de avaliação; a validação cruzada não separa processos geradores diferentes.",
+    "A avaliação não demonstra generalização para condições reais de cultivo.",
+    "As regras simbólicas refletem hipóteses e limiares definidos previamente (artificiais), e leem os mesmos atributos que a rede Bayesiana.",
+    "Com 200 casos (40 por classe, 8 por classe em cada fold), as estimativas têm grande incerteza; diferenças pequenas entre agentes não são conclusivas.",
+    "As predições dos cinco folds não são avaliações independentes: os conjuntos de treino se sobrepõem em 75% dos casos, e média e desvio-padrão entre folds são apenas descritivos.",
+    "A conversão do resultado simbólico para top-1 é uma convenção de desempate (a especificação não define prioridade entre regras) e descarta hipóteses.",
+    "Os pesos do agente neuro-simbólico são os valores padrão da Sprint 5 (julgamento documentado, não ajustados nesta avaliação); outros pesos poderiam produzir resultados diferentes."
+  ]
+}

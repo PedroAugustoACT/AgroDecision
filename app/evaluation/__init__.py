@@ -1,0 +1,85 @@
+"""Módulo de avaliação experimental e comparação dos agentes (Sprint 6)."""
+
+from app.evaluation.cross_validation import (
+    DEFAULT_N_SPLITS,
+    DEFAULT_SEED,
+    Fold,
+    stratified_folds,
+)
+from app.evaluation.error_analysis import analyze_errors, confusion_pairs, ns_effect
+from app.evaluation.metrics import (
+    LABELS,
+    OVERALL_METRIC_NAMES,
+    ClassMetrics,
+    binary_metrics,
+    classification_metrics,
+    confusion_matrix,
+    mcnemar_exact,
+    mean_std,
+    multilabel_counts,
+    multilabel_overall,
+    overall_metrics,
+    paired_bootstrap_difference,
+    per_class_metrics,
+)
+from app.evaluation.report import (
+    build_records,
+    build_report,
+    format_summary,
+    render_markdown,
+    write_outputs,
+)
+from app.evaluation.runner import (
+    DEFAULT_EVALUATION_DIR,
+    CasePrediction,
+    EvaluatedCase,
+    EvaluationRun,
+    predict_fold,
+    run_cross_validation,
+)
+from app.evaluation.symbolic_top1 import (
+    DEFAULT_STRATEGY,
+    REVERSE_RULE_ORDER,
+    RULE_ORDER,
+    STRATEGIES,
+    symbolic_top1,
+)
+
+__all__ = [
+    "CasePrediction",
+    "ClassMetrics",
+    "DEFAULT_EVALUATION_DIR",
+    "DEFAULT_N_SPLITS",
+    "DEFAULT_SEED",
+    "DEFAULT_STRATEGY",
+    "EvaluatedCase",
+    "EvaluationRun",
+    "Fold",
+    "LABELS",
+    "OVERALL_METRIC_NAMES",
+    "REVERSE_RULE_ORDER",
+    "RULE_ORDER",
+    "STRATEGIES",
+    "analyze_errors",
+    "binary_metrics",
+    "build_records",
+    "build_report",
+    "classification_metrics",
+    "confusion_matrix",
+    "confusion_pairs",
+    "format_summary",
+    "mcnemar_exact",
+    "mean_std",
+    "multilabel_counts",
+    "multilabel_overall",
+    "ns_effect",
+    "overall_metrics",
+    "paired_bootstrap_difference",
+    "per_class_metrics",
+    "predict_fold",
+    "render_markdown",
+    "run_cross_validation",
+    "stratified_folds",
+    "symbolic_top1",
+    "write_outputs",
+]
