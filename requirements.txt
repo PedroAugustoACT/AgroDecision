@@ -2,4 +2,5 @@ fastapi[standard]==0.162.0
 pydantic==2.14.2
 pytest==9.2.0
 httpx==0.28.1
-
+pgmpy==1.1.2
+pandas==3.1.0

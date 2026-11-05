@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de apoio à decisão no monitoramento de culturas agrícolas. A cultura escolhida para o experimento é o **tomateiro**.
 
-O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2) e o agente simbólico (Sprint 3).
+O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2) e o agente simbólico (Sprint 3), o agente Bayesiano (Sprint 4) e o agente neuro-simbólico (Sprint 5).
 
 ## Escopo experimental e limitações
 
@@ -10,7 +10,7 @@ O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas 
 - Os dados, rótulos e regras serão **sintéticos**, gerados em Python.
 - Nada neste repositório representa recomendação agronômica validada.
 - Os intervalos de validação (por exemplo, umidade do solo entre 0 e 100) são limites técnicos do protótipo, não faixas agronômicas.
-- Nesta etapa **não há** agente Bayesiano, agente neuro-simbólico, coordenador, banco de dados, interface web nem integração com LLM.
+- Nesta etapa **não há** coordenador geral, banco de dados, interface web nem integração com LLM.
 
 ## Tecnologias
 
@@ -18,6 +18,7 @@ O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas 
 - [FastAPI](https://fastapi.tiangolo.com/)
 - [Pydantic](https://docs.pydantic.dev/) v2
 - pytest e httpx (testes)
+- [pgmpy](https://pgmpy.org/) e pandas (agente Bayesiano)
 
 ## Pré-requisitos
 
@@ -234,21 +235,93 @@ result.evidences[0]     # rule_id, hypothesis, description e observed_values
 
 Para interpretar o resultado, leia `evidences`: cada item identifica a regra, a hipótese e os valores do caso que justificaram a ativação (`observed_values`). O agente só aceita `AgriculturalCase`; casos do dataset devem passar por `to_input_case()`, que remove `expected_class`. Mais detalhes, formato do resultado e limitações em [docs/agente_simbolico.md](docs/agente_simbolico.md).
 
+## Agente Bayesiano
+
+O agente Bayesiano estima a **probabilidade de cada hipótese (H0 a H4)** para um caso agrícola (`AgriculturalCase`) usando uma Rede Bayesiana construída com [pgmpy](https://pgmpy.org/). Ele funciona de forma independente do agente simbólico e **não está exposto na API** nesta etapa.
+
+> **Atenção:** as probabilidades **não são estimativas agronômicas reais**. A rede é treinada com o dataset sintético, cujos rótulos foram definidos pelo gerador. Elas indicam apenas o quanto um caso se parece com os padrões do gerador.
+
+- **Estrutura:** `hypothesis` (nó latente) → `soil_moisture`, `irrigation_interval`, `temperature`, `nutritional_indicator` e `biotic_indicators`, mais a aresta `soil_moisture → irrigation_interval`.
+- **Discretização:** umidade (`baixa` < 30, `normal` 30 a 70, `alta` > 70), temperatura (`normal` ≤ 35, `elevada` > 35), intervalo de irrigação (`recente` 0 a 2 dias, `elevado` ≥ 3), indicador nutricional (estados originais) e indicadores bióticos (`nenhum`, `insetos`, `manchas`, `ambos`). Os limiares são artificiais e ficam em `app/agents/bayesian/thresholds.py`.
+- **Treinamento:** `BayesianEstimator` com prior BDeu (`equivalent_sample_size = 5`), que suaviza as tabelas e evita probabilidade zero. O rótulo `expected_class` só é lido no treinamento, nunca na inferência.
+
+```python
+from app.agents.bayesian import BayesianAgent, train_network
+from app.data.generator import DEFAULT_OUTPUT_PATH, load_dataset
+from app.models.case import AgriculturalCase
+
+dataset = load_dataset(DEFAULT_OUTPUT_PATH)
+agent = BayesianAgent(train_network(dataset.cases))  # treina uma vez; origem explícita
+
+case = AgriculturalCase(
+    case_id="CASE-001", crop="tomateiro", soil_moisture=20, temperature=25,
+    days_since_last_irrigation=6, nutritional_indicator="normal",
+)
+result = agent.analyze(case)
+
+result.most_likely_hypothesis  # 'H1'
+result.hypotheses              # as cinco hipóteses, da mais para a menos provável
+result.observed_states         # estados discretos usados como evidência
+```
+
+A resposta (`BayesianResult`) traz as cinco hipóteses em ordem decrescente de probabilidade (soma igual a 1), a hipótese mais provável e os estados observados. O agente só aceita `AgriculturalCase`; casos do dataset devem passar por `to_input_case()`.
+
+Avaliação exploratória (usa **os mesmos dados do treinamento**, não mede generalização):
+
+```powershell
+python -m app.evaluation.bayesian_exploratory
+```
+
+Detalhes do modelo, suavização, formato da resposta, resultados e limitações em [docs/agente_bayesiano.md](docs/agente_bayesiano.md).
+
+## Agente neuro-simbólico
+
+O agente neuro-simbólico **integra** os agentes simbólico e Bayesiano: executa os dois sobre o mesmo `AgriculturalCase` e combina as regras ativadas com as probabilidades da rede em uma única distribuição de pontuações. É uma integração híbrida explícita e determinística, **sem redes neurais e sem LLM**, e **não está exposta na API** nesta etapa.
+
+> **Atenção:** dados, limiares e pesos são sintéticos e não foram validados agronomicamente. As pontuações não são diagnóstico. H0 indica apenas ausência de evidências detectadas pelas regras, não que a planta esteja saudável.
+
+Combinação linear de opiniões: `score(h) = (1 - w) · p(h) + w · q(h)`, em que `p` é a probabilidade Bayesiana, `q` é o suporte das regras simbólicas (dividido entre as hipóteses de estresse ativadas) e `w` é o peso simbólico (padrão 0,3). Uma média, e não um produto, evita contar duas vezes a mesma informação, já que regras e rede leem os mesmos atributos. Hipóteses sem regra ativada mantêm a massa Bayesiana, e divergências entre os agentes são preservadas e sinalizadas.
+
+```python
+from app.agents.bayesian import BayesianAgent, train_network
+from app.agents.neurosymbolic import FusionConfig, NeuroSymbolicAgent
+from app.agents.symbolic import SymbolicAgent
+from app.data.generator import DEFAULT_OUTPUT_PATH, load_dataset
+
+dataset = load_dataset(DEFAULT_OUTPUT_PATH)
+bayesian = BayesianAgent(train_network(dataset.cases))
+agent = NeuroSymbolicAgent(SymbolicAgent(), bayesian)   # ou config=FusionConfig(symbolic_weight=0.3)
+
+result = agent.analyze(case)    # case: AgriculturalCase
+result.most_likely_hypothesis   # hipótese final
+result.hypotheses               # cinco pontuações (soma 1), com as parcelas Bayesiana e simbólica
+result.agreement                # 'agreement', 'partial_agreement' ou 'divergence'
+result.symbolic_result          # resultado original do agente simbólico
+result.bayesian_result          # resultado original do agente Bayesiano
+result.explanation              # explicação da decisão
+```
+
+Avaliação exploratória e análise de sensibilidade ao peso (mesmos dados do treinamento da rede; não mede generalização):
+
+```powershell
+python -m app.evaluation.neurosymbolic_exploratory
+```
+
+Fórmula, pesos, tratamento de concordância e divergência, diferença em relação a abordagens com redes neurais ou LLM e limitações em [docs/agente_neurosimbolico.md](docs/agente_neurosimbolico.md).
+
 ## Testes
 
 ```powershell
 python -m pytest -v
 ```
 
-Os testes cobrem a API (`tests/test_api.py`), o dataset (`tests/test_dataset.py`) e o agente simbólico (`tests/test_symbolic_agent.py` e, com os 200 casos do dataset, `tests/test_symbolic_agent_dataset.py`).
+Os testes cobrem a API (`tests/test_api.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`) e o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`) e o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`).
 
 ## Próximas sprints
 
-Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2) e agente simbólico (Sprint 3).
+Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2), agente simbólico (Sprint 3), agente Bayesiano (Sprint 4) e agente neuro-simbólico, como integração híbrida dos dois anteriores (Sprint 5).
 
 Ainda **não implementados**:
 
-- Agente Bayesiano, baseado em rede Bayesiana (próxima etapa).
-- Agente neuro-simbólico, combinando aprendizado de máquina e regras simbólicas.
-- Coordenador que integra os resultados dos agentes e os expõe pela API.
+- Coordenador que integra os resultados dos agentes e os expõe pela API (próxima etapa).
 - Uso de LLM (somente na última fase) para extrair informações de descrições em linguagem natural e explicar resultados já calculados, sem alterar regras, probabilidades ou resultados dos agentes.

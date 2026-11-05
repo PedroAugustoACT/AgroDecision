@@ -367,3 +367,37 @@ def test_agent_result_rejects_inconsistent_traceability() -> None:
             summary="x",
         )
 
+
+
+# --- Regressão: sem duplicações no objeto nem no JSON -----------------------
+
+
+def test_each_triggered_rule_produces_exactly_one_evidence() -> None:
+    case = make_case(**WATER_ARGS, **THERMAL_ARGS, **NUTRITION_ARGS, **BIOTIC_ARGS)
+
+    result = agent.analyze(case)
+
+    expected = [WATER, THERMAL, NUTRITION, BIOTIC]
+    assert result.triggered_rules == expected
+    assert [e.rule_id for e in result.evidences] == expected
+    assert result.hypotheses == ["H1", "H2", "H3", "H4"]
+
+
+def test_json_serialization_has_no_duplicated_keys_or_evidences() -> None:
+    import json
+
+    def reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict:
+        keys = [key for key, _ in pairs]
+        assert len(keys) == len(set(keys)), f"chaves duplicadas: {keys}"
+        return dict(pairs)
+
+    result = analyze(**BIOTIC_ARGS)
+
+    payload = json.loads(
+        result.model_dump_json(), object_pairs_hook=reject_duplicate_keys
+    )
+
+    assert payload["triggered_rules"] == [BIOTIC]
+    assert [e["rule_id"] for e in payload["evidences"]] == [BIOTIC]
+    # O ID aparece uma vez em triggered_rules e uma vez na evidência (não é duplicação).
+    assert result.model_dump_json().count(f'"{BIOTIC}"') == 2
