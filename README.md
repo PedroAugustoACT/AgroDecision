@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de apoio à decisão no monitoramento de culturas agrícolas. A cultura escolhida para o experimento é o **tomateiro**.
 
-O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2), o agente simbólico (Sprint 3), o agente Bayesiano (Sprint 4), o agente neuro-simbólico (Sprint 5) e a avaliação experimental comparativa dos três agentes (Sprint 6).
+O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2), o agente simbólico (Sprint 3), o agente Bayesiano (Sprint 4), o agente neuro-simbólico (Sprint 5), a avaliação experimental comparativa dos três agentes (Sprint 6) e o coordenador geral, que expõe os agentes pela API (Sprint 7).
 
 ## Escopo experimental e limitações
 
@@ -10,7 +10,7 @@ O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas 
 - Os dados, rótulos e regras serão **sintéticos**, gerados em Python.
 - Nada neste repositório representa recomendação agronômica validada.
 - Os intervalos de validação (por exemplo, umidade do solo entre 0 e 100) são limites técnicos do protótipo, não faixas agronômicas.
-- Nesta etapa **não há** coordenador geral, banco de dados, interface web nem integração com LLM.
+- Nesta etapa **não há** banco de dados, interface web, autenticação nem integração com LLM.
 
 ## Tecnologias
 
@@ -51,7 +51,7 @@ python -m pip install -r requirements.txt
 fastapi dev app/main.py
 ```
 
-A API ficará disponível em `http://127.0.0.1:8000`.
+A API ficará disponível em `http://127.0.0.1:8000`. Na inicialização, a aplicação carrega o dataset sintético e treina a Rede Bayesiana uma única vez; se isso falhar, o erro vai para o log do servidor e as análises respondem HTTP `503`.
 
 ## Documentação interativa
 
@@ -69,6 +69,10 @@ Verifica se a API está em execução. Retorna HTTP `200`:
 ```json
 { "status": "ok" }
 ```
+
+### `GET /health/ready`
+
+Verifica se os agentes foram inicializados. Retorna HTTP `200` com `{ "status": "ready" }`, ou HTTP `503` se as análises estiverem indisponíveis.
 
 ### `POST /cases/validate`
 
@@ -117,6 +121,63 @@ Resposta para entrada válida (HTTP `200`):
 ```
 
 Entradas inválidas retornam HTTP `422`, com os detalhes do erro no formato padrão do FastAPI.
+
+### Análise de casos
+
+Todas as rotas recebem o mesmo `AgriculturalCase` de `POST /cases/validate`, com as mesmas validações; `expected_class` é rejeitado com HTTP `422`.
+
+| Rota | Executa | Retorna |
+|---|---|---|
+| `POST /cases/analyze` | Os três agentes | `AgriculturalAnalysisResponse`: os três resultados, a hipótese final do agente neuro-simbólico, a concordância e a rastreabilidade |
+| `POST /cases/analyze/symbolic` | Agente simbólico | Hipóteses e evidências |
+| `POST /cases/analyze/bayesian` | Agente Bayesiano | Distribuição das cinco hipóteses |
+| `POST /cases/analyze/neurosymbolic` | Análise híbrida | Pontuações, com os resultados dos agentes que a compõem |
+
+> **Atenção:** os resultados são experimentais, baseados em um dataset sintético, e não constituem diagnóstico nem recomendação agronômica.
+
+```powershell
+$case = @{
+    case_id = "CASE-001"; crop = "tomateiro"; soil_moisture = 20; temperature = 38
+    days_since_last_irrigation = 6; nutritional_indicator = "normal"
+    insects_observed = $false; spots_observed = $false
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/cases/analyze `
+  -ContentType "application/json" -Body $case
+```
+
+Trecho da resposta (HTTP `200`):
+
+```json
+{
+  "case_id": "CASE-001",
+  "crop": "tomateiro",
+  "final_hypothesis": "H2",
+  "agreement": "partial_agreement"
+}
+```
+
+| Código | Significado |
+|---|---|
+| `200` | Análise executada |
+| `422` | Dados de entrada inválidos |
+| `500` | Falha de um agente ou erro interno inesperado |
+| `503` | Agentes não inicializados |
+
+Respostas `500` e `503` trazem apenas `{ "detail": "..." }`; os detalhes técnicos ficam no log do servidor. Arquitetura, ciclo de inicialização, exemplos completos e limitações em [docs/coordenador_api.md](docs/coordenador_api.md).
+
+## Coordenador geral
+
+O coordenador (`app/coordinator`) orquestra os agentes e consolida os resultados, sem implementar regras, inferência ou fusão, e não depende do FastAPI. Na análise completa ele executa somente o agente neuro-simbólico e reutiliza os resultados originais que esse agente preserva, de modo que cada agente roda uma única vez.
+
+```python
+from app.coordinator import build_coordinator
+
+coordinator = build_coordinator()    # carrega o dataset e treina a rede
+result = coordinator.analyze(case)   # case: AgriculturalCase
+result.final_hypothesis              # hipótese do agente neuro-simbólico
+result.agreement                     # concordância entre simbólico e Bayesiano
+```
 
 ## Dataset sintético
 
@@ -204,7 +265,7 @@ for case in dataset.cases:
 
 ## Agente simbólico
 
-O agente simbólico aplica **regras explícitas e determinísticas** a um caso agrícola (`AgriculturalCase`) e retorna as evidências de cada regra ativada, associadas às hipóteses H0 a H4 (mesmo significado das classes do dataset). Ele não calcula probabilidades, não usa aprendizado de máquina nem LLM, e **não está exposto na API** nesta etapa.
+O agente simbólico aplica **regras explícitas e determinísticas** a um caso agrícola (`AgriculturalCase`) e retorna as evidências de cada regra ativada, associadas às hipóteses H0 a H4 (mesmo significado das classes do dataset). Ele não calcula probabilidades, não usa aprendizado de máquina nem LLM, e está exposto em `POST /cases/analyze/symbolic`.
 
 > **Atenção:** os limiares são artificiais, definidos para o experimento acadêmico, e não foram validados agronomicamente. O resultado não é diagnóstico agronômico. Uma hipótese com evidência significa apenas que uma regra foi ativada.
 
@@ -237,7 +298,7 @@ Para interpretar o resultado, leia `evidences`: cada item identifica a regra, a 
 
 ## Agente Bayesiano
 
-O agente Bayesiano estima a **probabilidade de cada hipótese (H0 a H4)** para um caso agrícola (`AgriculturalCase`) usando uma Rede Bayesiana construída com [pgmpy](https://pgmpy.org/). Ele funciona de forma independente do agente simbólico e **não está exposto na API** nesta etapa.
+O agente Bayesiano estima a **probabilidade de cada hipótese (H0 a H4)** para um caso agrícola (`AgriculturalCase`) usando uma Rede Bayesiana construída com [pgmpy](https://pgmpy.org/). Ele funciona de forma independente do agente simbólico e está exposto em `POST /cases/analyze/bayesian`.
 
 > **Atenção:** as probabilidades **não são estimativas agronômicas reais**. A rede é treinada com o dataset sintético, cujos rótulos foram definidos pelo gerador. Elas indicam apenas o quanto um caso se parece com os padrões do gerador.
 
@@ -276,7 +337,7 @@ Detalhes do modelo, suavização, formato da resposta, resultados e limitações
 
 ## Agente neuro-simbólico
 
-O agente neuro-simbólico **integra** os agentes simbólico e Bayesiano: executa os dois sobre o mesmo `AgriculturalCase` e combina as regras ativadas com as probabilidades da rede em uma única distribuição de pontuações. É uma integração híbrida explícita e determinística, **sem redes neurais e sem LLM**, e **não está exposta na API** nesta etapa.
+O agente neuro-simbólico **integra** os agentes simbólico e Bayesiano: executa os dois sobre o mesmo `AgriculturalCase` e combina as regras ativadas com as probabilidades da rede em uma única distribuição de pontuações. É uma integração híbrida explícita e determinística, **sem redes neurais e sem LLM**, e está exposta em `POST /cases/analyze/neurosymbolic`.
 
 > **Atenção:** dados, limiares e pesos são sintéticos e não foram validados agronomicamente. As pontuações não são diagnóstico. H0 indica apenas ausência de evidências detectadas pelas regras, não que a planta esteja saudável.
 
@@ -331,13 +392,12 @@ Os artefatos tabulares (`.csv`), estruturados (`.json`), relatório (`.md`) e gr
 python -m pytest -v
 ```
 
-Os testes cobrem a API (`tests/test_api.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`), o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`), o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`) e a avaliação experimental (`tests/test_evaluation_cross_validation.py`, `tests/test_evaluation_metrics.py`, `tests/test_evaluation_symbolic_top1.py` e `tests/test_evaluation_runner.py`).
+Os testes cobrem a API (`tests/test_api.py` e `tests/test_api_analysis.py`), o coordenador (`tests/test_coordinator.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`), o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`), o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`) e a avaliação experimental (`tests/test_evaluation_cross_validation.py`, `tests/test_evaluation_metrics.py`, `tests/test_evaluation_symbolic_top1.py` e `tests/test_evaluation_runner.py`).
 
 ## Próximas sprints
 
-Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2), agente simbólico (Sprint 3), agente Bayesiano (Sprint 4), agente neuro-simbólico como integração híbrida dos dois anteriores (Sprint 5) e avaliação experimental comparativa dos agentes (Sprint 6).
+Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2), agente simbólico (Sprint 3), agente Bayesiano (Sprint 4), agente neuro-simbólico como integração híbrida dos dois anteriores (Sprint 5), avaliação experimental comparativa dos agentes (Sprint 6) e coordenador geral com exposição na API (Sprint 7).
 
 Ainda **não implementados**:
 
-- Coordenador que integra os resultados dos agentes e os expõe pela API (próxima etapa).
 - Uso de LLM (somente na última fase) para extrair informações de descrições em linguagem natural e explicar resultados já calculados, sem alterar regras, probabilidades ou resultados dos agentes.
