@@ -272,6 +272,7 @@ Mensagens devolvidas ao cliente:
 - **Reinicialização.** Não há nova tentativa automática após uma falha de inicialização.
 - **Treinamento em memória.** A rede não é persistida; é refeita a cada início da aplicação.
 - **Sem autenticação nem limite de requisições.** A API é um protótipo para execução local.
+- **CORS (Sprint 8).** Liberado somente para o servidor de desenvolvimento do [frontend](frontend.md). Um `500` de erro inesperado é respondido fora do `CORSMiddleware` e chega sem cabeçalho CORS; falhas de agente, `422` e `503` não são afetadas.
 - A resposta completa repete os resultados simbólico e Bayesiano (veja acima).
 
 ## Testes

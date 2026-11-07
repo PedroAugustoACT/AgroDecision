@@ -1,0 +1,26 @@
+.summary {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-error);
+  background: var(--color-error-surface);
+}
+
+.summary h2 {
+  margin: 0 0 0.5rem;
+  color: var(--color-error);
+  font-size: 1.125rem;
+}
+
+.summary ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.summary a {
+  color: var(--color-error);
+}
+
+.summary li + li {
+  margin-top: 0.25rem;
+}

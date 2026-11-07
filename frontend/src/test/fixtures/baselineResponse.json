@@ -1,0 +1,195 @@
+{
+  "case_id": "CASE-002",
+  "crop": "tomateiro",
+  "symbolic_result": {
+    "agent_name": "symbolic",
+    "agent_version": "1.0.0",
+    "case_id": "CASE-002",
+    "triggered_rules": [
+      "RULE_BASELINE_001"
+    ],
+    "hypotheses": [
+      "H0"
+    ],
+    "evidences": [
+      {
+        "rule_id": "RULE_BASELINE_001",
+        "hypothesis": "H0",
+        "description": "Nenhuma das regras simbólicas implementadas identificou indicadores fortes de estresse.",
+        "observed_values": {
+          "soil_moisture": 50.0,
+          "days_since_last_irrigation": 1,
+          "temperature": 25.0,
+          "nutritional_indicator": "normal",
+          "insects_observed": false,
+          "spots_observed": false
+        }
+      }
+    ],
+    "summary": "Regra ativada: RULE_BASELINE_001. Nenhuma regra de estresse foi ativada; isso não indica ausência de problemas. Resultado experimental sobre dados sintéticos; não constitui diagnóstico agronômico."
+  },
+  "bayesian_result": {
+    "agent_name": "bayesian",
+    "agent_version": "1.0.0",
+    "case_id": "CASE-002",
+    "hypotheses": [
+      {
+        "hypothesis": "H0",
+        "probability": 0.6399691571987913
+      },
+      {
+        "hypothesis": "H2",
+        "probability": 0.18221538199686008
+      },
+      {
+        "hypothesis": "H3",
+        "probability": 0.08834298604032777
+      },
+      {
+        "hypothesis": "H4",
+        "probability": 0.08608188466209696
+      },
+      {
+        "hypothesis": "H1",
+        "probability": 0.0033905901019239287
+      }
+    ],
+    "most_likely_hypothesis": "H0",
+    "observed_states": {
+      "soil_moisture": "normal",
+      "irrigation_interval": "recente",
+      "temperature": "normal",
+      "nutritional_indicator": "normal",
+      "biotic_indicators": "nenhum"
+    }
+  },
+  "neurosymbolic_result": {
+    "agent_name": "neurosymbolic",
+    "agent_version": "1.0.0",
+    "case_id": "CASE-002",
+    "most_likely_hypothesis": "H0",
+    "hypotheses": [
+      {
+        "hypothesis": "H0",
+        "score": 0.6939737836189727,
+        "bayesian_probability": 0.6399691571987913,
+        "symbolic_support": 1.0,
+        "supporting_rules": [
+          "RULE_BASELINE_001"
+        ]
+      },
+      {
+        "hypothesis": "H2",
+        "score": 0.15488307469733106,
+        "bayesian_probability": 0.18221538199686008,
+        "symbolic_support": 0.0,
+        "supporting_rules": []
+      },
+      {
+        "hypothesis": "H3",
+        "score": 0.0750915381342786,
+        "bayesian_probability": 0.08834298604032777,
+        "symbolic_support": 0.0,
+        "supporting_rules": []
+      },
+      {
+        "hypothesis": "H4",
+        "score": 0.07316960196278241,
+        "bayesian_probability": 0.08608188466209696,
+        "symbolic_support": 0.0,
+        "supporting_rules": []
+      },
+      {
+        "hypothesis": "H1",
+        "score": 0.002882001586635339,
+        "bayesian_probability": 0.0033905901019239287,
+        "symbolic_support": 0.0,
+        "supporting_rules": []
+      }
+    ],
+    "agreement": "agreement",
+    "symbolic_weight_applied": 0.15,
+    "bayesian_close_hypotheses": [
+      "H0"
+    ],
+    "final_close_hypotheses": [
+      "H0"
+    ],
+    "symbolic_result": {
+      "agent_name": "symbolic",
+      "agent_version": "1.0.0",
+      "case_id": "CASE-002",
+      "triggered_rules": [
+        "RULE_BASELINE_001"
+      ],
+      "hypotheses": [
+        "H0"
+      ],
+      "evidences": [
+        {
+          "rule_id": "RULE_BASELINE_001",
+          "hypothesis": "H0",
+          "description": "Nenhuma das regras simbólicas implementadas identificou indicadores fortes de estresse.",
+          "observed_values": {
+            "soil_moisture": 50.0,
+            "days_since_last_irrigation": 1,
+            "temperature": 25.0,
+            "nutritional_indicator": "normal",
+            "insects_observed": false,
+            "spots_observed": false
+          }
+        }
+      ],
+      "summary": "Regra ativada: RULE_BASELINE_001. Nenhuma regra de estresse foi ativada; isso não indica ausência de problemas. Resultado experimental sobre dados sintéticos; não constitui diagnóstico agronômico."
+    },
+    "bayesian_result": {
+      "agent_name": "bayesian",
+      "agent_version": "1.0.0",
+      "case_id": "CASE-002",
+      "hypotheses": [
+        {
+          "hypothesis": "H0",
+          "probability": 0.6399691571987913
+        },
+        {
+          "hypothesis": "H2",
+          "probability": 0.18221538199686008
+        },
+        {
+          "hypothesis": "H3",
+          "probability": 0.08834298604032777
+        },
+        {
+          "hypothesis": "H4",
+          "probability": 0.08608188466209696
+        },
+        {
+          "hypothesis": "H1",
+          "probability": 0.0033905901019239287
+        }
+      ],
+      "most_likely_hypothesis": "H0",
+      "observed_states": {
+        "soil_moisture": "normal",
+        "irrigation_interval": "recente",
+        "temperature": "normal",
+        "nutritional_indicator": "normal",
+        "biotic_indicators": "nenhum"
+      }
+    },
+    "explanation": "Hipótese final: H0 (pontuação 0.694). Agente Bayesiano: H0 é a mais provável (0.640). Agente simbólico: nenhuma regra de estresse foi ativada (H0 indica apenas ausência de evidências detectadas pelas regras; não confirma que a planta esteja saudável). Os agentes concordam na hipótese mais provável. Composição de H0: 0.85 × 0.640 (probabilidade Bayesiana) + 0.15 × 1.000 (suporte simbólico) = 0.694. Resultado experimental sobre dados sintéticos; não constitui diagnóstico agronômico."
+  },
+  "final_hypothesis": "H0",
+  "agreement": "agreement",
+  "traceability": {
+    "coordinator_version": "1.0.0",
+    "bayesian_training": {
+      "dataset_name": "tomato_cases",
+      "dataset_version": "1.0",
+      "dataset_seed": 42,
+      "training_cases": 200,
+      "synthetic": true
+    }
+  },
+  "disclaimer": "Resultado experimental baseado em dataset sintético; não constitui diagnóstico nem recomendação agronômica."
+}

@@ -2,7 +2,7 @@
 
 Protótipo acadêmico de apoio à decisão no monitoramento de culturas agrícolas. A cultura escolhida para o experimento é o **tomateiro**.
 
-O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2), o agente simbólico (Sprint 3), o agente Bayesiano (Sprint 4), o agente neuro-simbólico (Sprint 5), a avaliação experimental comparativa dos três agentes (Sprint 6) e o coordenador geral, que expõe os agentes pela API (Sprint 7).
+O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas sintéticos. O estado atual cobre a fundação do projeto (Sprint 1: API que valida a estrutura e os valores de entrada dos casos), a geração do dataset sintético de avaliação (Sprint 2), o agente simbólico (Sprint 3), o agente Bayesiano (Sprint 4), o agente neuro-simbólico (Sprint 5), a avaliação experimental comparativa dos três agentes (Sprint 6), o coordenador geral, que expõe os agentes pela API (Sprint 7), e a interface web (Sprint 8).
 
 ## Escopo experimental e limitações
 
@@ -10,7 +10,7 @@ O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas 
 - Os dados, rótulos e regras serão **sintéticos**, gerados em Python.
 - Nada neste repositório representa recomendação agronômica validada.
 - Os intervalos de validação (por exemplo, umidade do solo entre 0 e 100) são limites técnicos do protótipo, não faixas agronômicas.
-- Nesta etapa **não há** banco de dados, interface web, autenticação nem integração com LLM.
+- Nesta etapa **não há** banco de dados, autenticação nem integração com LLM.
 
 ## Tecnologias
 
@@ -19,11 +19,14 @@ O objetivo do projeto é comparar abordagens de análise sobre casos agrícolas 
 - [Pydantic](https://docs.pydantic.dev/) v2
 - pytest e httpx (testes)
 - [pgmpy](https://pgmpy.org/) e pandas (agente Bayesiano)
+- React, TypeScript e [Vite](https://vite.dev/) (interface web, em `frontend/`)
+- Vitest, Testing Library e axe-core (testes da interface)
 
 ## Pré-requisitos
 
 - Python 3.12 instalado (no Windows, o launcher `py -3.12`).
 - Windows PowerShell.
+- Node.js 20.19 ou superior (somente para a interface web).
 
 ## Ambiente virtual e dependências
 
@@ -52,6 +55,27 @@ fastapi dev app/main.py
 ```
 
 A API ficará disponível em `http://127.0.0.1:8000`. Na inicialização, a aplicação carrega o dataset sintético e treina a Rede Bayesiana uma única vez; se isso falhar, o erro vai para o log do servidor e as análises respondem HTTP `503`.
+
+## Executar o sistema completo
+
+O repositório contém dois serviços independentes, cada um em seu terminal.
+
+Terminal 1, backend (na raiz do repositório):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+fastapi dev app/main.py
+```
+
+Terminal 2, frontend:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Abra `http://localhost:5173`. A URL da API é configurada por `VITE_API_BASE_URL` (veja `frontend/.env.example`). Com a API desligada, a interface abre normalmente e informa o erro ao enviar um caso.
 
 ## Documentação interativa
 
@@ -386,18 +410,81 @@ python -m app.evaluation.runner
 
 Os artefatos tabulares (`.csv`), estruturados (`.json`), relatório (`.md`) e gráficos (`.svg`) são salvos em `data/evaluation/`. A metodologia detalhada, os resultados e as limitações estão em [docs/avaliacao_experimental.md](docs/avaliacao_experimental.md).
 
+## Interface web
+
+A interface em `frontend/` permite preencher um caso, enviá-lo à API e comparar os resultados dos três agentes, sem nenhuma regra de análise própria. Usa somente `POST /cases/analyze`.
+
+> **Atenção:** a interface apresenta resultados experimentais sobre dados sintéticos. Ela não fornece diagnóstico nem recomendação agronômica e não substitui a avaliação técnica.
+
+| Rota | Tela |
+|---|---|
+| `/` | Apresentação do sistema e dos agentes |
+| `/analise` | Formulário do caso, com validação antes do envio |
+| `/resultados` | Resultado neuro-simbólico, evidências simbólicas, probabilidades Bayesianas, comparação entre agentes, rastreabilidade e aviso experimental |
+
+A acessibilidade segue a meta da WCAG 2.2 AA, com verificações automatizadas e em navegador. A conformidade não está declarada, pois a verificação com leitor de tela ainda está pendente. Estrutura, decisões, tratamento de erros, recursos de acessibilidade, verificações e limitações em [docs/frontend.md](docs/frontend.md).
+
 ## Testes
+
+Backend:
 
 ```powershell
 python -m pytest -v
 ```
 
-Os testes cobrem a API (`tests/test_api.py` e `tests/test_api_analysis.py`), o coordenador (`tests/test_coordinator.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`), o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`), o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`) e a avaliação experimental (`tests/test_evaluation_cross_validation.py`, `tests/test_evaluation_metrics.py`, `tests/test_evaluation_symbolic_top1.py` e `tests/test_evaluation_runner.py`).
+Frontend (não depende do backend em execução):
 
-## Próximas sprints
+```powershell
+cd frontend
+npm test
+npm run typecheck
+npm run lint
+npm run build
+```
 
-Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2), agente simbólico (Sprint 3), agente Bayesiano (Sprint 4), agente neuro-simbólico como integração híbrida dos dois anteriores (Sprint 5), avaliação experimental comparativa dos agentes (Sprint 6) e coordenador geral com exposição na API (Sprint 7).
+Os testes do backend cobrem a API (`tests/test_api.py`, `tests/test_api_analysis.py` e `tests/test_cors.py`), o coordenador (`tests/test_coordinator.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`), o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`), o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`) e a avaliação experimental (`tests/test_evaluation_cross_validation.py`, `tests/test_evaluation_metrics.py`, `tests/test_evaluation_symbolic_top1.py` e `tests/test_evaluation_runner.py`).
 
-Ainda **não implementados**:
+## Histórico e próximas sprints
 
-- Uso de LLM (somente na última fase) para extrair informações de descrições em linguagem natural e explicar resultados já calculados, sem alterar regras, probabilidades ou resultados dos agentes.
+Já implementados: fundação da API e validação de casos (Sprint 1), geração do dataset sintético (Sprint 2), agente simbólico (Sprint 3), agente Bayesiano (Sprint 4), agente neuro-simbólico como integração híbrida dos dois anteriores (Sprint 5), avaliação experimental comparativa dos agentes (Sprint 6), coordenador geral com exposição na API (Sprint 7) e interface web (Sprint 8).
+
+### Sprint 8: interface web
+
+A ordem original foi invertida: a interface veio antes da integração com LLM, que passou a ser a Sprint 9.
+
+- **Objetivo:** permitir o uso do sistema por uma interface gráfica que consome a API existente.
+- **Tecnologias:** React, TypeScript, Vite, React Router, CSS Modules, Vitest, Testing Library, axe-core e oxlint.
+- **Monorepo:** o frontend foi criado em `frontend/`. Backend, testes, dados e documentação permaneceram em seus diretórios.
+- **Telas:** início, formulário de análise e resultados, com os blocos neuro-simbólico, simbólico, Bayesiano, comparação, rastreabilidade e aviso experimental.
+- **Integração:** somente `POST /cases/analyze`, com conferência do contrato em tempo de execução e tratamento de `422`, `500`, `503`, indisponibilidade, falha de rede e resposta incompatível.
+- **Mudança no backend:** apenas `CORSMiddleware` em `app/main.py`, restrito às origens de desenvolvimento do Vite, com testes em `tests/test_cors.py`. Regras, rede Bayesiana, fusão, dataset e resultados experimentais não foram alterados.
+- **Decisões:** sem Recharts (tabelas com barras em CSS), pontuação em decimal para não sugerir probabilidade calibrada, nenhum top-1 atribuído ao agente simbólico e estado somente em memória.
+- **Acessibilidade:** meta WCAG 2.2 AA, com HTML semântico, foco gerenciado entre páginas, resumo de erros, regiões `aria-live`, alternativas textuais e reflow até 320 px. A conformidade não está declarada.
+- **Testes executados:** 123 testes no frontend e 479 no backend, todos aprovados, além de verificação de tipos, linter e build de produção sem erros. No Chrome, com o backend real, o `axe-core` não encontrou violações em 1280 px e 320 px, e foram verificados o fluxo completo, o teclado e a falha de conexão.
+- **Limitações:** verificação com leitor de tela pendente; um `500` inesperado (fora das falhas de agente) chega ao navegador sem CORS e aparece como erro de rede; sem persistência entre recargas; CORS somente para desenvolvimento local.
+
+Detalhes em [docs/frontend.md](docs/frontend.md).
+
+### Sprint 9: integração com LLM (planejada)
+
+Última etapa de desenvolvimento prevista. Depende da interface e da API integradas e estáveis, e **ainda não foi implementada**. O LLM atuará exclusivamente como camada de extração de dados e de explicação de resultados; a lógica de decisão continua pertencendo aos agentes.
+
+**Extração de informações de relatos textuais.** O usuário descreve as observações do cultivo em linguagem natural, e o LLM transforma o relato em uma estrutura compatível com `AgriculturalCase`. A extração deverá:
+
+- identificar as informações presentes no relato;
+- não inventar valores ausentes;
+- indicar os campos que precisam de confirmação;
+- diferenciar valores informados de valores inferidos;
+- solicitar a confirmação do usuário antes de enviar o caso para análise.
+
+**Explicação dos resultados.** O LLM gera explicações em linguagem natural a partir dos resultados dos agentes, abordando as hipóteses identificadas, as evidências simbólicas, a distribuição Bayesiana, as concordâncias e divergências e as limitações da análise.
+
+**Restrições fundamentais.** O LLM não deverá:
+
+- alterar regras simbólicas;
+- alterar probabilidades Bayesianas;
+- modificar pontuações neuro-simbólicas;
+- escolher ou substituir a hipótese final;
+- executar inferências agronômicas independentes;
+- criar evidências que não existam nos resultados;
+- apresentar resultados experimentais como diagnósticos validados.

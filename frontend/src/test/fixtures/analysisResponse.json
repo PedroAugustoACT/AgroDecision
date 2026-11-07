@@ -1,0 +1,209 @@
+{
+  "case_id": "CASE-001",
+  "crop": "tomateiro",
+  "symbolic_result": {
+    "agent_name": "symbolic",
+    "agent_version": "1.0.0",
+    "case_id": "CASE-001",
+    "triggered_rules": [
+      "RULE_WATER_001",
+      "RULE_THERMAL_001"
+    ],
+    "hypotheses": [
+      "H1",
+      "H2"
+    ],
+    "evidences": [
+      {
+        "rule_id": "RULE_WATER_001",
+        "hypothesis": "H1",
+        "description": "Indicadores de baixa umidade do solo associados a um intervalo elevado desde a última irrigação.",
+        "observed_values": {
+          "soil_moisture": 20.0,
+          "days_since_last_irrigation": 6
+        }
+      },
+      {
+        "rule_id": "RULE_THERMAL_001",
+        "hypothesis": "H2",
+        "description": "Temperatura acima do limiar definido para o experimento.",
+        "observed_values": {
+          "temperature": 38.0
+        }
+      }
+    ],
+    "summary": "Regras ativadas: RULE_WATER_001, RULE_THERMAL_001. Hipóteses com evidências: H1, H2. Resultado experimental sobre dados sintéticos; não constitui diagnóstico agronômico."
+  },
+  "bayesian_result": {
+    "agent_name": "bayesian",
+    "agent_version": "1.0.0",
+    "case_id": "CASE-001",
+    "hypotheses": [
+      {
+        "hypothesis": "H2",
+        "probability": 0.7986439672136563
+      },
+      {
+        "hypothesis": "H1",
+        "probability": 0.190350435180784
+      },
+      {
+        "hypothesis": "H4",
+        "probability": 0.008841313697614737
+      },
+      {
+        "hypothesis": "H0",
+        "probability": 0.0012148226340139325
+      },
+      {
+        "hypothesis": "H3",
+        "probability": 0.0009494612739310406
+      }
+    ],
+    "most_likely_hypothesis": "H2",
+    "observed_states": {
+      "soil_moisture": "baixa",
+      "irrigation_interval": "elevado",
+      "temperature": "elevada",
+      "nutritional_indicator": "normal",
+      "biotic_indicators": "nenhum"
+    }
+  },
+  "neurosymbolic_result": {
+    "agent_name": "neurosymbolic",
+    "agent_version": "1.0.0",
+    "case_id": "CASE-001",
+    "most_likely_hypothesis": "H2",
+    "hypotheses": [
+      {
+        "hypothesis": "H2",
+        "score": 0.7090507770495594,
+        "bayesian_probability": 0.7986439672136563,
+        "symbolic_support": 0.5,
+        "supporting_rules": [
+          "RULE_THERMAL_001"
+        ]
+      },
+      {
+        "hypothesis": "H1",
+        "score": 0.28324530462654884,
+        "bayesian_probability": 0.190350435180784,
+        "symbolic_support": 0.5,
+        "supporting_rules": [
+          "RULE_WATER_001"
+        ]
+      },
+      {
+        "hypothesis": "H4",
+        "score": 0.006188919588330316,
+        "bayesian_probability": 0.008841313697614737,
+        "symbolic_support": 0.0,
+        "supporting_rules": []
+      },
+      {
+        "hypothesis": "H0",
+        "score": 0.0008503758438097528,
+        "bayesian_probability": 0.0012148226340139325,
+        "symbolic_support": 0.0,
+        "supporting_rules": []
+      },
+      {
+        "hypothesis": "H3",
+        "score": 0.0006646228917517285,
+        "bayesian_probability": 0.0009494612739310406,
+        "symbolic_support": 0.0,
+        "supporting_rules": []
+      }
+    ],
+    "agreement": "partial_agreement",
+    "symbolic_weight_applied": 0.3,
+    "bayesian_close_hypotheses": [
+      "H2"
+    ],
+    "final_close_hypotheses": [
+      "H2"
+    ],
+    "symbolic_result": {
+      "agent_name": "symbolic",
+      "agent_version": "1.0.0",
+      "case_id": "CASE-001",
+      "triggered_rules": [
+        "RULE_WATER_001",
+        "RULE_THERMAL_001"
+      ],
+      "hypotheses": [
+        "H1",
+        "H2"
+      ],
+      "evidences": [
+        {
+          "rule_id": "RULE_WATER_001",
+          "hypothesis": "H1",
+          "description": "Indicadores de baixa umidade do solo associados a um intervalo elevado desde a última irrigação.",
+          "observed_values": {
+            "soil_moisture": 20.0,
+            "days_since_last_irrigation": 6
+          }
+        },
+        {
+          "rule_id": "RULE_THERMAL_001",
+          "hypothesis": "H2",
+          "description": "Temperatura acima do limiar definido para o experimento.",
+          "observed_values": {
+            "temperature": 38.0
+          }
+        }
+      ],
+      "summary": "Regras ativadas: RULE_WATER_001, RULE_THERMAL_001. Hipóteses com evidências: H1, H2. Resultado experimental sobre dados sintéticos; não constitui diagnóstico agronômico."
+    },
+    "bayesian_result": {
+      "agent_name": "bayesian",
+      "agent_version": "1.0.0",
+      "case_id": "CASE-001",
+      "hypotheses": [
+        {
+          "hypothesis": "H2",
+          "probability": 0.7986439672136563
+        },
+        {
+          "hypothesis": "H1",
+          "probability": 0.190350435180784
+        },
+        {
+          "hypothesis": "H4",
+          "probability": 0.008841313697614737
+        },
+        {
+          "hypothesis": "H0",
+          "probability": 0.0012148226340139325
+        },
+        {
+          "hypothesis": "H3",
+          "probability": 0.0009494612739310406
+        }
+      ],
+      "most_likely_hypothesis": "H2",
+      "observed_states": {
+        "soil_moisture": "baixa",
+        "irrigation_interval": "elevado",
+        "temperature": "elevada",
+        "nutritional_indicator": "normal",
+        "biotic_indicators": "nenhum"
+      }
+    },
+    "explanation": "Hipótese final: H2 (pontuação 0.709). Agente Bayesiano: H2 é a mais provável (0.799). Agente simbólico: evidências para H1, H2 (regras RULE_WATER_001, RULE_THERMAL_001). Concordância parcial: H2 está entre as hipóteses simbólicas, que indicam também outras. Composição de H2: 0.70 × 0.799 (probabilidade Bayesiana) + 0.30 × 0.500 (suporte simbólico) = 0.709. Resultado experimental sobre dados sintéticos; não constitui diagnóstico agronômico."
+  },
+  "final_hypothesis": "H2",
+  "agreement": "partial_agreement",
+  "traceability": {
+    "coordinator_version": "1.0.0",
+    "bayesian_training": {
+      "dataset_name": "tomato_cases",
+      "dataset_version": "1.0",
+      "dataset_seed": 42,
+      "training_cases": 200,
+      "synthetic": true
+    }
+  },
+  "disclaimer": "Resultado experimental baseado em dataset sintético; não constitui diagnóstico nem recomendação agronômica."
+}

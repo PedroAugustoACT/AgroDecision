@@ -1,0 +1,57 @@
+.hero {
+  max-width: 44rem;
+  padding: 1.5rem 0 2rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  color: var(--color-green);
+}
+
+.lead {
+  margin: 0.75rem 0 1.5rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.section {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+  margin-top: 1rem;
+}
+
+.agents {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: agent;
+}
+
+.agents li {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  counter-increment: agent;
+}
+
+.agents li::before {
+  content: '0' counter(agent);
+  color: var(--color-tomato);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.agents h3 {
+  margin: 0.25rem 0;
+}
+
+.agents p {
+  margin: 0;
+}
+
+.limits {
+  max-width: 44rem;
+}

@@ -1,0 +1,22 @@
+.intro {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+
+.apiError {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-error);
+  background: var(--color-error-surface);
+}
+
+.apiError h2 {
+  margin: 0 0 0.25rem;
+  color: var(--color-error);
+  font-size: 1.125rem;
+}
+
+.apiError p {
+  margin: 0;
+}
