@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { expect, vi } from 'vitest'
 import App from '../App'
 import { AnalysisProvider } from '../context/AnalysisProvider'
-import type { AgriculturalAnalysisResponse } from '../types/api'
+import type { AgriculturalAnalysisResponse, AgriculturalCase } from '../types/api'
 import analysisFixture from './fixtures/analysisResponse.json'
 import baselineFixture from './fixtures/baselineResponse.json'
 
@@ -13,10 +13,14 @@ import baselineFixture from './fixtures/baselineResponse.json'
 export const analysisResponse = analysisFixture as unknown as AgriculturalAnalysisResponse
 export const baselineResponse = baselineFixture as unknown as AgriculturalAnalysisResponse
 
-export function renderApp(route = '/', initialResult: AgriculturalAnalysisResponse | null = null) {
+export function renderApp(
+  route = '/',
+  initialResult: AgriculturalAnalysisResponse | null = null,
+  initialCase: AgriculturalCase | null = null,
+) {
   return render(
     <MemoryRouter initialEntries={[route]}>
-      <AnalysisProvider initialResult={initialResult}>
+      <AnalysisProvider initialResult={initialResult} initialCase={initialCase}>
         <App />
       </AnalysisProvider>
     </MemoryRouter>,

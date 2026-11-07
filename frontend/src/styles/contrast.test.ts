@@ -43,6 +43,7 @@ describe('Contraste dos tokens de cor', () => {
     ['error', 'error-surface'],
     ['ink', 'error-surface'],
     ['warning-ink', 'warning-surface'],
+    ['warning-ink', 'surface'],
   ])('texto %s sobre %s atinge 4,5:1', (foreground, background) => {
     expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5)
   })

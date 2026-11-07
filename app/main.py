@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.errors import register_exception_handlers
 from app.api.routes import router
 from app.coordinator import build_coordinator
+from app.llm.service import build_llm_service
 
 logger = logging.getLogger(__name__)
 
@@ -23,14 +24,28 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
     Se a inicialização falhar, a API continua no ar para ``/health`` e
     ``/cases/validate``, e as análises respondem HTTP 503.
+
+    O serviço de LLM é opcional e não contata o Ollama aqui: uma configuração
+    inválida apenas desativa as funções que dependem do LLM.
     """
+    app.state.llm_service = None
+    try:
+        app.state.llm_service = build_llm_service()
+    except Exception:
+        logger.exception("Configuração do LLM inválida; integração desativada.")
+
     app.state.coordinator = None
     try:
-        app.state.coordinator = build_coordinator()
+        app.state.coordinator = build_coordinator(llm_service=app.state.llm_service)
     except Exception:
         logger.exception("Falha ao inicializar os agentes; análises indisponíveis.")
+
     yield
+
     app.state.coordinator = None
+    if app.state.llm_service is not None:
+        app.state.llm_service.close()
+        app.state.llm_service = None
 
 
 app = FastAPI(title="AgroDecision API", lifespan=lifespan)

@@ -107,3 +107,40 @@
   margin: 0;
   font-weight: 600;
 }
+
+/* Origem dos valores: o texto carrega a informação, a borda apenas a reforça. */
+.origin {
+  margin: 0.25rem 0 0;
+  padding-left: 0.5rem;
+  border-left: 3px solid var(--color-control-border);
+  color: var(--color-ink);
+  font-size: 0.875rem;
+}
+
+.originPending {
+  padding: 0.25rem 0.5rem;
+  border-left-color: var(--color-warning-border);
+  background: var(--color-warning-surface);
+  color: var(--color-warning-ink);
+}
+
+.originReport {
+  border-left-color: var(--color-green);
+}
+
+.form .observation {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.form .observation legend {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}

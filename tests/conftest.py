@@ -5,6 +5,10 @@ from app.data.generator import DEFAULT_OUTPUT_PATH, load_dataset
 from app.models.dataset import LabeledCase
 
 
+def pytest_configure(config):
+    config.addinivalue_line("markers", "ollama: exige o Ollama real (opcional)")
+
+
 @pytest.fixture(scope="session")
 def labeled_cases() -> list[LabeledCase]:
     return load_dataset(DEFAULT_OUTPUT_PATH).cases

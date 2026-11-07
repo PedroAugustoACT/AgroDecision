@@ -4,7 +4,9 @@ A mesma função é usada no treinamento e na inferência, o que garante que os
 estados observados na inferência sejam exatamente os vistos no treinamento.
 """
 
-from typing import Final
+from collections.abc import Mapping
+from itertools import product
+from typing import Any, Final
 
 from app.agents.bayesian.thresholds import (
     IRRIGATION_INTERVAL_HIGH_FROM_DAYS,
@@ -72,3 +74,31 @@ def discretize_case(case: AgriculturalCase) -> dict[str, str]:
         ),
     }
 
+
+
+def possible_biotic_states(
+    insects_observed: bool | None, spots_observed: bool | None
+) -> tuple[str, ...]:
+    """Estados compatíveis com o que se sabe; ``None`` significa desconhecido."""
+    insects = (False, True) if insects_observed is None else (insects_observed,)
+    spots = (False, True) if spots_observed is None else (spots_observed,)
+    return tuple(
+        discretize_biotic_indicators(*combination)
+        for combination in product(insects, spots)
+    )
+
+
+def discretize_known_facts(facts: Mapping[str, Any]) -> dict[str, str]:
+    """Estados das variáveis conhecidas, sem incluir os indicadores bióticos."""
+    states = {}
+    if facts["soil_moisture"] is not None:
+        states[SOIL_MOISTURE] = discretize_soil_moisture(facts["soil_moisture"])
+    if facts["days_since_last_irrigation"] is not None:
+        states[IRRIGATION_INTERVAL] = discretize_irrigation_interval(
+            facts["days_since_last_irrigation"]
+        )
+    if facts["temperature"] is not None:
+        states[TEMPERATURE] = discretize_temperature(facts["temperature"])
+    if facts["nutritional_indicator"] is not None:
+        states[NUTRITIONAL_INDICATOR] = facts["nutritional_indicator"]
+    return states

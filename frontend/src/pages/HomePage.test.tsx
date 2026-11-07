@@ -8,11 +8,25 @@ describe('Página inicial', () => {
     renderApp('/')
 
     expect(screen.getByRole('heading', { level: 1, name: 'AgroDecision' })).toBeInTheDocument()
-    for (const agent of ['Simbólico', 'Bayesiano', 'Neuro-simbólico']) {
+    for (const agent of ['Simbólico', 'Bayesiano', 'Neuro-simbólico', 'LLM']) {
       expect(screen.getByRole('heading', { level: 3, name: agent })).toBeInTheDocument()
     }
     expect(screen.getByRole('heading', { name: 'Protótipo experimental' })).toBeInTheDocument()
     expect(screen.getAllByText(/não substitu/i).length).toBeGreaterThan(0)
+  })
+
+  it('apresenta o LLM como agente e os recursos de linguagem natural', () => {
+    renderApp('/')
+
+    const section = screen.getByRole('region', { name: 'Linguagem natural, com um modelo local' })
+    expect(section).toHaveTextContent('Além de atuar como agente')
+    expect(screen.getByText(/não define a hipótese final/)).toBeVisible()
+    for (const feature of ['Preenchimento por relato', 'Explicação dos resultados']) {
+      expect(screen.getByRole('heading', { level: 3, name: feature })).toBeInTheDocument()
+    }
+    expect(
+      screen.getByRole('heading', { name: 'Quatro agentes, um mesmo caso' }),
+    ).toBeInTheDocument()
   })
 
   it('leva ao formulário e move o foco para o título da nova página', async () => {

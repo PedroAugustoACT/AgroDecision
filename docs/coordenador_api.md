@@ -98,6 +98,13 @@ A API fica em `http://127.0.0.1:8000`, e a documentação OpenAPI, em `http://12
 | `POST /cases/analyze/bayesian` | Executa somente o agente Bayesiano | `BayesianResult` |
 | `POST /cases/analyze/neurosymbolic` | Executa a análise híbrida | `NeuroSymbolicResult` |
 
+| `POST /cases/analyze/llm` | Executa o agente LLM (exige o Ollama) | `LLMAgentResult` |
+| `POST /cases/analyze/report` | Análise neuro-simbólica de um relato (exige o Ollama) | `ReportAnalysisResult` |
+
+`POST /cases/analyze` nunca executa os agentes que usam LLM: a análise consolidada não depende do Ollama e `final_hypothesis` continua sendo a do agente neuro-simbólico. Nas rotas com LLM, uma falha prevista mantém o `code` específico, e qualquer outra vira `500`.
+
+`POST /cases/extract`, `POST /cases/explain` e `GET /health/llm` não passam pelo coordenador: veja [docs/llm.md](llm.md).
+
 `/health` mantém o contrato da Sprint 1; a prontidão ficou em uma rota separada para não alterá-lo.
 
 ### Entrada

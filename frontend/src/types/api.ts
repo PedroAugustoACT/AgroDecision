@@ -90,6 +90,102 @@ export interface AnalysisTraceability {
   bayesian_training: TrainingProvenance
 }
 
+export const EXTRACTABLE_FIELDS = [
+  'soil_moisture',
+  'temperature',
+  'days_since_last_irrigation',
+  'nutritional_indicator',
+  'insects_observed',
+  'spots_observed',
+] as const
+export type ExtractableField = (typeof EXTRACTABLE_FIELDS)[number]
+
+export const FIELD_STATUSES = ['identified', 'not_reported', 'needs_confirmation'] as const
+export type FieldStatus = (typeof FIELD_STATUSES)[number]
+
+export interface FieldSource {
+  status: FieldStatus
+  source_text: string | null
+  note: string | null
+}
+
+/** `null` significa desconhecido: não equivale a `false` nem a zero. */
+export interface ExtractedAgriculturalData {
+  soil_moisture: number | null
+  temperature: number | null
+  days_since_last_irrigation: number | null
+  nutritional_indicator: NutritionalIndicator | null
+  insects_observed: boolean | null
+  spots_observed: boolean | null
+}
+
+export interface CaseExtractionResponse {
+  extracted_data: ExtractedAgriculturalData
+  field_sources: Record<ExtractableField, FieldSource>
+  model: string
+}
+
+export interface ProtocolCitation {
+  protocol_id: string
+  protocol_title: string
+  criterion_id: string
+  criterion_text: string
+}
+
+export interface LLMHypothesisAssessment {
+  hypothesis: HypothesisCode
+  justification: string
+  citation: ProtocolCitation
+}
+
+/** Opinião do agente LLM: não define `final_hypothesis`. */
+export interface LLMAgentResult {
+  agent_name: string
+  agent_version: string
+  case_id: string
+  model: string
+  protocols_version: string
+  most_likely_hypothesis: HypothesisCode
+  assessments: LLMHypothesisAssessment[]
+  attempts: number
+  disclaimer: string
+}
+
+export const RULE_STATUSES = ['fired', 'not_fired', 'undetermined'] as const
+export type RuleStatus = (typeof RULE_STATUSES)[number]
+
+export interface RuleAssessment {
+  rule_id: string
+  hypothesis: HypothesisCode
+  status: RuleStatus
+  missing_fields: string[]
+}
+
+export interface ReportAnalysisResult {
+  case_id: string
+  most_likely_hypothesis: HypothesisCode
+  /** Com empate, `most_likely_hypothesis` é só um desempate, não uma conclusão. */
+  tied_top: boolean
+  hypotheses: HypothesisScore[]
+  rule_assessments: RuleAssessment[]
+  agreement: AgreementStatus | null
+  unknown_fields: string[]
+  decisive_fields: string[]
+  complete: boolean
+  observed_states: Record<string, string>
+  explanation: string
+  agent_name: string
+  agent_version: string
+  extraction: CaseExtractionResponse
+  disclaimer: string
+}
+
+export interface CaseExplanationResponse {
+  case_id: string
+  explanation: string
+  model: string
+}
+
 export interface AgriculturalAnalysisResponse {
   case_id: string
   crop: string

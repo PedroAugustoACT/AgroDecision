@@ -1,9 +1,9 @@
 # Interface web (frontend)
 
-Aplicação React que permite preencher um caso agrícola, enviá-lo à API e comparar os resultados dos três agentes. Fica em `frontend/`, no mesmo repositório do backend, e não contém nenhuma regra de análise: tudo o que exibe vem de `POST /cases/analyze`.
+Aplicação React que permite preencher um caso agrícola, enviá-lo à API e comparar os resultados dos três agentes. Fica em `frontend/`, no mesmo repositório do backend, e não contém nenhuma regra de análise: os resultados exibidos vêm de `POST /cases/analyze`. Desde a Sprint 9, o preenchimento pode começar por um relato textual e os resultados podem receber uma explicação em linguagem natural. Desde a Sprint 10, os resultados incluem o agente LLM, e o relato pode receber uma análise neuro-simbólica preliminar. Tudo isso usa um LLM local ([docs/llm.md](llm.md)).
 
 > [!IMPORTANT]
-> Os resultados são **experimentais** e baseados em dados **sintéticos**. A interface não apresenta diagnóstico nem recomendação agronômica e não substitui a avaliação técnica. Esta sprint não usa LLM nem IA generativa.
+> Os resultados são **experimentais** e baseados em dados **sintéticos**. A interface não apresenta diagnóstico nem recomendação agronômica e não substitui a avaliação técnica. O agente LLM dá uma opinião ao lado das demais e não define a hipótese final.
 
 ## Tecnologias
 
@@ -67,25 +67,25 @@ frontend/
     ├── App.tsx               # Rotas
     ├── main.tsx
     ├── components/
-    │   ├── form/             # CaseForm, ErrorSummary
+    │   ├── form/             # CaseForm, ErrorSummary, ReportPanel
     │   ├── layout/           # Layout, PageHeading
     │   └── results/          # Um componente por bloco de resultado
-    ├── context/              # Caso e resultado atuais, em memória
-    ├── hooks/                # useAnalysisRequest, useAnalysisSession
+    ├── context/              # Caso, relato, origens, resultado e explicação, em memória
+    ├── hooks/                # useSingleRequest, useAnalysisRequest, useAnalysisSession
     ├── pages/                # Início, análise, resultados, não encontrada
     ├── services/             # Cliente HTTP e conferência da resposta
     ├── styles/               # Tokens e estilos globais
     ├── test/                 # Utilitários, testes de acessibilidade e fixtures
     ├── types/                # Contratos da API
-    └── utils/                # Validação, formatação e rótulos
+    └── utils/                # Validação, formatação, rótulos e aplicação da extração
 ```
 
 ## Telas
 
 | Rota | Tela | Conteúdo |
 |---|---|---|
-| `/` | Início | Propósito, os três agentes, caráter experimental |
-| `/analise` | Formulário | Campos de `AgriculturalCase`, envio e limpeza |
+| `/` | Início | Propósito, os quatro agentes, os recursos de linguagem natural, caráter experimental |
+| `/analise` | Formulário | Escolha do modo de preenchimento, relato opcional, campos de `AgriculturalCase`, envio e limpeza |
 | `/resultados` | Resultados | Blocos abaixo; sem análise, orienta a preencher o formulário |
 
 O bloco de resultados é composto por:
@@ -94,12 +94,56 @@ O bloco de resultados é composto por:
 - **Resultado neuro-simbólico:** hipótese final, pontuação, concordância, peso aplicado, explicação do agente e composição das pontuações (expansível).
 - **Resultado simbólico:** hipóteses ativadas, com regras, descrições e valores observados.
 - **Resultado Bayesiano:** as cinco probabilidades e os estados observados pela rede.
-- **Comparação entre agentes:** resultado de cada agente e tabela por hipótese.
+- **Resultado do agente LLM:** executado por ação do usuário, com a hipótese apontada, a justificativa e o critério citado de cada protocolo.
+- **Comparação entre agentes:** resultado de cada agente, incluindo o LLM depois de executado, e tabela por hipótese.
 - **Rastreabilidade (expansível):** versões, dataset, seed e casos de treinamento.
+- **Explicação em linguagem natural:** gerada somente quando o usuário pede, depois dos blocos estruturados, que não são alterados.
+
+## Preenchimento assistido por relato
+
+A tela `/analise` começa em **Preenchimento manual**, com o formulário idêntico ao da Sprint 8. A opção **Preenchimento assistido por relato textual** mostra o painel do relato acima do formulário, que continua visível.
+
+1. O usuário escreve o relato (até 2000 caracteres) e aciona **Extrair dados do relato**.
+2. `POST /cases/extract` responde em até um minuto. O carregamento é anunciado e a análise fica bloqueada enquanto isso.
+3. Os campos identificados preenchem o formulário. Nada é enviado à análise.
+4. O usuário revisa, corrige e completa os dados, e aciona **Analisar caso**, que usa o fluxo de sempre.
+
+Cada campo passa a exibir sua origem, em texto, associada ao controle por `aria-describedby`:
+
+| Estado | Texto exibido | Marcador visual adicional |
+|---|---|---|
+| Identificado pelo LLM | `Origem: identificado no relato.` e o trecho citado | `✓` e borda verde |
+| Não mencionado | `Pendente: não mencionado no relato. Informe este dado.` | Borda e fundo de aviso |
+| Requer confirmação | `Pendente: requer confirmação.`, o motivo e o trecho, se houver | Borda e fundo de aviso |
+| Informado ou corrigido | `Origem: informado ou corrigido por você.` | `✎` e borda neutra |
+
+Regras do fluxo:
+
+- **Observações pendentes.** Uma caixa de seleção desmarcada não distingue "não" de "não informado". Depois de uma extração, insetos e manchas deixam de ser opcionais, e a tela deixa de dizer isso: viram um grupo Sim/Não sem opção inicial marcada. Se o relato não trouxe a informação, a análise fica bloqueada até o usuário responder, com erro no resumo e no campo.
+- **Indicador nutricional.** Quando o relato não trata do assunto, o campo fica vazio, e não em `desconhecido`: esse valor influencia a análise, então a escolha é do usuário.
+- **O que o usuário digitou prevalece.** Um valor informado antes ou durante a extração, ou corrigido depois dela, não é substituído por uma nova extração.
+- **`case_id` e `crop` não vêm do modelo.** Com o identificador vazio, a aplicação gera `RELATO-<base36 do horário>`, que o usuário pode editar. `crop` continua fixo em `tomateiro`.
+- **Voltar ao manual.** O relato, os valores e as origens são mantidos; só o painel é ocultado. **Limpar dados** remove tudo, inclusive o relato e as origens, e devolve as caixas de seleção.
+
+## Análise neuro-simbólica preliminar
+
+No modo de relato, **Analisar o relato agora** chama `POST /cases/analyze/report`. A tela mostra a hipótese mais pontuada (ou informa que nenhuma se destaca, quando o relato não traz fatos utilizáveis), a situação de cada regra (ativada, não ativada ou indeterminada), a relação entre regras e rede, marcada como provisória enquanto faltarem fatos, e os dados que decidiriam as regras em aberto.
+
+Essa análise não preenche o formulário, não leva a `/resultados` e não substitui a análise do caso confirmado. O formulário fica bloqueado para envio enquanto ela está em andamento.
+
+## Agente LLM
+
+Depende do Ollama e leva dezenas de segundos, por isso não faz parte de `POST /cases/analyze`: a seção **Resultado do agente LLM**, entre o Bayesiano e a comparação, oferece **Executar agente LLM**, que envia o caso confirmado a `POST /cases/analyze/llm`. Nenhuma chamada ocorre ao abrir a página. Uma falha é informada na própria seção, sem afetar os demais blocos, e um novo resultado descarta a opinião anterior.
+
+## Explicação dos resultados
+
+A seção **Explicação em linguagem natural** oferece a ação **Gerar explicação**. Nenhuma chamada é feita ao abrir a página, e novos cliques são ignorados durante a geração, que leva até dois minutos.
+
+A resposta de `POST /cases/analyze` é enviada sem alterações a `POST /cases/explain`. Ao concluir, o botão sai de cena, o foco vai para o texto e a explicação fica guardada na sessão: voltar ao formulário e retornar não gera outra chamada. Um novo resultado descarta a explicação anterior.
 
 ## Integração com a API
 
-A interface usa somente `POST /cases/analyze`, que já traz os três resultados e a rastreabilidade. Não há requisições separadas por agente nem verificação prévia em `/health/ready`: um `503` na própria análise já informa que o serviço não está pronto.
+Os resultados vêm somente de `POST /cases/analyze`, que já traz os três resultados e a rastreabilidade. Não há requisições separadas por agente nem verificação prévia em `/health/ready`: um `503` na própria análise já informa que o serviço não está pronto.
 
 O corpo enviado contém exatamente os campos de `AgriculturalCase`. `crop` é fixado em `tomateiro`, e não existe campo para `expected_class`.
 
@@ -118,6 +162,18 @@ Os tipos de `src/types/api.ts` espelham `app/models/`. Como tipos não existem e
 
 As mensagens são fixas no frontend. O `detail` do backend não é exibido, inclusive o texto em inglês do Pydantic no `422`.
 
+Nas rotas do LLM, a mensagem é escolhida pelo campo `code` da resposta. O limite de espera é de 150 s, maior que o pior caso do backend com a configuração padrão (duas chamadas de 60 s). Se `OLLAMA_TIMEOUT_SECONDS` for aumentado, ajuste `LLM_REQUEST_TIMEOUT_MS` em `src/services/api.ts`.
+
+| Situação | Mensagem | Efeito |
+|---|---|---|
+| `llm_unavailable` | Ollama indisponível; verificar se está em execução | Formulário e resultados continuam disponíveis |
+| `llm_model_not_found` | Modelo não instalado | Idem |
+| `llm_disabled` | Integração desativada | Idem |
+| `llm_timeout`, ou 150 s sem resposta | O modelo não respondeu a tempo | Idem; o usuário pode repetir |
+| `llm_invalid_response`, ou resposta fora do contrato | Resposta inválida, descartada | Nada é aplicado ao formulário nem exibido como explicação |
+| HTTP `422` | Conteúdo recusado pela API | Idem |
+| Falha de conexão | Verificar a conexão e o backend | Idem |
+
 ## Decisões
 
 - **Sem Recharts.** As distribuições têm cinco valores. Uma tabela semântica com barras em CSS é ao mesmo tempo o gráfico e sua alternativa textual, sem dependência adicional.
@@ -128,6 +184,8 @@ As mensagens são fixas no frontend. O `detail` do backend não é exibido, incl
 - **Campos numéricos como texto.** Evita os problemas de `type="number"` com vírgula decimal e leitores de tela. A conversão ocorre na validação, que aceita vírgula ou ponto.
 - **Sem valores iniciais.** Os campos numéricos e o indicador nutricional começam vazios, para não sugerir um caso típico. As observações começam desmarcadas, como o padrão `false` da API.
 - **Estado em memória.** O caso e o resultado ficam em um contexto React. Sair do formulário e voltar preserva os dados. Um novo envio apaga o resultado anterior antes de começar, para que uma falha não deixe na tela um resultado que não corresponde ao caso atual.
+- **Requisição única compartilhada.** `useSingleRequest` concentra a prevenção de envios duplicados e o cancelamento ao sair da tela, para análise, extração e explicação.
+- **Modo guardado na sessão.** O modo, o relato e as origens ficam no contexto, junto com o caso: sair do formulário e voltar não perde a revisão em andamento.
 - **CORS no backend, sem proxy.** Única mudança no backend: `CORSMiddleware` em `app/main.py`, restrito às origens de desenvolvimento, aos métodos `GET` e `POST` e ao cabeçalho `Content-Type`.
 
 ## Acessibilidade
@@ -160,12 +218,19 @@ Recursos implementados:
 | Zoom de 200% | Simulado com viewport de 640 px, sem rolagem horizontal | Aprovado por simulação |
 | Espaçamento de texto (1.4.12) | Chrome real, formulário com os valores da WCAG | Sem perda de conteúdo detectada pelo axe |
 | Erros do formulário | Chrome real: foco no resumo, mensagens e correção | Aprovado |
+| Regras automatizadas nos estados da Sprint 9 | `axe-core` no jsdom: relato, erro do relato, extração em andamento, campos extraídos e pendentes, falha da extração, explicação em andamento, concluída e com falha | Sem violações |
+| Teclado no relato | Testing Library: modo, relato, extração e opções Sim/Não somente pelo teclado | Aprovado |
+| Fluxos da Sprint 10 de ponta a ponta | Chrome real (headless), API e `qwen3:4b` reais: análise preliminar do relato e agente LLM | Aprovado |
+| `axe-core` com contraste renderizado (Sprint 10) | Chrome real, em 1280 px e 320 px: início, análise preliminar e agente LLM | Sem violações |
+| Fluxo da Sprint 9 de ponta a ponta | Chrome real (headless), API e `qwen3:4b` reais: relato, extração, pendências, análise e explicação, com foco no texto ao final | Aprovado |
+| `axe-core` com contraste renderizado (Sprint 9) | Chrome real: relato, campos extraídos, pendências, resultados e explicação em 1280 px; campos extraídos e explicação em 320 px | Sem violações |
+| Refluxo dos novos estados | Chrome real, 320 px, sem rolagem horizontal da página | Aprovado |
 
 ### Pendente de verificação manual
 
 Estes itens exigem uma pessoa e **não foram executados**:
 
-- [ ] **Leitor de tela (NVDA ou Narrador):** percorrer o fluxo completo e confirmar o anúncio do título de cada página, das dicas e erros dos campos, do status de carregamento, do alerta de falha e das tabelas.
+- [ ] **Leitor de tela (NVDA ou Narrador):** percorrer o fluxo completo e confirmar o anúncio do título de cada página, das dicas e erros dos campos, do status de carregamento, do alerta de falha e das tabelas. Incluir os itens da Sprint 9: origem de cada campo, grupos Sim/Não, conclusão da extração e chegada da explicação.
 - [ ] **Zoom real de 200% e 400%** pelo navegador, em todas as telas.
 - [ ] **Alto contraste do Windows:** conferir barras, foco e botões.
 - [ ] **Teclado do início ao fim** em Firefox e Edge, além do Chrome.
@@ -178,7 +243,9 @@ cd frontend
 npm test
 ```
 
-São 123 testes em 8 arquivos, todos com `fetch` simulado. Cobrem as páginas, a validação e seus limites, o corpo enviado, os tratamentos de `422`, `503`, `500`, rede, tempo limite e resposta incompatível, a prevenção de envios duplicados, os cinco blocos de resultado, a navegação por teclado e a análise com `axe-core`.
+São 223 testes em 13 arquivos, todos com `fetch` simulado: nenhum depende do backend nem do Ollama. Cobrem as páginas, a validação e seus limites, o corpo enviado, os tratamentos de `422`, `503`, `500`, rede, tempo limite e resposta incompatível, a prevenção de envios duplicados, os cinco blocos de resultado, a navegação por teclado e a análise com `axe-core`.
+
+Os testes da Sprint 9 estão em `src/pages/ReportExtraction.test.tsx` (modos, extração, pendências, origens, confirmação e falhas), `src/components/results/ExplanationSection.test.tsx`, `src/utils/extraction.test.ts`, `src/services/api.test.ts` e `src/test/accessibility.test.tsx`. Os da Sprint 10 estão em `src/components/results/LLMAgentSection.test.tsx` e `src/components/form/ReportAnalysis.test.tsx`.
 
 O CORS é coberto no backend, em `tests/test_cors.py`.
 
@@ -190,5 +257,8 @@ Para testes manuais, [docs/massas_de_teste.md](massas_de_teste.md) reúne casos 
 - **Sem persistência.** Recarregar a página apaga o caso e o resultado. Não há histórico.
 - **Somente desenvolvimento local.** O CORS libera apenas o servidor do Vite; `npm run preview` (porta 4173) é bloqueado. Publicar o `dist` exige incluir a origem no backend, definir `VITE_API_BASE_URL` e configurar o servidor para devolver `index.html` nas rotas.
 - **Texto do backend em formato próprio.** `explanation` e `summary` são exibidos sem alteração, com ponto decimal e em ordem própria, enquanto a interface usa vírgula.
+- **Qualidade da extração.** O modelo pode deixar de identificar dados presentes no relato, por isso a revisão de todos os campos faz parte do fluxo. Medições em [docs/llm.md](llm.md).
+- **Agente LLM sob demanda.** Não roda sozinho com a análise, para não fazer o usuário esperar nem depender do Ollama. Em computadores mais rápidos, poderia iniciar automaticamente.
+- **Tempo de resposta.** As funções com LLM levam dezenas de segundos em CPU. A espera é anunciada, mas não há barra de progresso nem cancelamento manual.
 - **Sem modo escuro.** A interface usa somente o tema claro.
 - **Conformidade WCAG não declarada,** pelas pendências acima.

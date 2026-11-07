@@ -2,6 +2,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { PageHeading } from '../components/layout/PageHeading'
 import { BayesianSection } from '../components/results/BayesianSection'
 import { ComparisonSection } from '../components/results/ComparisonSection'
+import { ExplanationSection } from '../components/results/ExplanationSection'
+import { LLMAgentSection } from '../components/results/LLMAgentSection'
 import { NeuroSymbolicSection } from '../components/results/NeuroSymbolicSection'
 import { SymbolicSection } from '../components/results/SymbolicSection'
 import { TraceabilitySection } from '../components/results/TraceabilitySection'
@@ -10,7 +12,7 @@ import styles from './ResultsPage.module.css'
 
 export function ResultsPage() {
   const navigate = useNavigate()
-  const { result, startNewAnalysis } = useAnalysisSession()
+  const { result, llmAgentResult, startNewAnalysis } = useAnalysisSession()
 
   if (!result) {
     return (
@@ -48,8 +50,10 @@ export function ResultsPage() {
         <NeuroSymbolicSection result={result} />
         <SymbolicSection result={result.symbolic_result} />
         <BayesianSection result={result.bayesian_result} />
-        <ComparisonSection result={result} />
+        <LLMAgentSection />
+        <ComparisonSection result={result} llmResult={llmAgentResult} />
         <TraceabilitySection result={result} />
+        <ExplanationSection result={result} />
       </div>
 
       <div className={styles.actions}>

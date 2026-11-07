@@ -1,14 +1,28 @@
-import { AGREEMENT_STATUSES, HYPOTHESIS_CODES } from '../types/api'
+import {
+  AGREEMENT_STATUSES,
+  EXTRACTABLE_FIELDS,
+  FIELD_STATUSES,
+  HYPOTHESIS_CODES,
+  NUTRITIONAL_INDICATORS,
+  RULE_STATUSES,
+} from '../types/api'
 import type {
   AgentResult,
   AgreementStatus,
   AgriculturalAnalysisResponse,
   BayesianResult,
+  CaseExplanationResponse,
+  CaseExtractionResponse,
   Evidence,
+  FieldSource,
   HypothesisCode,
   HypothesisProbability,
   HypothesisScore,
+  LLMAgentResult,
+  LLMHypothesisAssessment,
   NeuroSymbolicResult,
+  ReportAnalysisResult,
+  RuleAssessment,
   TrainingProvenance,
 } from '../types/api'
 
@@ -131,6 +145,113 @@ function isTrainingProvenance(value: unknown): value is TrainingProvenance {
     typeof value.dataset_seed === 'number' &&
     typeof value.training_cases === 'number' &&
     typeof value.synthetic === 'boolean'
+  )
+}
+
+function isNullableNumber(value: unknown): boolean {
+  return value === null || (typeof value === 'number' && Number.isFinite(value))
+}
+
+function isNullableBoolean(value: unknown): boolean {
+  return value === null || typeof value === 'boolean'
+}
+
+function isNullableString(value: unknown): boolean {
+  return value === null || isString(value)
+}
+
+function isFieldSource(value: unknown): value is FieldSource {
+  return (
+    isRecord(value) &&
+    FIELD_STATUSES.some((status) => status === value.status) &&
+    isNullableString(value.source_text) &&
+    isNullableString(value.note)
+  )
+}
+
+export function isExtractionResponse(value: unknown): value is CaseExtractionResponse {
+  if (!isRecord(value) || !isRecord(value.extracted_data) || !isRecord(value.field_sources)) {
+    return false
+  }
+  const data = value.extracted_data
+  const sources = value.field_sources
+  return (
+    isString(value.model) &&
+    isNullableNumber(data.soil_moisture) &&
+    isNullableNumber(data.temperature) &&
+    isNullableNumber(data.days_since_last_irrigation) &&
+    (data.nutritional_indicator === null ||
+      NUTRITIONAL_INDICATORS.some((option) => option === data.nutritional_indicator)) &&
+    isNullableBoolean(data.insects_observed) &&
+    isNullableBoolean(data.spots_observed) &&
+    EXTRACTABLE_FIELDS.every((field) => isFieldSource(sources[field]))
+  )
+}
+
+function isLlmAssessment(value: unknown): value is LLMHypothesisAssessment {
+  if (!isRecord(value) || !isRecord(value.citation)) return false
+  const { citation } = value
+  return (
+    isHypothesis(value.hypothesis) &&
+    isString(value.justification) &&
+    isString(citation.protocol_id) &&
+    isString(citation.protocol_title) &&
+    isString(citation.criterion_id) &&
+    isString(citation.criterion_text)
+  )
+}
+
+export function isLlmAgentResult(value: unknown): value is LLMAgentResult {
+  return (
+    isRecord(value) &&
+    hasAgentIdentity(value) &&
+    isString(value.model) &&
+    isString(value.protocols_version) &&
+    isHypothesis(value.most_likely_hypothesis) &&
+    isListOf(value.assessments, isLlmAssessment) &&
+    value.assessments.length > 0 &&
+    value.assessments[0].hypothesis === value.most_likely_hypothesis &&
+    isString(value.disclaimer)
+  )
+}
+
+function isRuleAssessment(value: unknown): value is RuleAssessment {
+  return (
+    isRecord(value) &&
+    isString(value.rule_id) &&
+    isHypothesis(value.hypothesis) &&
+    RULE_STATUSES.some((status) => status === value.status) &&
+    isListOf(value.missing_fields, isString)
+  )
+}
+
+export function isReportAnalysisResult(value: unknown): value is ReportAnalysisResult {
+  return (
+    isRecord(value) &&
+    hasAgentIdentity(value) &&
+    isHypothesis(value.most_likely_hypothesis) &&
+    isListOf(value.hypotheses, isHypothesisScore) &&
+    coversAllHypotheses(value.hypotheses.map((item) => item.hypothesis)) &&
+    sumsToOne(value.hypotheses.map((item) => item.score)) &&
+    value.hypotheses[0].hypothesis === value.most_likely_hypothesis &&
+    typeof value.tied_top === 'boolean' &&
+    isListOf(value.rule_assessments, isRuleAssessment) &&
+    (value.agreement === null || isAgreement(value.agreement)) &&
+    isListOf(value.unknown_fields, isString) &&
+    isListOf(value.decisive_fields, isString) &&
+    typeof value.complete === 'boolean' &&
+    isExtractionResponse(value.extraction) &&
+    isString(value.disclaimer)
+  )
+}
+
+export function isExplanationResponse(value: unknown): value is CaseExplanationResponse {
+  return (
+    isRecord(value) &&
+    isString(value.case_id) &&
+    isString(value.model) &&
+    isString(value.explanation) &&
+    value.explanation.trim() !== ''
   )
 }
 

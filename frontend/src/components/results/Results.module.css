@@ -220,3 +220,48 @@
     forced-color-adjust: none;
   }
 }
+
+/* Explicação em linguagem natural */
+.explanationStatus {
+  min-height: 1.5em;
+  margin: 0.5rem 0 0;
+  font-weight: 600;
+}
+
+.explanationFailure {
+  max-width: 48rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-error);
+  background: var(--color-error-surface);
+}
+
+.explanationFailure h3 {
+  margin: 0 0 0.25rem;
+  color: var(--color-error);
+  font-size: 1rem;
+}
+
+.explanationFailure p {
+  margin: 0;
+}
+
+.explanationFailure p + p {
+  margin-top: 0.25rem;
+}
+
+.explanation {
+  max-width: 48rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.explanation p {
+  margin: 0 0 0.75rem;
+}
+
+.explanation .explanationSource {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+}

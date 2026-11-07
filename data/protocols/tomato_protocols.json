@@ -1,0 +1,65 @@
+{
+  "metadata": {
+    "name": "protocolos_sinteticos_tomateiro",
+    "version": "1.0.0",
+    "synthetic": true,
+    "description": "Protocolos fictícios criados para o experimento acadêmico. Os limiares são artificiais e não são parâmetros agronômicos validados."
+  },
+  "protocols": [
+    {
+      "protocol_id": "PROT-H0",
+      "hypothesis": "H0",
+      "title": "Ausência de indícios de estresse",
+      "criteria": [
+        {
+          "criterion_id": "C-H0-1",
+          "text": "Nenhum critério de estresse é atendido: não há falta de água, a temperatura é de até 35 °C, o indicador nutricional não é baixo e não há insetos nem manchas. Isso indica apenas ausência de indícios, não que a planta esteja saudável."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PROT-H1",
+      "hypothesis": "H1",
+      "title": "Estresse hídrico",
+      "criteria": [
+        {
+          "criterion_id": "C-H1-1",
+          "text": "A umidade do solo está abaixo de 30% e a última irrigação ocorreu há 3 dias ou mais."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PROT-H2",
+      "hypothesis": "H2",
+      "title": "Estresse térmico",
+      "criteria": [
+        {
+          "criterion_id": "C-H2-1",
+          "text": "A temperatura está acima de 35 °C."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PROT-H3",
+      "hypothesis": "H3",
+      "title": "Possível deficiência nutricional",
+      "criteria": [
+        {
+          "criterion_id": "C-H3-1",
+          "text": "O indicador nutricional é baixo."
+        }
+      ]
+    },
+    {
+      "protocol_id": "PROT-H4",
+      "hypothesis": "H4",
+      "title": "Possível estresse biótico",
+      "criteria": [
+        {
+          "criterion_id": "C-H4-1",
+          "text": "Foram observados insetos ou manchas nas plantas."
+        }
+      ]
+    }
+  ]
+}

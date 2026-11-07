@@ -1,11 +1,16 @@
 import { HYPOTHESIS_CODES } from '../../types/api'
-import type { AgriculturalAnalysisResponse } from '../../types/api'
+import type { AgriculturalAnalysisResponse, LLMAgentResult } from '../../types/api'
 import { formatProbability, formatScore } from '../../utils/format'
 import { AGREEMENT_INFO, hypothesisName } from '../../utils/hypotheses'
 import { ScrollableTable } from './ScrollableTable'
 import styles from './Results.module.css'
 
-export function ComparisonSection({ result }: { result: AgriculturalAnalysisResponse }) {
+interface ComparisonSectionProps {
+  result: AgriculturalAnalysisResponse
+  llmResult: LLMAgentResult | null
+}
+
+export function ComparisonSection({ result, llmResult }: ComparisonSectionProps) {
   const { symbolic_result: symbolic, bayesian_result: bayesian } = result
   const integrated = result.neurosymbolic_result
   const agreement = AGREEMENT_INFO[result.agreement]
@@ -65,6 +70,15 @@ export function ComparisonSection({ result }: { result: AgriculturalAnalysisResp
             <td>
               {hypothesisName(result.final_hypothesis)} (
               {formatScore(scoreOf(result.final_hypothesis))})
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">LLM</th>
+            <td>Opinião baseada em protocolos</td>
+            <td>
+              {llmResult
+                ? `${hypothesisName(llmResult.most_likely_hypothesis)} (não define a hipótese final)`
+                : 'Não executado'}
             </td>
           </tr>
         </tbody>

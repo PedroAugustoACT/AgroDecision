@@ -1,8 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { analysisResponse, jsonResponse, mockFetch } from '../test/helpers'
+import { explanationResponse, extractionResponse } from '../test/llmFixtures'
 import type { AgriculturalCase } from '../types/api'
-import { analyzeCase, ApiError } from './api'
-import { isAnalysisResponse } from './responseValidation'
+import { analyzeCase, ApiError, explainResult, extractCase } from './api'
+import {
+  isAnalysisResponse,
+  isExplanationResponse,
+  isExtractionResponse,
+} from './responseValidation'
 
 const CASE: AgriculturalCase = {
   case_id: 'CASE-001',
@@ -174,5 +179,110 @@ describe('isAnalysisResponse', () => {
     const data = clone()
     mutate(data)
     expect(isAnalysisResponse(data)).toBe(false)
+  })
+})
+
+describe('Chamadas ao LLM', () => {
+  async function extractionFailure(): Promise<ApiError> {
+    const error = await extractCase('Solo seco.').catch((caught: unknown) => caught)
+    expect(error).toBeInstanceOf(ApiError)
+    return error as ApiError
+  }
+
+  it('extractCase devolve a resposta validada', async () => {
+    const response = extractionResponse({ soil_moisture: 35 })
+    mockFetch(async () => jsonResponse(response))
+
+    await expect(extractCase('Solo seco.')).resolves.toEqual(response)
+  })
+
+  it.each([
+    ['llm_disabled', 503],
+    ['llm_unavailable', 503],
+    ['llm_model_not_found', 503],
+    ['llm_timeout', 504],
+    ['llm_invalid_response', 502],
+  ])('traduz o código %s', async (code, status) => {
+    mockFetch(async () => jsonResponse({ detail: 'x', code }, status))
+
+    expect((await extractionFailure()).kind).toBe(code)
+  })
+
+  it('trata 422 como conteúdo recusado', async () => {
+    mockFetch(async () => jsonResponse({ detail: [] }, 422))
+
+    expect((await extractionFailure()).kind).toBe('llm_rejected_input')
+  })
+
+  it('trata erro sem código como serviço indisponível', async () => {
+    mockFetch(async () => new Response('falha', { status: 500 }))
+
+    expect((await extractionFailure()).kind).toBe('llm_unavailable')
+  })
+
+  it('trata falha de rede sem confundir com o Ollama', async () => {
+    mockFetch(async () => {
+      throw new TypeError('falha')
+    })
+
+    expect((await extractionFailure()).kind).toBe('network')
+  })
+
+  it('usa um limite de tempo maior que o da análise', async () => {
+    vi.useFakeTimers()
+    mockFetch(
+      (...args: unknown[]) =>
+        new Promise<Response>((_, reject) => {
+          const { signal } = args[1] as RequestInit
+          signal?.addEventListener('abort', () => reject(new DOMException('', 'AbortError')))
+        }),
+    )
+    const pending = extractionFailure()
+
+    await vi.advanceTimersByTimeAsync(120_000)
+    let settled = false
+    void pending.then(() => (settled = true))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(settled).toBe(false)
+
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect((await pending).kind).toBe('llm_timeout')
+  })
+
+  it('explainResult devolve a explicação do mesmo caso', async () => {
+    mockFetch(async () => jsonResponse(explanationResponse))
+
+    await expect(explainResult(analysisResponse)).resolves.toEqual(explanationResponse)
+  })
+
+  it('valida o contrato da extração', () => {
+    const valid = extractionResponse({ insects_observed: true })
+
+    expect(isExtractionResponse(valid)).toBe(true)
+    expect(isExtractionResponse({ ...valid, model: 1 })).toBe(false)
+    expect(
+      isExtractionResponse({
+        ...valid,
+        extracted_data: { ...valid.extracted_data, insects_observed: 'sim' },
+      }),
+    ).toBe(false)
+    expect(
+      isExtractionResponse({
+        ...valid,
+        extracted_data: { ...valid.extracted_data, nutritional_indicator: 'péssimo' },
+      }),
+    ).toBe(false)
+    expect(
+      isExtractionResponse({
+        ...valid,
+        field_sources: { ...valid.field_sources, spots_observed: { status: 'x' } },
+      }),
+    ).toBe(false)
+  })
+
+  it('valida o contrato da explicação', () => {
+    expect(isExplanationResponse(explanationResponse)).toBe(true)
+    expect(isExplanationResponse({ ...explanationResponse, explanation: '  ' })).toBe(false)
+    expect(isExplanationResponse({ explanation: 'x' })).toBe(false)
   })
 })

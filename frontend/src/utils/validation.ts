@@ -19,7 +19,11 @@ export type ValidatedField =
   | 'days_since_last_irrigation'
   | 'nutritional_indicator'
 
-export type FieldErrors = Partial<Record<ValidatedField, string>>
+export type ObservationField = 'insects_observed' | 'spots_observed'
+
+export type FormField = ValidatedField | ObservationField
+
+export type FieldErrors = Partial<Record<FormField, string>>
 
 // Ordem de apresentação dos campos, usada também no resumo de erros.
 export const VALIDATED_FIELDS: readonly ValidatedField[] = [
@@ -28,6 +32,13 @@ export const VALIDATED_FIELDS: readonly ValidatedField[] = [
   'temperature',
   'days_since_last_irrigation',
   'nutritional_indicator',
+]
+
+// As observações só têm erro quando vieram de um relato e aguardam confirmação.
+export const FORM_FIELDS: readonly FormField[] = [
+  ...VALIDATED_FIELDS,
+  'insects_observed',
+  'spots_observed',
 ]
 
 export function fieldId(field: string): string {
@@ -123,6 +134,18 @@ export function validateCase(values: CaseFormValues): FieldErrors {
     if (message) errors[field] = message
   }
   return errors
+}
+
+/** Mesmo limite de `MAX_REPORT_LENGTH`, em app/llm/schemas.py. */
+export const MAX_REPORT_LENGTH = 2000
+
+export function validateReport(text: string): string | undefined {
+  const length = text.trim().length
+  if (length === 0) return 'Descreva as observações do cultivo antes de extrair os dados.'
+  if (length > MAX_REPORT_LENGTH) {
+    return `O relato deve ter no máximo ${MAX_REPORT_LENGTH} caracteres.`
+  }
+  return undefined
 }
 
 /** Monta o corpo da requisição. Deve ser chamada somente com valores já validados. */

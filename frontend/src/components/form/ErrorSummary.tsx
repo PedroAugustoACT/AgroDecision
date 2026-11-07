@@ -1,5 +1,5 @@
 import type { MouseEvent, Ref } from 'react'
-import { fieldId, VALIDATED_FIELDS } from '../../utils/validation'
+import { fieldId, FORM_FIELDS } from '../../utils/validation'
 import type { FieldErrors } from '../../utils/validation'
 import styles from './ErrorSummary.module.css'
 
@@ -15,7 +15,7 @@ interface ErrorSummaryProps {
 
 /** Resumo que recebe o foco após um envio inválido e leva a cada campo com erro. */
 export function ErrorSummary({ errors, ref }: ErrorSummaryProps) {
-  const fields = VALIDATED_FIELDS.filter((field) => errors[field])
+  const fields = FORM_FIELDS.filter((field) => errors[field])
   if (fields.length === 0) return null
   return (
     <div

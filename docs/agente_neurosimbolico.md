@@ -177,3 +177,35 @@ python -m pytest -v
 
 Os testes usam agentes falsos (*stubs*) para cenários específicos de concordância, divergência, H0 e probabilidades próximas, sem depender do dataset. Há também testes de integração com os agentes reais e os 200 casos.
 
+
+## Análise de relatos
+
+Na Sprint 10, foi acrescentado `ReportNeuroSymbolicAgent` (`app/agents/neurosymbolic/report_agent.py`), a parte neural do agente. A fusão descrita acima, que combina regras e rede, não foi alterada e é reutilizada aqui.
+
+| Etapa | Paradigma | Onde |
+|---|---|---|
+| 1. Extrair fatos do relato | Neural (LLM) | `app/llm/service.py` |
+| 2. Validar os fatos contra o texto | Simbólico | `app/llm/grounding.py` |
+| 3. Inferir com as regras, em três valores | Simbólico | `partial.py` |
+| 4. Inferir com fatos ausentes | Probabilístico | `BayesianAgent.analyze_partial` |
+| 5. Integrar | Fusão atual | `fusion.py` |
+
+O LLM não vê as regras nem escolhe hipóteses. Um valor sem sustentação no relato é descartado antes de chegar às regras.
+
+**Regras em três valores.** As regras foram escritas para casos completos e não mudaram. Para um fato desconhecido, a condição original é avaliada com os valores possíveis do campo:
+
+| Situação | Significado | Exemplo com umidade de 20% e dias desconhecidos |
+|---|---|---|
+| `fired` | Verdadeira em todas as possibilidades | |
+| `not_fired` | Falsa em todas, logo o dado que falta não importa | Com umidade de 50%, `RULE_WATER_001` nem precisa dos dias |
+| `undetermined` | Depende do dado que falta | `RULE_WATER_001` |
+
+Os fatos que podem decidir uma regra formam `decisive_fields`, que a interface apresenta como dados a informar. Assim o sistema indica o que falta coletar, de forma semelhante a uma anamnese.
+
+**Rede com dados ausentes.** As variáveis sem evidência são marginalizadas pela própria rede, sem alterar parâmetros nem topologia. Se só parte dos indicadores bióticos é conhecida (insetos sim, manchas sem informação), a evidência é "um destes estados", somando a distribuição conjunta sobre eles.
+
+**Empate.** Sem fatos utilizáveis, a distribuição é a inicial e as hipóteses empatam. `tied_top` sinaliza isso, e a interface não apresenta o desempate pela ordem H0 a H4 como conclusão.
+
+**Garantia.** Com todos os fatos conhecidos, o resultado é idêntico ao de `NeuroSymbolicAgent`, o que é testado nos 200 casos. `agreement` é `null` quando nenhuma regra pôde ser decidida.
+
+A análise do formulário, que usa fatos já estruturados, não tem etapa neural: nesse caminho, o agente continua combinando regras e rede.
