@@ -24,27 +24,13 @@ from app.models.agent import (
 from app.models.case import AgriculturalCase
 from app.models.dataset import EXPECTED_CLASSES, LabeledCase
 from app.models.neurosymbolic import NeuroSymbolicResult
+from tests.case_helpers import make_case
 
 WATER = ("RULE_WATER_001", "H1")
 THERMAL = ("RULE_THERMAL_001", "H2")
 NUTRITION = ("RULE_NUTRITION_001", "H3")
 BIOTIC = ("RULE_BIOTIC_001", "H4")
 BASELINE = ("RULE_BASELINE_001", "H0")
-
-
-def make_case(**overrides) -> AgriculturalCase:
-    attributes = {
-        "case_id": "CASE-TEST",
-        "crop": "tomateiro",
-        "soil_moisture": 55.0,
-        "temperature": 25.0,
-        "days_since_last_irrigation": 1,
-        "nutritional_indicator": "normal",
-        "insects_observed": False,
-        "spots_observed": False,
-    }
-    attributes.update(overrides)
-    return AgriculturalCase(**attributes)
 
 
 def symbolic_result(*rules: tuple[str, str], case_id: str = "CASE-TEST") -> AgentResult:

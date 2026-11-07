@@ -66,7 +66,7 @@ function originFrom(extraction: CaseExtractionResponse, field: ExtractableField)
 }
 
 /** Identificador do caso, gerado pela aplicação: nunca vem do modelo. */
-export function generateCaseId(): string {
+function generateCaseId(): string {
   return `RELATO-${Date.now().toString(36).toUpperCase()}`
 }
 

@@ -119,14 +119,22 @@ function isHypothesisScore(value: unknown): value is HypothesisScore {
   )
 }
 
+function hasScoredHypotheses(
+  value: Record<string, unknown>,
+): value is Record<string, unknown> & { hypotheses: HypothesisScore[] } {
+  return (
+    isHypothesis(value.most_likely_hypothesis) &&
+    isListOf(value.hypotheses, isHypothesisScore) &&
+    coversAllHypotheses(value.hypotheses.map((item) => item.hypothesis)) &&
+    sumsToOne(value.hypotheses.map((item) => item.score))
+  )
+}
+
 function isNeuroSymbolicResult(value: unknown): value is NeuroSymbolicResult {
   return (
     isRecord(value) &&
     hasAgentIdentity(value) &&
-    isHypothesis(value.most_likely_hypothesis) &&
-    isListOf(value.hypotheses, isHypothesisScore) &&
-    coversAllHypotheses(value.hypotheses.map((item) => item.hypothesis)) &&
-    sumsToOne(value.hypotheses.map((item) => item.score)) &&
+    hasScoredHypotheses(value) &&
     isAgreement(value.agreement) &&
     isUnitInterval(value.symbolic_weight_applied) &&
     isListOf(value.bayesian_close_hypotheses, isHypothesis) &&
@@ -229,10 +237,7 @@ export function isReportAnalysisResult(value: unknown): value is ReportAnalysisR
   return (
     isRecord(value) &&
     hasAgentIdentity(value) &&
-    isHypothesis(value.most_likely_hypothesis) &&
-    isListOf(value.hypotheses, isHypothesisScore) &&
-    coversAllHypotheses(value.hypotheses.map((item) => item.hypothesis)) &&
-    sumsToOne(value.hypotheses.map((item) => item.score)) &&
+    hasScoredHypotheses(value) &&
     value.hypotheses[0].hypothesis === value.most_likely_hypothesis &&
     typeof value.tied_top === 'boolean' &&
     isListOf(value.rule_assessments, isRuleAssessment) &&

@@ -20,6 +20,21 @@ const CASE: AgriculturalCase = {
   spots_observed: false,
 }
 
+/** A requisição nunca responde: só termina se for abortada. */
+function stubFetchUntilAborted() {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(
+      (_url: string, init: RequestInit) =>
+        new Promise((_resolve, reject) => {
+          init.signal?.addEventListener('abort', () =>
+            reject(new DOMException('Abortado', 'AbortError')),
+          )
+        }),
+    ),
+  )
+}
+
 async function failure(): Promise<ApiError> {
   const error = await analyzeCase(CASE).catch((caught: unknown) => caught)
   expect(error).toBeInstanceOf(ApiError)
@@ -104,17 +119,7 @@ describe('analyzeCase', () => {
 
   it('classifica a falta de resposta no prazo como API indisponível', async () => {
     vi.useFakeTimers()
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(
-        (_url: string, init: RequestInit) =>
-          new Promise((_resolve, reject) => {
-            init.signal?.addEventListener('abort', () =>
-              reject(new DOMException('Abortado', 'AbortError')),
-            )
-          }),
-      ),
-    )
+    stubFetchUntilAborted()
 
     const pending = analyzeCase(CASE).catch((caught: unknown) => caught)
     await vi.advanceTimersByTimeAsync(30_000)
@@ -124,17 +129,7 @@ describe('analyzeCase', () => {
 
   it('propaga o cancelamento sem tratá-lo como erro da API', async () => {
     const controller = new AbortController()
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(
-        (_url: string, init: RequestInit) =>
-          new Promise((_resolve, reject) => {
-            init.signal?.addEventListener('abort', () =>
-              reject(new DOMException('Abortado', 'AbortError')),
-            )
-          }),
-      ),
-    )
+    stubFetchUntilAborted()
 
     const pending = analyzeCase(CASE, controller.signal).catch((caught: unknown) => caught)
     controller.abort()

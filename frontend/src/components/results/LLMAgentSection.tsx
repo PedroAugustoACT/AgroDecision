@@ -2,6 +2,7 @@ import { useAnalysisSession } from '../../hooks/useAnalysisSession'
 import { useSingleRequest } from '../../hooks/useSingleRequest'
 import { analyzeWithLlmAgent, ApiError } from '../../services/api'
 import { hypothesisName } from '../../utils/hypotheses'
+import { RequestFailure } from '../layout/RequestFailure'
 import styles from './Results.module.css'
 
 /** Quarto agente. Depende do Ollama, então roda por ação do usuário, sem travar a análise. */
@@ -38,18 +39,12 @@ export function LLMAgentSection() {
         {isLoading && 'Executando o agente LLM. Isso pode levar até dois minutos…'}
         {llmAgentResult && 'Agente LLM concluído.'}
       </p>
-      <div role="alert">
-        {state.status === 'error' && (
-          <div className={styles.explanationFailure}>
-            <h3>
-              <span aria-hidden="true">⚠ </span>
-              Agente LLM indisponível
-            </h3>
-            <p>{state.error.message}</p>
-            <p>Os resultados dos demais agentes continuam válidos e disponíveis.</p>
-          </div>
-        )}
-      </div>
+      <RequestFailure
+        state={state}
+        title="Agente LLM indisponível"
+        className={styles.explanationFailure}
+        hint="Os resultados dos demais agentes continuam válidos e disponíveis."
+      />
 
       {llmAgentResult && (
         <>

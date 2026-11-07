@@ -34,11 +34,12 @@ from app.agents.neurosymbolic.report_agent import ReportNeuroSymbolicAgent
 from app.agents.symbolic import SymbolicAgent
 from app.data.generator import DEFAULT_OUTPUT_PATH, load_dataset
 from app.evaluation.cross_validation import Fold, stratified_folds
+from app.evaluation.llm_exploratory import require_llm
 from app.evaluation.metrics import LABELS, mcnemar_exact
 from app.evaluation.symbolic_top1 import symbolic_top1
 from app.llm.errors import LLMError
 from app.llm.schemas import ExtractedAgriculturalData
-from app.llm.service import LLMService, build_llm_service
+from app.llm.service import LLMService
 from app.models.agent import HypothesisCode
 from app.models.case import AgriculturalCase
 from app.models.dataset import LabeledCase
@@ -318,13 +319,7 @@ def main() -> None:
     }
     print(json.dumps(results["without_llm"]["complete_facts"], indent=2), flush=True)
 
-    service = build_llm_service()
-    if service is None:
-        raise SystemExit("Integração desativada (OLLAMA_ENABLED=false).")
-    status = service.status()
-    if status.status != "available":
-        raise SystemExit(f"Ollama ou modelo indisponível: {status.status}.")
-    results["model"] = status.model
+    service, results["model"] = require_llm()
     results["with_llm"] = evaluate_with_llm(cases, service)
 
     OUTPUT_DIR.mkdir(exist_ok=True)

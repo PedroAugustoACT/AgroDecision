@@ -26,6 +26,7 @@ import {
   VALIDATED_FIELDS,
 } from '../utils/validation'
 import type { CaseFormValues, FieldErrors, ValidatedField } from '../utils/validation'
+import { RequestFailure } from '../components/layout/RequestFailure'
 import styles from './AnalysisPage.module.css'
 
 const ENTRY_MODES: readonly { mode: EntryMode; label: string }[] = [
@@ -226,17 +227,12 @@ export function AnalysisPage() {
         />
       )}
 
-      <div role="alert">
-        {state.status === 'error' && (
-          <div className={styles.apiError}>
-            <h2>
-              <span aria-hidden="true">⚠ </span>
-              Não foi possível concluir a análise
-            </h2>
-            <p>{state.error.message}</p>
-          </div>
-        )}
-      </div>
+      <RequestFailure
+        state={state}
+        title="Não foi possível concluir a análise"
+        className={styles.apiError}
+        heading="h2"
+      />
 
       <ErrorSummary ref={summaryRef} errors={errors} />
 

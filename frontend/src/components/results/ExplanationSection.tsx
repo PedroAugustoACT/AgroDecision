@@ -3,6 +3,7 @@ import { useAnalysisSession } from '../../hooks/useAnalysisSession'
 import { useSingleRequest } from '../../hooks/useSingleRequest'
 import { ApiError, explainResult } from '../../services/api'
 import type { AgriculturalAnalysisResponse } from '../../types/api'
+import { RequestFailure } from '../layout/RequestFailure'
 import styles from './Results.module.css'
 
 /** A explicação só é pedida por ação do usuário e complementa os blocos estruturados. */
@@ -49,18 +50,12 @@ export function ExplanationSection({ result }: { result: AgriculturalAnalysisRes
         {isLoading && 'Gerando a explicação. Isso pode levar até dois minutos…'}
         {explanation && 'Explicação gerada.'}
       </p>
-      <div role="alert">
-        {state.status === 'error' && (
-          <div className={styles.explanationFailure}>
-            <h3>
-              <span aria-hidden="true">⚠ </span>
-              Não foi possível gerar a explicação
-            </h3>
-            <p>{state.error.message}</p>
-            <p>Os resultados dos agentes acima continuam válidos e disponíveis.</p>
-          </div>
-        )}
-      </div>
+      <RequestFailure
+        state={state}
+        title="Não foi possível gerar a explicação"
+        className={styles.explanationFailure}
+        hint="Os resultados dos agentes acima continuam válidos e disponíveis."
+      />
 
       {explanation && (
         <div

@@ -35,7 +35,7 @@ from typing import Final, get_args
 
 from app.agents.symbolic.rules import ALL_RULES
 from app.models.agent import AgentResult, BayesianResult, HypothesisCode
-from app.models.neurosymbolic import AgreementStatus
+from app.models.neurosymbolic import AgreementStatus, HypothesisScore
 
 HYPOTHESES: Final[tuple[HypothesisCode, ...]] = get_args(HypothesisCode)
 
@@ -157,6 +157,22 @@ def fuse(
 def rank(distribution: Mapping[HypothesisCode, float]) -> list[HypothesisCode]:
     """Ordem decrescente por valor; empates desfeitos pela ordem H0 a H4."""
     return sorted(distribution, key=lambda h: (-distribution[h], h))
+
+
+def ranked_scores(
+    outcome: FusionOutcome, ranking: list[HypothesisCode]
+) -> list[HypothesisScore]:
+    """Detalhe da fusão por hipótese, na ordem de ``ranking``."""
+    return [
+        HypothesisScore(
+            hypothesis=hypothesis,
+            score=outcome.scores[hypothesis],
+            bayesian_probability=outcome.bayesian[hypothesis],
+            symbolic_support=outcome.symbolic_support[hypothesis],
+            supporting_rules=outcome.supporting_rules[hypothesis],
+        )
+        for hypothesis in ranking
+    ]
 
 
 def classify_agreement(

@@ -1,7 +1,12 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { analysisResponse, baselineResponse, renderApp } from '../test/helpers'
+import {
+  analysisResponse,
+  baselineResponse,
+  expectAllResultBlocks,
+  renderApp,
+} from '../test/helpers'
 import type { AgriculturalAnalysisResponse } from '../types/api'
 
 function section(name: string) {
@@ -28,18 +33,7 @@ describe('Página de resultados', () => {
   it('exibe os resultados dos três agentes e o aviso literal da API', () => {
     renderApp('/resultados', analysisResponse)
 
-    for (const name of [
-      'Resultado neuro-simbólico',
-      'Resultado simbólico',
-      'Resultado Bayesiano',
-      'Comparação entre agentes',
-      'Rastreabilidade',
-    ]) {
-      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
-    }
-    expect(screen.getByRole('note', { name: 'Aviso experimental' })).toHaveTextContent(
-      analysisResponse.disclaimer,
-    )
+    expectAllResultBlocks()
   })
 
   it('destaca o resultado neuro-simbólico sem tratar a pontuação como probabilidade', () => {

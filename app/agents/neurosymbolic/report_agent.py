@@ -22,11 +22,11 @@ from app.agents.neurosymbolic.fusion import (
     classify_agreement,
     fuse,
     rank,
+    ranked_scores,
 )
 from app.agents.neurosymbolic.partial import assess_rules, partial_symbolic_result
 from app.agents.neurosymbolic.report_schemas import FactInference, ReportAnalysisResult
 from app.llm.schemas import CaseExtractionResponse
-from app.models.neurosymbolic import HypothesisScore
 
 AGENT_NAME: Final = "neurosymbolic_report"
 AGENT_VERSION: Final = "1.0.0"
@@ -121,16 +121,7 @@ class ReportNeuroSymbolicAgent:
             case_id=case_id,
             most_likely_hypothesis=ranking[0],
             tied_top=tied,
-            hypotheses=[
-                HypothesisScore(
-                    hypothesis=hypothesis,
-                    score=outcome.scores[hypothesis],
-                    bayesian_probability=outcome.bayesian[hypothesis],
-                    symbolic_support=outcome.symbolic_support[hypothesis],
-                    supporting_rules=outcome.supporting_rules[hypothesis],
-                )
-                for hypothesis in ranking
-            ],
+            hypotheses=ranked_scores(outcome, ranking),
             rule_assessments=assessments,
             agreement=(
                 classify_agreement(symbolic, bayesian) if symbolic.evidences else None

@@ -1,6 +1,7 @@
 import type { Ref } from 'react'
 import type { RequestState } from '../../hooks/useSingleRequest'
 import { MAX_REPORT_LENGTH } from '../../utils/validation'
+import { RequestFailure } from '../layout/RequestFailure'
 import styles from './ReportPanel.module.css'
 
 const REPORT_ID = 'campo-relato'
@@ -76,18 +77,12 @@ export function ReportPanel({
       <p role="status" className={styles.status}>
         {isExtracting ? 'Extraindo os dados do relato. Isso pode levar até um minuto…' : summary}
       </p>
-      <div role="alert">
-        {state.status === 'error' && (
-          <div className={styles.failure}>
-            <h3>
-              <span aria-hidden="true">⚠ </span>
-              Não foi possível extrair os dados
-            </h3>
-            <p>{state.error.message}</p>
-            <p>Você pode continuar preenchendo o formulário manualmente.</p>
-          </div>
-        )}
-      </div>
+      <RequestFailure
+        state={state}
+        title="Não foi possível extrair os dados"
+        className={styles.failure}
+        hint="Você pode continuar preenchendo o formulário manualmente."
+      />
     </section>
   )
 }

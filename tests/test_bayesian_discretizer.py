@@ -15,22 +15,7 @@ from app.agents.bayesian.discretizer import (
     discretize_temperature,
 )
 from app.agents.bayesian.trainer import build_training_frame
-from app.models.case import AgriculturalCase
-
-
-def make_case(**overrides) -> AgriculturalCase:
-    attributes = {
-        "case_id": "CASE-TEST",
-        "crop": "tomateiro",
-        "soil_moisture": 55.0,
-        "temperature": 25.0,
-        "days_since_last_irrigation": 1,
-        "nutritional_indicator": "normal",
-        "insects_observed": False,
-        "spots_observed": False,
-    }
-    attributes.update(overrides)
-    return AgriculturalCase(**attributes)
+from tests.case_helpers import make_case
 
 
 @pytest.mark.parametrize(

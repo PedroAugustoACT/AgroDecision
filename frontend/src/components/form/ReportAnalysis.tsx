@@ -2,6 +2,7 @@ import type { RequestState } from '../../hooks/useSingleRequest'
 import type { ReportAnalysisResult, RuleStatus } from '../../types/api'
 import { fieldLabel, formatScore } from '../../utils/format'
 import { AGREEMENT_INFO, hypothesisName } from '../../utils/hypotheses'
+import { RequestFailure } from '../layout/RequestFailure'
 import styles from './ReportPanel.module.css'
 
 const RULE_STATUS_LABELS: Record<RuleStatus, string> = {
@@ -41,17 +42,11 @@ export function ReportAnalysis({ state, result, isLocked, onRun }: ReportAnalysi
         {isLoading && 'Analisando o relato. Isso pode levar até um minuto…'}
         {!isLoading && result && 'Análise preliminar concluída.'}
       </p>
-      <div role="alert">
-        {state.status === 'error' && (
-          <div className={styles.failure}>
-            <h3>
-              <span aria-hidden="true">⚠ </span>
-              Não foi possível analisar o relato
-            </h3>
-            <p>{state.error.message}</p>
-          </div>
-        )}
-      </div>
+      <RequestFailure
+        state={state}
+        title="Não foi possível analisar o relato"
+        className={styles.failure}
+      />
 
       {result && (
         <>

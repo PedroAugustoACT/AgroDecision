@@ -68,7 +68,7 @@ frontend/
     ├── main.tsx
     ├── components/
     │   ├── form/             # CaseForm, ErrorSummary, ReportPanel
-    │   ├── layout/           # Layout, PageHeading
+    │   ├── layout/           # Layout, PageHeading, RequestFailure
     │   └── results/          # Um componente por bloco de resultado
     ├── context/              # Caso, relato, origens, resultado e explicação, em memória
     ├── hooks/                # useSingleRequest, useAnalysisRequest, useAnalysisSession

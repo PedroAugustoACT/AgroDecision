@@ -1,7 +1,13 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { analysisResponse, jsonResponse, mockFetch, renderApp } from '../../test/helpers'
+import {
+  analysisResponse,
+  expectAllResultBlocks,
+  jsonResponse,
+  mockFetch,
+  renderApp,
+} from '../../test/helpers'
 import { explanationResponse } from '../../test/llmFixtures'
 
 const generateButton = () => screen.getByRole('button', { name: /Gerar explicação|Gerando/ })
@@ -55,18 +61,7 @@ describe('Explicação dos resultados', () => {
     await user.click(generateButton())
     await section().findByRole('group', { name: 'Texto da explicação' })
 
-    for (const name of [
-      'Resultado neuro-simbólico',
-      'Resultado simbólico',
-      'Resultado Bayesiano',
-      'Comparação entre agentes',
-      'Rastreabilidade',
-    ]) {
-      expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
-    }
-    expect(screen.getByRole('note', { name: 'Aviso experimental' })).toHaveTextContent(
-      analysisResponse.disclaimer,
-    )
+    expectAllResultBlocks()
   })
 
   it('anuncia o carregamento e evita chamadas duplicadas', async () => {

@@ -13,6 +13,23 @@ _SCOPE_NOTICE = (
 )
 
 
+def build_result(case_id: str, evidences: list[Evidence], summary: str) -> AgentResult:
+    """Monta o resultado; cada hipótese aparece uma vez, na ordem das evidências."""
+    hypotheses: list[HypothesisCode] = []
+    for evidence in evidences:
+        if evidence.hypothesis not in hypotheses:
+            hypotheses.append(evidence.hypothesis)
+    return AgentResult(
+        agent_name=AGENT_NAME,
+        agent_version=AGENT_VERSION,
+        case_id=case_id,
+        triggered_rules=[evidence.rule_id for evidence in evidences],
+        hypotheses=hypotheses,
+        evidences=evidences,
+        summary=summary,
+    )
+
+
 class SymbolicAgent:
     """Agente determinístico, sem estado, baseado em regras explícitas.
 
@@ -38,20 +55,7 @@ class SymbolicAgent:
             for rule in ALL_RULES
             if rule.condition(case)
         ]
-        hypotheses: list[HypothesisCode] = []
-        for evidence in evidences:
-            if evidence.hypothesis not in hypotheses:
-                hypotheses.append(evidence.hypothesis)
-
-        return AgentResult(
-            agent_name=AGENT_NAME,
-            agent_version=AGENT_VERSION,
-            case_id=case.case_id,
-            triggered_rules=[evidence.rule_id for evidence in evidences],
-            hypotheses=hypotheses,
-            evidences=evidences,
-            summary=self._build_summary(evidences),
-        )
+        return build_result(case.case_id, evidences, self._build_summary(evidences))
 
     @staticmethod
     def _build_evidence(rule: Rule, case: AgriculturalCase) -> Evidence:

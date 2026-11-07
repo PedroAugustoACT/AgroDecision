@@ -1,6 +1,6 @@
 import type { AgreementStatus, HypothesisCode } from '../types/api'
 
-export const HYPOTHESIS_LABELS: Record<HypothesisCode, string> = {
+const HYPOTHESIS_LABELS: Record<HypothesisCode, string> = {
   H0: 'Sem estresse identificado',
   H1: 'Estresse hídrico',
   H2: 'Estresse térmico',

@@ -15,9 +15,9 @@ from itertools import product
 from typing import Any, Final, get_args
 
 from app.agents.neurosymbolic.report_schemas import RuleAssessment
-from app.agents.symbolic.agent import AGENT_NAME, AGENT_VERSION
+from app.agents.symbolic.agent import build_result
 from app.agents.symbolic.rules import ALL_RULES, Rule
-from app.models.agent import AgentResult, Evidence, HypothesisCode
+from app.models.agent import AgentResult, Evidence
 from app.models.case import AgriculturalCase, NutritionalIndicator
 
 # Extremos aceitos por ``AgriculturalCase``; dias não têm máximo, 10 000 representa "muitos".
@@ -86,16 +86,6 @@ def partial_symbolic_result(
                 },
             )
         )
-    hypotheses: list[HypothesisCode] = []
-    for evidence in evidences:
-        if evidence.hypothesis not in hypotheses:
-            hypotheses.append(evidence.hypothesis)
-    return AgentResult(
-        agent_name=AGENT_NAME,
-        agent_version=AGENT_VERSION,
-        case_id=case_id,
-        triggered_rules=[evidence.rule_id for evidence in evidences],
-        hypotheses=hypotheses,
-        evidences=evidences,
-        summary="Regras avaliadas sobre fatos possivelmente incompletos.",
+    return build_result(
+        case_id, evidences, "Regras avaliadas sobre fatos possivelmente incompletos."
     )

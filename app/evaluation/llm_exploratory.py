@@ -176,17 +176,23 @@ def evaluate_explanation(service: LLMService) -> dict[str, Any]:
     }
 
 
-def main() -> None:
+def require_llm() -> tuple[LLMService, str | None]:
+    """Serviço e modelo em uso; encerra o script se o Ollama não estiver disponível."""
     service = build_llm_service()
     if service is None:
         raise SystemExit("Integração desativada (OLLAMA_ENABLED=false).")
     status = service.status()
     if status.status != "available":
         raise SystemExit(f"Ollama ou modelo indisponível: {status.status}.")
+    return service, status.model
+
+
+def main() -> None:
+    service, model = require_llm()
 
     results = {
         "notice": "Avaliação exploratória sobre dados sintéticos; não mede eficácia real.",
-        "model": status.model,
+        "model": model,
         "extraction": evaluate_extraction(service),
         "explanation": evaluate_explanation(service),
     }

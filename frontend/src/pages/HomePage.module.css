@@ -20,13 +20,17 @@
   margin-top: 1rem;
 }
 
-.agents {
+.agents,
+.features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
   margin: 1rem 0 1.5rem;
   padding: 0;
   list-style: none;
+}
+
+.agents {
   counter-reset: agent;
 }
 
@@ -50,15 +54,6 @@
 
 .agents p {
   margin: 0;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
-  margin: 1rem 0 1.5rem;
-  padding: 0;
-  list-style: none;
 }
 
 .features li {

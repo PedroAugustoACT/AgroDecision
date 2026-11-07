@@ -8,10 +8,11 @@ from app.agents.neurosymbolic.fusion import (
     close_hypotheses,
     fuse,
     rank,
+    ranked_scores,
 )
 from app.agents.symbolic.agent import SymbolicAgent
 from app.models.case import AgriculturalCase
-from app.models.neurosymbolic import HypothesisScore, NeuroSymbolicResult
+from app.models.neurosymbolic import NeuroSymbolicResult
 
 AGENT_NAME = "neurosymbolic"
 AGENT_VERSION = "1.0.0"
@@ -68,16 +69,7 @@ class NeuroSymbolicAgent:
             agent_version=AGENT_VERSION,
             case_id=case.case_id,
             most_likely_hypothesis=ranking[0],
-            hypotheses=[
-                HypothesisScore(
-                    hypothesis=hypothesis,
-                    score=outcome.scores[hypothesis],
-                    bayesian_probability=outcome.bayesian[hypothesis],
-                    symbolic_support=outcome.symbolic_support[hypothesis],
-                    supporting_rules=outcome.supporting_rules[hypothesis],
-                )
-                for hypothesis in ranking
-            ],
+            hypotheses=ranked_scores(outcome, ranking),
             agreement=agreement,
             symbolic_weight_applied=outcome.symbolic_weight_applied,
             bayesian_close_hypotheses=bayesian_close,

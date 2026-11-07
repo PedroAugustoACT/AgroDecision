@@ -5,6 +5,7 @@ import {
   analysisResponse,
   baselineResponse,
   expectNoAxeViolations,
+  extractReport,
   fillValidCase,
   jsonResponse,
   mockFetch,
@@ -89,9 +90,7 @@ describe('Acessibilidade (axe-core)', () => {
     const user = userEvent.setup()
     mockFetch(() => new Promise<Response>(() => {}))
     const { container } = renderApp('/analise')
-    await user.click(screen.getByRole('radio', { name: /relato textual/ }))
-    await user.type(screen.getByLabelText(/Descreva o que observou/), 'Solo seco.')
-    await user.click(screen.getByRole('button', { name: 'Extrair dados do relato' }))
+    await extractReport(user)
 
     await expectNoAxeViolations(container)
   })
@@ -113,9 +112,7 @@ describe('Acessibilidade (axe-core)', () => {
       ),
     )
     const { container } = renderApp('/analise')
-    await user.click(screen.getByRole('radio', { name: /relato textual/ }))
-    await user.type(screen.getByLabelText(/Descreva o que observou/), 'Solo seco.')
-    await user.click(screen.getByRole('button', { name: 'Extrair dados do relato' }))
+    await extractReport(user)
     await screen.findByText(/Extração concluída/)
     await expectNoAxeViolations(container)
 
@@ -128,9 +125,7 @@ describe('Acessibilidade (axe-core)', () => {
     const user = userEvent.setup()
     mockFetch(async () => jsonResponse({ detail: 'x', code: 'llm_unavailable' }, 503))
     const { container } = renderApp('/analise')
-    await user.click(screen.getByRole('radio', { name: /relato textual/ }))
-    await user.type(screen.getByLabelText(/Descreva o que observou/), 'Solo seco.')
-    await user.click(screen.getByRole('button', { name: 'Extrair dados do relato' }))
+    await extractReport(user)
     await screen.findByText(/não está disponível/)
 
     await expectNoAxeViolations(container)

@@ -31,7 +31,6 @@ from app.agents.bayesian.discretizer import (
     HYPOTHESIS,
     IRRIGATION_INTERVAL,
     NUTRITIONAL_INDICATOR,
-    OBSERVABLE_STATES,
     SOIL_MOISTURE,
     TEMPERATURE,
 )
@@ -53,9 +52,6 @@ EDGES: Final[tuple[tuple[str, str], ...]] = (
     (HYPOTHESIS, BIOTIC_INDICATORS),
     (SOIL_MOISTURE, IRRIGATION_INTERVAL),
 )
-
-# Todos os nós observáveis são evidência possível na inferência.
-EVIDENCE_NODES: Final[tuple[str, ...]] = tuple(OBSERVABLE_STATES)
 
 
 def build_network_structure() -> DiscreteBayesianNetwork:

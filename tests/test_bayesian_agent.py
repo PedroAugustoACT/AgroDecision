@@ -18,21 +18,7 @@ from app.evaluation.bayesian_exploratory import (
 from app.models.agent import BayesianResult, HypothesisProbability
 from app.models.case import AgriculturalCase
 from app.models.dataset import EXPECTED_CLASSES, LabeledCase
-
-
-def make_case(**overrides) -> AgriculturalCase:
-    attributes = {
-        "case_id": "CASE-TEST",
-        "crop": "tomateiro",
-        "soil_moisture": 55.0,
-        "temperature": 25.0,
-        "days_since_last_irrigation": 1,
-        "nutritional_indicator": "normal",
-        "insects_observed": False,
-        "spots_observed": False,
-    }
-    attributes.update(overrides)
-    return AgriculturalCase(**attributes)
+from tests.case_helpers import make_case
 
 
 @pytest.fixture(scope="module")

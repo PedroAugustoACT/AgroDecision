@@ -1,7 +1,6 @@
 """Testes dos endpoints de LLM e do isolamento dos agentes. Ollama simulado."""
 
 import ast
-from collections.abc import Iterator
 from pathlib import Path
 
 import httpx
@@ -43,12 +42,6 @@ class FailingCoordinator:
 
     def __getattr__(self, name):
         raise AssertionError(f"coordenador acionado: {name}")
-
-
-@pytest.fixture(scope="module")
-def client() -> Iterator[TestClient]:
-    with TestClient(app) as test_client:
-        yield test_client
 
 
 @pytest.fixture

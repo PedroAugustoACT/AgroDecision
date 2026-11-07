@@ -56,13 +56,6 @@ class FakeCoordinator:
     analyze = analyze_symbolic = analyze_bayesian = analyze_neurosymbolic = _call
 
 
-@pytest.fixture(scope="module")
-def client() -> Iterator[TestClient]:
-    """Cliente com ciclo de vida real: treina a rede e usa os agentes reais."""
-    with TestClient(app) as test_client:
-        yield test_client
-
-
 @pytest.fixture
 def use_coordinator(monkeypatch: pytest.MonkeyPatch):
     """Substitui o coordenador da aplicação e devolve um cliente sem ``lifespan``."""

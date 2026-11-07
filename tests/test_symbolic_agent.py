@@ -3,8 +3,8 @@ import pytest
 from app.agents.symbolic import SymbolicAgent
 from app.agents.symbolic import thresholds
 from app.models.agent import AgentResult, Evidence, HypothesisCode
-from app.models.case import AgriculturalCase
 from app.models.dataset import EXPECTED_CLASSES, LabeledCase
+from tests.case_helpers import make_case
 
 WATER = "RULE_WATER_001"
 THERMAL = "RULE_THERMAL_001"
@@ -13,22 +13,6 @@ BIOTIC = "RULE_BIOTIC_001"
 BASELINE = "RULE_BASELINE_001"
 
 agent = SymbolicAgent()
-
-
-def make_case(**overrides) -> AgriculturalCase:
-    """Caso base sem nenhuma regra ativada; os testes alteram só o necessário."""
-    attributes = {
-        "case_id": "CASE-TEST",
-        "crop": "tomateiro",
-        "soil_moisture": 55.0,
-        "temperature": 25.0,
-        "days_since_last_irrigation": 1,
-        "nutritional_indicator": "normal",
-        "insects_observed": False,
-        "spots_observed": False,
-    }
-    attributes.update(overrides)
-    return AgriculturalCase(**attributes)
 
 
 def analyze(**overrides) -> AgentResult:

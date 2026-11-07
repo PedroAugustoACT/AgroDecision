@@ -41,12 +41,35 @@ export function mockFetch(implementation: () => Promise<Response>) {
   return fetchMock
 }
 
+/** Abre o modo de relato e pede a extração. */
+export async function extractReport(user: UserEvent) {
+  await user.click(screen.getByRole('radio', { name: /relato textual/ }))
+  await user.type(screen.getByLabelText(/Descreva o que observou/), 'Solo seco.')
+  await user.click(screen.getByRole('button', { name: 'Extrair dados do relato' }))
+}
+
 export async function fillValidCase(user: UserEvent) {
   await user.type(screen.getByLabelText('Identificador do caso'), 'CASE-001')
   await user.type(screen.getByLabelText('Umidade do solo (%)'), '20')
   await user.type(screen.getByLabelText('Temperatura (°C)'), '38')
   await user.type(screen.getByLabelText('Dias desde a última irrigação'), '6')
   await user.selectOptions(screen.getByLabelText('Indicador nutricional'), 'normal')
+}
+
+/** Os blocos estruturados e o aviso literal da API, com a resposta `analysisResponse`. */
+export function expectAllResultBlocks() {
+  for (const name of [
+    'Resultado neuro-simbólico',
+    'Resultado simbólico',
+    'Resultado Bayesiano',
+    'Comparação entre agentes',
+    'Rastreabilidade',
+  ]) {
+    expect(screen.getByRole('heading', { level: 2, name })).toBeInTheDocument()
+  }
+  expect(screen.getByRole('note', { name: 'Aviso experimental' })).toHaveTextContent(
+    analysisResponse.disclaimer,
+  )
 }
 
 /** O jsdom não calcula layout: o contraste é verificado em styles/contrast.test.ts. */
