@@ -3,7 +3,8 @@
     "name": "protocolos_sinteticos_tomateiro",
     "version": "1.0.0",
     "synthetic": true,
-    "description": "Protocolos fictícios criados para o experimento acadêmico. Os limiares são artificiais e não são parâmetros agronômicos validados."
+    "description": "Protocolos SINTÉTICOS, escritos pelo grupo para o experimento acadêmico. Não foram extraídos de manuais técnicos nem de literatura agronômica; os limiares são artificiais e não são parâmetros agronômicos validados.",
+    "source": "Autoria do grupo. Os critérios reproduzem, em linguagem natural, as regras e os limiares artificiais da seção 8 da especificação técnica do projeto (docs/AgroDecision_Especificacao_Tecnica_v1.pdf), implementados em app/agents/symbolic/thresholds.py. Nenhuma fonte agronômica externa foi usada."
   },
   "protocols": [
     {

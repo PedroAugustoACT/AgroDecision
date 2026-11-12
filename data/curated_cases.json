@@ -1,0 +1,468 @@
+{
+  "metadata": {
+    "name": "casos_curados_tomateiro",
+    "version": "1.0",
+    "synthetic": true,
+    "protocols_file": "data/protocols/tomato_protocols.json",
+    "protocols_version": "1.0.0",
+    "protocols_source": "Protocolos sintéticos, de autoria do grupo. Reproduzem as regras e os limiares artificiais da seção 8 da especificação técnica (docs/AgroDecision_Especificacao_Tecnica_v1.pdf). Nenhuma fonte agronômica externa foi usada.",
+    "gabarito_method": "Para cada caso, cada critério dos protocolos foi lido contra os dados informados: atendido, não atendido ou indeterminado (depende de um dado que falta). As hipóteses aceitas são as dos critérios atendidos; se nenhum puder ser decidido, são as que dependem dos dados que faltam. O gabarito não usa a resposta de nenhum agente.",
+    "disclaimer": "Casos escritos à mão para o experimento acadêmico. Não são observações de campo; o gabarito reflete os protocolos sintéticos, não uma verdade agronômica."
+  },
+  "cases": [
+    {
+      "case_id": "CUR-01",
+      "category": "facil",
+      "title": "Sem indícios de estresse",
+      "report": "A umidade do solo está em 55% e a temperatura é de 24 graus. Irriguei ontem. O indicador nutricional está normal. Não vi insetos nem manchas nas plantas.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H0"],
+        "criteria": {
+          "C-H0-1": "atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "Todos os valores estão longe dos limiares: nenhum critério de estresse é atendido (C-H0-1)."
+      }
+    },
+    {
+      "case_id": "CUR-02",
+      "category": "facil",
+      "title": "Estresse hídrico claro",
+      "report": "O solo está com 18% de umidade e faz 6 dias que não irrigo. A temperatura é de 26 graus. O indicador nutricional está normal. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 18.0,
+        "temperature": 26.0,
+        "days_since_last_irrigation": 6,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H1"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "Umidade de 18% (abaixo de 30%) e 6 dias sem irrigação (3 ou mais): C-H1-1 atendido."
+      }
+    },
+    {
+      "case_id": "CUR-03",
+      "category": "facil",
+      "title": "Estresse térmico claro",
+      "report": "Hoje fez 40 graus na estufa. A umidade do solo está em 55% e irriguei ontem. O indicador nutricional está normal. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 40.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H2"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "Temperatura de 40 °C, acima de 35 °C: C-H2-1 atendido."
+      }
+    },
+    {
+      "case_id": "CUR-04",
+      "category": "facil",
+      "title": "Indicador nutricional baixo",
+      "report": "A análise mostrou indicador nutricional baixo. A umidade do solo está em 55%, a temperatura é de 24 graus e irriguei ontem. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "baixo",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H3"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "O indicador nutricional é baixo: C-H3-1 atendido."
+      }
+    },
+    {
+      "case_id": "CUR-05",
+      "category": "facil",
+      "title": "Insetos e manchas",
+      "report": "Encontrei insetos e manchas nas folhas. A umidade do solo está em 55%, a temperatura é de 24 graus e irriguei ontem. O indicador nutricional está normal.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "normal",
+        "insects_observed": true,
+        "spots_observed": true
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H4"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "Insetos e manchas observados: C-H4-1 atendido."
+      }
+    },
+    {
+      "case_id": "CUR-06",
+      "category": "ambiguo",
+      "title": "Umidade exatamente no limiar",
+      "report": "A umidade do solo está em 30% e faz 5 dias que não irrigo. A temperatura é de 24 graus. O indicador nutricional está normal. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 30.0,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 5,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H0"],
+        "criteria": {
+          "C-H0-1": "atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "C-H1-1 exige umidade abaixo de 30%; 30% não atende, mesmo com 5 dias sem irrigar. Caso de fronteira: a rede fica praticamente empatada entre H0 e H1."
+      }
+    },
+    {
+      "case_id": "CUR-07",
+      "category": "ambiguo",
+      "title": "Temperatura exatamente no limiar",
+      "report": "A temperatura chegou a 35 graus. A umidade do solo está em 55% e irriguei ontem. O indicador nutricional está normal. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 35.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H0"],
+        "criteria": {
+          "C-H0-1": "atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "C-H2-1 exige temperatura acima de 35 °C; 35 °C não atende. Testa a leitura literal do limiar, onde o agente LLM pode errar."
+      }
+    },
+    {
+      "case_id": "CUR-08",
+      "category": "ambiguo",
+      "title": "Estresse hídrico e térmico ao mesmo tempo",
+      "report": "O solo está com 20% de umidade, faz 6 dias que não irrigo e a temperatura é de 38 graus. O indicador nutricional está normal. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 20.0,
+        "temperature": 38.0,
+        "days_since_last_irrigation": 6,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H1", "H2"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "atendido",
+          "C-H2-1": "atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "C-H1-1 e C-H2-1 são atendidos. Os protocolos não ordenam as hipóteses, então H1 e H2 são igualmente aceitas como resposta principal."
+      }
+    },
+    {
+      "case_id": "CUR-09",
+      "category": "ambiguo",
+      "title": "Nutrição baixa e manchas",
+      "report": "O indicador nutricional deu baixo e apareceram manchas nas folhas, mas não vi insetos. A umidade do solo está em 55%, a temperatura é de 24 graus e irriguei ontem.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "baixo",
+        "insects_observed": false,
+        "spots_observed": true
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H3", "H4"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "atendido",
+          "C-H4-1": "atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "C-H3-1 e C-H4-1 são atendidos. Manchas podem ter causa nutricional ou biótica; os protocolos aceitam as duas hipóteses."
+      }
+    },
+    {
+      "case_id": "CUR-10",
+      "category": "ambiguo",
+      "title": "Solo seco, mas irrigado hoje",
+      "report": "A umidade do solo está em 15%, mas irriguei hoje. A temperatura é de 10 graus. Não sei qual é o indicador nutricional. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 15.0,
+        "temperature": 10.0,
+        "days_since_last_irrigation": 0,
+        "nutritional_indicator": "desconhecido",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H0"],
+        "criteria": {
+          "C-H0-1": "atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "C-H1-1 exige as duas condições; a umidade está baixa, mas a irrigação foi há 0 dias. O indicador 'desconhecido' foi informado e não é 'baixo'. Nenhum critério de estresse é atendido."
+      },
+      "expected_disagreement": {
+        "agents": ["regras", "bayesiano"],
+        "description": "As regras concluem H0, porque C-H1-1 exige as duas condições. A rede aponta H1, pela umidade baixa, que no dataset aparece quase sempre junto com estresse hídrico."
+      }
+    },
+    {
+      "case_id": "CUR-11",
+      "category": "ambiguo",
+      "title": "Calor com indicador nutricional desconhecido",
+      "report": "A temperatura chegou a 38 graus. A umidade do solo está em 15% e irriguei ontem. Não sei qual é o indicador nutricional. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 15.0,
+        "temperature": 38.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "desconhecido",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H2"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "Temperatura de 38 °C atende C-H2-1. O indicador 'desconhecido' não é 'baixo', então C-H3-1 não é atendido."
+      },
+      "expected_disagreement": {
+        "agents": ["regras", "bayesiano"],
+        "description": "As regras concluem H2. A rede aponta H3, porque 'desconhecido' é mais frequente nos casos nutricionais do dataset; o protocolo só considera o valor 'baixo'."
+      }
+    },
+    {
+      "case_id": "CUR-12",
+      "category": "ambiguo",
+      "title": "Insetos com indicador nutricional desconhecido",
+      "report": "Vi insetos nas plantas, mas nenhuma mancha. A umidade do solo está em 55%, a temperatura é de 24 graus e irriguei ontem. Não sei qual é o indicador nutricional.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "desconhecido",
+        "insects_observed": true,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H4"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "Insetos observados atendem C-H4-1. O indicador 'desconhecido' não atende C-H3-1."
+      },
+      "expected_disagreement": {
+        "agents": ["regras", "bayesiano"],
+        "description": "As regras concluem H4. A rede aponta H3, pelo mesmo efeito do indicador 'desconhecido' visto em CUR-11."
+      }
+    },
+    {
+      "case_id": "CUR-13",
+      "category": "dados_faltantes",
+      "title": "Estresse hídrico sem a temperatura",
+      "report": "O solo está com 18% de umidade e faz 6 dias que não irrigo. O indicador nutricional está normal. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 18.0,
+        "temperature": null,
+        "days_since_last_irrigation": 6,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H1"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "atendido",
+          "C-H2-1": "indeterminado",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": ["temperature"],
+        "rationale": "C-H1-1 é atendido com os dados informados. Sem a temperatura, não dá para saber se C-H2-1 também seria; a temperatura deve ser pedida ao usuário."
+      }
+    },
+    {
+      "case_id": "CUR-14",
+      "category": "dados_faltantes",
+      "title": "Sem informação nutricional",
+      "report": "A umidade do solo está em 55%, a temperatura é de 24 graus e irriguei ontem. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": null,
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H0", "H3"],
+        "criteria": {
+          "C-H0-1": "indeterminado",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "indeterminado",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": ["nutritional_indicator"],
+        "rationale": "Os demais critérios não são atendidos. Se o indicador for baixo, vale H3; caso contrário, H0. Nenhuma conclusão é certa sem esse dado, que deve ser pedido."
+      }
+    },
+    {
+      "case_id": "CUR-15",
+      "category": "dados_faltantes",
+      "title": "Sem a umidade, mas irrigado ontem",
+      "report": "Irriguei ontem e a temperatura é de 24 graus. O indicador nutricional está normal. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": null,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H0"],
+        "criteria": {
+          "C-H0-1": "atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "A umidade falta, mas C-H1-1 exige também 3 dias ou mais sem irrigar; com 1 dia, não é atendido qualquer que seja a umidade. O dado que falta não é decisivo."
+      }
+    },
+    {
+      "case_id": "CUR-16",
+      "category": "dados_faltantes",
+      "title": "Manchas, sem informação sobre insetos",
+      "report": "Apareceram manchas nas folhas; não olhei se havia insetos. A umidade do solo está em 55%, a temperatura é de 24 graus e irriguei ontem. O indicador nutricional está normal.",
+      "facts": {
+        "soil_moisture": 55.0,
+        "temperature": 24.0,
+        "days_since_last_irrigation": 1,
+        "nutritional_indicator": "normal",
+        "insects_observed": null,
+        "spots_observed": true
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H4"],
+        "criteria": {
+          "C-H0-1": "nao_atendido",
+          "C-H1-1": "nao_atendido",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "atendido"
+        },
+        "decisive_missing_fields": [],
+        "rationale": "C-H4-1 pede insetos OU manchas; as manchas bastam, então a falta da informação sobre insetos não muda a conclusão."
+      }
+    },
+    {
+      "case_id": "CUR-17",
+      "category": "dados_faltantes",
+      "title": "Sem umidade e sem data da irrigação",
+      "report": "A temperatura é de 24 graus. O indicador nutricional está normal. Não vi insetos nem manchas.",
+      "facts": {
+        "soil_moisture": null,
+        "temperature": 24.0,
+        "days_since_last_irrigation": null,
+        "nutritional_indicator": "normal",
+        "insects_observed": false,
+        "spots_observed": false
+      },
+      "gabarito": {
+        "accepted_hypotheses": ["H0", "H1"],
+        "criteria": {
+          "C-H0-1": "indeterminado",
+          "C-H1-1": "indeterminado",
+          "C-H2-1": "nao_atendido",
+          "C-H3-1": "nao_atendido",
+          "C-H4-1": "nao_atendido"
+        },
+        "decisive_missing_fields": ["soil_moisture", "days_since_last_irrigation"],
+        "rationale": "Sem os dois dados de água, C-H1-1 pode ou não ser atendido. Os demais critérios de estresse não são atendidos, então a resposta fica entre H0 e H1."
+      }
+    }
+  ]
+}

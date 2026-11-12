@@ -30,6 +30,8 @@ class ProtocolMetadata(BaseModel):
     version: str
     synthetic: bool
     description: str
+    # De onde vêm os critérios. Os protocolos são sintéticos: a fonte é a especificação.
+    source: str
 
 
 class ProtocolSet(BaseModel):

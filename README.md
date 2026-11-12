@@ -451,6 +451,18 @@ python -m app.evaluation.ablation
 
 Resultados em `data/ablation/` e análise em [docs/ablacao.md](docs/ablacao.md).
 
+## Base de casos curados
+
+`data/curated_cases.json` traz 17 casos escritos à mão, separados em fáceis, ambíguos e com dados faltantes. Cada caso vem com o gabarito tirado dos protocolos e com um relato em texto livre. Três casos têm discordância prevista entre os agentes. Os protocolos usados são **sintéticos**: foram escritos pelo grupo a partir da seção 8 da especificação técnica e não têm fonte agronômica externa.
+
+```powershell
+python -m app.evaluation.curated_cases          # regras, rede e neuro-simbólico
+python -m app.evaluation.curated_cases --llm    # inclui os agentes com LLM (Ollama)
+python -m app.evaluation.curated_ablation       # ablação nos 17 casos (Ollama)
+```
+
+Resultados em `data/curated_evaluation/`, com a análise da base em [docs/base_de_casos.md](docs/base_de_casos.md) e a da ablação em [docs/ablacao.md](docs/ablacao.md#ablação-na-base-de-casos-curados).
+
 ## Interface web
 
 A interface em `frontend/` permite preencher um caso, enviá-lo à API e comparar os resultados dos três agentes, sem nenhuma regra de análise própria. Os resultados vêm de `POST /cases/analyze`; o preenchimento por relato e a explicação usam as rotas do LLM local.
@@ -483,7 +495,7 @@ npm run lint
 npm run build
 ```
 
-Os testes do backend cobrem a API (`tests/test_api.py`, `tests/test_api_analysis.py` e `tests/test_cors.py`), o coordenador (`tests/test_coordinator.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`), o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`), o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`), a avaliação experimental (`tests/test_evaluation_cross_validation.py`, `tests/test_evaluation_metrics.py`, `tests/test_evaluation_symbolic_top1.py` e `tests/test_evaluation_runner.py`) a integração com o LLM (`tests/test_llm_*.py`), os agentes que usam LLM (`tests/test_agents_with_llm.py`) e a ablação (`tests/test_ablation.py`).
+Os testes do backend cobrem a API (`tests/test_api.py`, `tests/test_api_analysis.py` e `tests/test_cors.py`), o coordenador (`tests/test_coordinator.py`), o dataset (`tests/test_dataset.py`), o agente simbólico (`tests/test_symbolic_agent.py` e `tests/test_symbolic_agent_dataset.py`), o agente Bayesiano (`tests/test_bayesian_discretizer.py`, `tests/test_bayesian_network_trainer.py` e `tests/test_bayesian_agent.py`), o agente neuro-simbólico (`tests/test_neurosymbolic_agent.py`), a avaliação experimental (`tests/test_evaluation_cross_validation.py`, `tests/test_evaluation_metrics.py`, `tests/test_evaluation_symbolic_top1.py` e `tests/test_evaluation_runner.py`) a integração com o LLM (`tests/test_llm_*.py`), os agentes que usam LLM (`tests/test_agents_with_llm.py`), a ablação (`tests/test_ablation.py`), a base de casos curados (`tests/test_curated_cases.py`) e a ablação nessa base (`tests/test_curated_ablation.py`).
 
 Os testes comuns não dependem do Ollama: a comunicação HTTP é simulada. Os testes com o modelo real são opcionais e não baixam nada:
 

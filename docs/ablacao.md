@@ -88,3 +88,50 @@ Com todos os fatos, o resultado reproduz a avaliação experimental: acurácia 0
 - Os protocolos usam os mesmos critérios das regras, então o agente LLM não traz conhecimento independente.
 - Sem as regras, a fusão com peso 0 equivale à rede sozinha. Não foram testadas outras combinações de pesos nem outros modelos de linguagem.
 - Os rótulos sintéticos são a referência da acurácia. Um acerto significa concordar com o gerador do dataset, não com uma realidade agronômica.
+
+## Ablação na base de casos curados
+
+A mesma ablação, repetida nos 17 casos de [`data/curated_cases.json`](../data/curated_cases.json) (veja [base de casos curados](base_de_casos.md)). Aqui a referência é o gabarito dos protocolos, e não o rótulo do gerador do dataset. Os relatos foram escritos à mão em linguagem natural, em vez de uma frase por fato.
+
+```powershell
+python -m app.evaluation.curated_ablation
+```
+
+Código: `app/evaluation/curated_ablation.py`. Resultados: `data/curated_evaluation/ablation.json`.
+
+**Diferenças de método em relação à ablação principal:**
+
+- **Rede:** treinada com os 200 casos do dataset, que não incluem os casos curados.
+- **Agente LLM:** recebe um caso completo, por isso não se aplica aos 5 casos com dados faltantes (`n/a`). Nesses casos, o voto de `sem_neurosimbolico` fica entre as regras e a rede, e o empate é decidido pela rede.
+- **Gabarito:** quando aceita duas hipóteses, qualquer uma conta como acerto.
+- **Comparação com o completo:** o `p` é calculado nos casos em que a configuração se aplica (12 casos para `agente_llm_isolado`).
+- **Execução:** cada caso foi executado uma vez, com `qwen3:4b`, sem nenhuma falha do LLM. Levou cerca de 40 s por caso completo e 16 s por caso com dados faltantes, pois nesses o agente LLM não roda.
+
+### Resultados
+
+| Configuração | Acertos | Fáceis | Ambíguos | Faltantes | Respostas alteradas | `p` |
+|---|---|---|---|---|---|---|
+| `completo` | 15/17 | 5/5 | 5/7 | 5/5 | referência | |
+| `sem_llm_extracao` | 17/17 | 5/5 | 7/7 | 5/5 | CUR-06, CUR-10 | 0,50 |
+| `sem_simbolico` | 13/17 | 5/5 | 3/7 | 5/5 | CUR-11, CUR-12 | 0,50 |
+| `sem_bayesiano` | 17/17 | 5/5 | 7/7 | 5/5 | CUR-06, CUR-08, CUR-10 | 0,50 |
+| `sem_neurosimbolico` | 17/17 | 5/5 | 7/7 | 5/5 | CUR-06, CUR-08, CUR-10 | 0,50 |
+| `sem_agente_llm` | 15/17 | 5/5 | 5/7 | 5/5 | nenhuma | 1,00 |
+| `agente_llm_isolado` | 11/12 | 4/5 | 7/7 | n/a | CUR-02, CUR-06, CUR-08, CUR-10 | 1,00 |
+
+A extração acertou 88 de 102 fatos. Os erros foram os mesmos da [execução da base](base_de_casos.md#o-que-os-resultados-mostram): manchas perdidas em "não vi insetos nem manchas" e dias perdidos em "irriguei hoje".
+
+### Interpretação
+
+1. **Os dois erros do sistema completo vêm da extração, não do raciocínio.** Com os fatos digitados no formulário (`sem_llm_extracao`), o sistema acerta os 17 casos. Em CUR-06 e CUR-10, a extração perdeu um fato. As regras deixaram de decidir, e a rede, sozinha, respondeu H1.
+2. **Remover as regras derruba os casos ambíguos.** Os casos ambíguos caem de 5/7 para 3/7. Em CUR-11 e CUR-12, a rede responde H3 por causa do indicador "desconhecido", e são as regras que levam a fusão de volta à leitura do protocolo. Ao contrário da ablação principal, em que remover as regras não mudou nada, aqui a contribuição delas aparece, porque a base foi montada com esses casos.
+3. **`sem_bayesiano` acerta tudo, mas em parte por um valor padrão.** Em CUR-06 e CUR-10, nenhuma regra pôde ser decidida, e a ablação assume H0 nesse caso, que coincide com o gabarito. Sem a rede, o sistema perde a distribuição de probabilidades e a capacidade de opinar com fatos incompletos. Ele só acerta por acaso quando o padrão coincide com o gabarito. Em CUR-14 e CUR-17, o gabarito aceita H0 justamente porque o dado decisivo falta.
+4. **O voto entre os agentes acertou tudo nesta base.** Em CUR-06 e CUR-10, as regras (pelo padrão H0) e o agente LLM derrotaram a rede. A vantagem depende da mesma suposição do item 3 e de o agente LLM ter recebido os fatos corretos, não o relato.
+5. **Remover o agente LLM não muda nada**, pois ele não define a hipótese final. Sozinho, errou o CUR-02, um caso fácil, como na execução anterior. Isso confirma que a opinião dele não deve decidir.
+6. **Nenhuma diferença é conclusiva.** Com 17 casos, no máximo 3 respostas mudam por configuração (`p` ≥ 0,50). Os números mostram onde cada agente faz diferença, não qual configuração é melhor.
+
+### Limitações
+
+- 17 casos, uma execução por caso. Os casos ambíguos e de discordância foram escolhidos depois de observar a rede, então a base exagera de propósito os casos em que regras e rede divergem.
+- O gabarito segue os mesmos critérios das regras, o que favorece as configurações com regras.
+- O padrão H0 de `sem_bayesiano`, sem regra decidida, foi herdado da ablação principal e favorece essa configuração quando o gabarito é H0.

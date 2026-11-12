@@ -1,0 +1,590 @@
+{
+  "notice": "Ablação exploratória sobre casos, relatos e protocolos sintéticos; um acerto é concordar com o gabarito dos protocolos, não com uma realidade agronômica.",
+  "base_version": "1.0",
+  "model": "qwen3:4b",
+  "summary": {
+    "completo": {
+      "correct": 15,
+      "evaluated": 17,
+      "accuracy": 0.8824,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "5/7",
+        "dados_faltantes": "5/5"
+      },
+      "failures": 0,
+      "changed_predictions": [],
+      "only_reference_correct": 0,
+      "only_candidate_correct": 0,
+      "mcnemar_p": 1.0
+    },
+    "sem_llm_extracao": {
+      "correct": 17,
+      "evaluated": 17,
+      "accuracy": 1.0,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "7/7",
+        "dados_faltantes": "5/5"
+      },
+      "failures": 0,
+      "changed_predictions": [
+        "CUR-06",
+        "CUR-10"
+      ],
+      "only_reference_correct": 0,
+      "only_candidate_correct": 2,
+      "mcnemar_p": 0.5
+    },
+    "sem_simbolico": {
+      "correct": 13,
+      "evaluated": 17,
+      "accuracy": 0.7647,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "3/7",
+        "dados_faltantes": "5/5"
+      },
+      "failures": 0,
+      "changed_predictions": [
+        "CUR-11",
+        "CUR-12"
+      ],
+      "only_reference_correct": 2,
+      "only_candidate_correct": 0,
+      "mcnemar_p": 0.5
+    },
+    "sem_bayesiano": {
+      "correct": 17,
+      "evaluated": 17,
+      "accuracy": 1.0,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "7/7",
+        "dados_faltantes": "5/5"
+      },
+      "failures": 0,
+      "changed_predictions": [
+        "CUR-06",
+        "CUR-08",
+        "CUR-10"
+      ],
+      "only_reference_correct": 0,
+      "only_candidate_correct": 2,
+      "mcnemar_p": 0.5
+    },
+    "sem_neurosimbolico": {
+      "correct": 17,
+      "evaluated": 17,
+      "accuracy": 1.0,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "7/7",
+        "dados_faltantes": "5/5"
+      },
+      "failures": 0,
+      "changed_predictions": [
+        "CUR-06",
+        "CUR-08",
+        "CUR-10"
+      ],
+      "only_reference_correct": 0,
+      "only_candidate_correct": 2,
+      "mcnemar_p": 0.5
+    },
+    "sem_agente_llm": {
+      "correct": 15,
+      "evaluated": 17,
+      "accuracy": 0.8824,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "5/7",
+        "dados_faltantes": "5/5"
+      },
+      "failures": 0,
+      "changed_predictions": [],
+      "only_reference_correct": 0,
+      "only_candidate_correct": 0,
+      "mcnemar_p": 1.0
+    },
+    "agente_llm_isolado": {
+      "correct": 11,
+      "evaluated": 12,
+      "accuracy": 0.9167,
+      "by_category": {
+        "facil": "4/5",
+        "ambiguo": "7/7"
+      },
+      "failures": 0,
+      "changed_predictions": [
+        "CUR-02",
+        "CUR-06",
+        "CUR-08",
+        "CUR-10"
+      ],
+      "only_reference_correct": 1,
+      "only_candidate_correct": 2,
+      "mcnemar_p": 1.0
+    }
+  },
+  "items": [
+    {
+      "case_id": "CUR-01",
+      "category": "facil",
+      "accepted": [
+        "H0"
+      ],
+      "seconds": 59.3,
+      "answers": {
+        "completo": "H0",
+        "sem_llm_extracao": "H0",
+        "sem_simbolico": "H0",
+        "sem_bayesiano": "H0",
+        "sem_neurosimbolico": "H0",
+        "sem_agente_llm": "H0",
+        "agente_llm_isolado": "H0"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-02",
+      "category": "facil",
+      "accepted": [
+        "H1"
+      ],
+      "seconds": 37.2,
+      "answers": {
+        "completo": "H1",
+        "sem_llm_extracao": "H1",
+        "sem_simbolico": "H1",
+        "sem_bayesiano": "H1",
+        "sem_neurosimbolico": "H1",
+        "sem_agente_llm": "H1",
+        "agente_llm_isolado": "H0"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": false
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-03",
+      "category": "facil",
+      "accepted": [
+        "H2"
+      ],
+      "seconds": 38.8,
+      "answers": {
+        "completo": "H2",
+        "sem_llm_extracao": "H2",
+        "sem_simbolico": "H2",
+        "sem_bayesiano": "H2",
+        "sem_neurosimbolico": "H2",
+        "sem_agente_llm": "H2",
+        "agente_llm_isolado": "H2"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-04",
+      "category": "facil",
+      "accepted": [
+        "H3"
+      ],
+      "seconds": 49.6,
+      "answers": {
+        "completo": "H3",
+        "sem_llm_extracao": "H3",
+        "sem_simbolico": "H3",
+        "sem_bayesiano": "H3",
+        "sem_neurosimbolico": "H3",
+        "sem_agente_llm": "H3",
+        "agente_llm_isolado": "H3"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-05",
+      "category": "facil",
+      "accepted": [
+        "H4"
+      ],
+      "seconds": 43.3,
+      "answers": {
+        "completo": "H4",
+        "sem_llm_extracao": "H4",
+        "sem_simbolico": "H4",
+        "sem_bayesiano": "H4",
+        "sem_neurosimbolico": "H4",
+        "sem_agente_llm": "H4",
+        "agente_llm_isolado": "H4"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-06",
+      "category": "ambiguo",
+      "accepted": [
+        "H0"
+      ],
+      "seconds": 45.2,
+      "answers": {
+        "completo": "H1",
+        "sem_llm_extracao": "H0",
+        "sem_simbolico": "H1",
+        "sem_bayesiano": "H0",
+        "sem_neurosimbolico": "H0",
+        "sem_agente_llm": "H1",
+        "agente_llm_isolado": "H0"
+      },
+      "correct": {
+        "completo": false,
+        "sem_llm_extracao": true,
+        "sem_simbolico": false,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": false,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-07",
+      "category": "ambiguo",
+      "accepted": [
+        "H0"
+      ],
+      "seconds": 38.0,
+      "answers": {
+        "completo": "H0",
+        "sem_llm_extracao": "H0",
+        "sem_simbolico": "H0",
+        "sem_bayesiano": "H0",
+        "sem_neurosimbolico": "H0",
+        "sem_agente_llm": "H0",
+        "agente_llm_isolado": "H0"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-08",
+      "category": "ambiguo",
+      "accepted": [
+        "H1",
+        "H2"
+      ],
+      "seconds": 40.3,
+      "answers": {
+        "completo": "H2",
+        "sem_llm_extracao": "H2",
+        "sem_simbolico": "H2",
+        "sem_bayesiano": "H1",
+        "sem_neurosimbolico": "H1",
+        "sem_agente_llm": "H2",
+        "agente_llm_isolado": "H1"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-09",
+      "category": "ambiguo",
+      "accepted": [
+        "H3",
+        "H4"
+      ],
+      "seconds": 39.8,
+      "answers": {
+        "completo": "H3",
+        "sem_llm_extracao": "H3",
+        "sem_simbolico": "H3",
+        "sem_bayesiano": "H3",
+        "sem_neurosimbolico": "H3",
+        "sem_agente_llm": "H3",
+        "agente_llm_isolado": "H3"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 6
+    },
+    {
+      "case_id": "CUR-10",
+      "category": "ambiguo",
+      "accepted": [
+        "H0"
+      ],
+      "seconds": 44.1,
+      "answers": {
+        "completo": "H1",
+        "sem_llm_extracao": "H0",
+        "sem_simbolico": "H1",
+        "sem_bayesiano": "H0",
+        "sem_neurosimbolico": "H0",
+        "sem_agente_llm": "H1",
+        "agente_llm_isolado": "H0"
+      },
+      "correct": {
+        "completo": false,
+        "sem_llm_extracao": true,
+        "sem_simbolico": false,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": false,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 4
+    },
+    {
+      "case_id": "CUR-11",
+      "category": "ambiguo",
+      "accepted": [
+        "H2"
+      ],
+      "seconds": 63.2,
+      "answers": {
+        "completo": "H2",
+        "sem_llm_extracao": "H2",
+        "sem_simbolico": "H3",
+        "sem_bayesiano": "H2",
+        "sem_neurosimbolico": "H2",
+        "sem_agente_llm": "H2",
+        "agente_llm_isolado": "H2"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": false,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-12",
+      "category": "ambiguo",
+      "accepted": [
+        "H4"
+      ],
+      "seconds": 40.1,
+      "answers": {
+        "completo": "H4",
+        "sem_llm_extracao": "H4",
+        "sem_simbolico": "H3",
+        "sem_bayesiano": "H4",
+        "sem_neurosimbolico": "H4",
+        "sem_agente_llm": "H4",
+        "agente_llm_isolado": "H4"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": false,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true,
+        "agente_llm_isolado": true
+      },
+      "facts_correct": 6
+    },
+    {
+      "case_id": "CUR-13",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H1"
+      ],
+      "seconds": 16.2,
+      "answers": {
+        "completo": "H1",
+        "sem_llm_extracao": "H1",
+        "sem_simbolico": "H1",
+        "sem_bayesiano": "H1",
+        "sem_neurosimbolico": "H1",
+        "sem_agente_llm": "H1",
+        "agente_llm_isolado": "n/a"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-14",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H0",
+        "H3"
+      ],
+      "seconds": 15.7,
+      "answers": {
+        "completo": "H0",
+        "sem_llm_extracao": "H0",
+        "sem_simbolico": "H0",
+        "sem_bayesiano": "H0",
+        "sem_neurosimbolico": "H0",
+        "sem_agente_llm": "H0",
+        "agente_llm_isolado": "n/a"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true
+      },
+      "facts_correct": 6
+    },
+    {
+      "case_id": "CUR-15",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H0"
+      ],
+      "seconds": 16.4,
+      "answers": {
+        "completo": "H0",
+        "sem_llm_extracao": "H0",
+        "sem_simbolico": "H0",
+        "sem_bayesiano": "H0",
+        "sem_neurosimbolico": "H0",
+        "sem_agente_llm": "H0",
+        "agente_llm_isolado": "n/a"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-16",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H4"
+      ],
+      "seconds": 18.4,
+      "answers": {
+        "completo": "H4",
+        "sem_llm_extracao": "H4",
+        "sem_simbolico": "H4",
+        "sem_bayesiano": "H4",
+        "sem_neurosimbolico": "H4",
+        "sem_agente_llm": "H4",
+        "agente_llm_isolado": "n/a"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true
+      },
+      "facts_correct": 5
+    },
+    {
+      "case_id": "CUR-17",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H0",
+        "H1"
+      ],
+      "seconds": 15.9,
+      "answers": {
+        "completo": "H0",
+        "sem_llm_extracao": "H0",
+        "sem_simbolico": "H0",
+        "sem_bayesiano": "H0",
+        "sem_neurosimbolico": "H0",
+        "sem_agente_llm": "H0",
+        "agente_llm_isolado": "n/a"
+      },
+      "correct": {
+        "completo": true,
+        "sem_llm_extracao": true,
+        "sem_simbolico": true,
+        "sem_bayesiano": true,
+        "sem_neurosimbolico": true,
+        "sem_agente_llm": true
+      },
+      "facts_correct": 6
+    }
+  ]
+}

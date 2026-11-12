@@ -1,26 +1,37 @@
-# Agente neuro-simbólico (integração híbrida)
+# Agente neuro-simbólico
 
-O agente neuro-simbólico recebe um `AgriculturalCase`, executa o **agente simbólico** (regras explícitas) e o **agente Bayesiano** (probabilidades de uma rede treinada) e combina os dois resultados em uma análise integrada, preservando os resultados originais para auditoria.
+O agente neuro-simbólico combina uma parte **neural**, um LLM que lê o relato do produtor e extrai fatos estruturados, com uma parte **simbólica e probabilística**: um motor de regras valida os fatos e raciocina sobre eles, e a Rede Bayesiana cobre o que não foi informado. O LLM não escolhe a hipótese: ele só fornece fatos, e a conclusão vem das regras e da rede.
 
 > [!IMPORTANT]
-> Os dados são **sintéticos** e os limiares, as regras e os pesos **não foram validados agronomicamente**. As pontuações não são estimativas agronômicas nem diagnóstico. H0 significa apenas **ausência de evidências detectadas pelas regras**, e não que a planta esteja saudável.
+> Os dados e os protocolos são **sintéticos**, e os limiares, as regras e os pesos **não foram validados agronomicamente**. As pontuações não são estimativas agronômicas nem diagnóstico. H0 significa apenas **ausência de evidências detectadas pelas regras**, e não que a planta esteja saudável.
 
-## O que esta integração é (e o que não é)
+## Visão geral
 
-A integração é uma **combinação explícita e determinística** de dois agentes já existentes. Esta sprint **não usa redes neurais nem LLM**.
+O agente tem duas entradas, que compartilham as mesmas regras, a mesma rede e a mesma fusão:
+
+| Entrada | Classe | Etapas | Usa LLM |
+|---|---|---|---|
+| **Relato em texto livre** | `ReportNeuroSymbolicAgent` (`report_agent.py`) | LLM extrai os fatos → validação simbólica contra o texto (`app/llm/grounding.py`) → regras em lógica de três valores (`partial.py`) → rede com dados ausentes → fusão | Sim |
+| **Formulário** (fatos já estruturados) | `NeuroSymbolicAgent` (`agent.py`) | Regras → rede → fusão | Não |
+
+O caminho do relato é o que integra de fato os dois mundos: a saída do LLM não passa por um simples `if`. Ela é validada contra o texto, e cada regra é avaliada como ativada, não ativada ou **indeterminada** quando depende de um fato ausente. Os fatos que podem mudar uma regra são devolvidos como dados a pedir ao usuário. A seção [Análise de relatos](#análise-de-relatos) detalha esse fluxo.
+
+As seções a seguir descrevem a fusão entre regras e rede, comum aos dois caminhos. Com todos os fatos conhecidos, os dois caminhos dão exatamente o mesmo resultado.
+
+## Fusão entre regras e rede
+
+A fusão é uma **combinação explícita e determinística** do agente simbólico com o agente Bayesiano. Ela não aprende parâmetros (os pesos são definidos e documentados), é totalmente explicável (cada parcela da pontuação é rastreável) e não usa nenhum dado além do próprio caso. O LLM não participa do cálculo da fusão: ele só entrega os fatos.
 
 | Abordagem | Como combina | Neste projeto |
 |---|---|---|
-| **Integração híbrida (implementada)** | Média ponderada entre a distribuição Bayesiana e o suporte das regras | Sim |
+| **LLM + regras + rede (implementada)** | O LLM extrai fatos; as regras e a rede raciocinam sobre eles | Sim, em `ReportNeuroSymbolicAgent` |
+| **Regras + rede (implementada)** | Média ponderada entre a distribuição Bayesiana e o suporte das regras | Sim, nos dois caminhos |
 | Rede neural + regras | Um classificador neural aprendido do dataset, com validação simbólica | Não implementada |
-| LLM | Extração de texto e explicação em linguagem natural, sem alterar resultados | Planejada para a última fase |
-
-Diferenças práticas: a integração implementada não aprende parâmetros (os pesos são definidos e documentados), é totalmente explicável (cada parcela da pontuação é rastreável) e não usa nenhum dado além do próprio caso. Uma rede neural aprenderia a combinação do dataset, com ganho potencial de ajuste e perda de transparência, e exigiria divisão treino/teste. Um LLM não participa do cálculo.
 
 > [!NOTE]
-> A especificação técnica v1.0 prevê que o componente neuro-simbólico use um `MLPClassifier` (scikit-learn) seguido de validação simbólica. Esta sprint seguiu a definição da tarefa (integração dos dois agentes, sem redes neurais). O classificador neural continua uma decisão em aberto para uma sprint futura.
+> A especificação técnica v1.0 prevê um `MLPClassifier` (scikit-learn) seguido de validação simbólica. O projeto usou o LLM como componente neural, para extrair fatos de texto livre, em vez de um classificador aprendido do dataset sintético.
 
-## Fluxo
+## Fluxo pelo formulário (`NeuroSymbolicAgent`)
 
 1. Recebe um `AgriculturalCase` (um `LabeledCase` é rejeitado; use `to_input_case()`).
 2. Executa `SymbolicAgent.analyze(case)` → `AgentResult`.

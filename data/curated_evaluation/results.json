@@ -1,0 +1,1397 @@
+{
+  "notice": "Casos e protocolos sintéticos; um acerto é concordar com a leitura dos protocolos, não com uma realidade agronômica.",
+  "base_version": "1.0",
+  "model": "qwen3:4b",
+  "summary": {
+    "regras": {
+      "correct": 17,
+      "evaluated": 17,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "7/7",
+        "dados_faltantes": "5/5"
+      }
+    },
+    "bayesiano": {
+      "correct": 14,
+      "evaluated": 17,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "4/7",
+        "dados_faltantes": "5/5"
+      }
+    },
+    "neurosimbolico": {
+      "correct": 17,
+      "evaluated": 17,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "7/7",
+        "dados_faltantes": "5/5"
+      }
+    },
+    "llm": {
+      "correct": 11,
+      "evaluated": 12,
+      "by_category": {
+        "facil": "4/5",
+        "ambiguo": "7/7"
+      }
+    },
+    "neurosimbolico_relato": {
+      "correct": 15,
+      "evaluated": 17,
+      "by_category": {
+        "facil": "5/5",
+        "ambiguo": "5/7",
+        "dados_faltantes": "5/5"
+      }
+    },
+    "cases_with_disagreement": [
+      "CUR-02",
+      "CUR-06",
+      "CUR-08",
+      "CUR-10",
+      "CUR-11",
+      "CUR-12"
+    ]
+  },
+  "cases": [
+    {
+      "case_id": "CUR-01",
+      "category": "facil",
+      "accepted": [
+        "H0"
+      ],
+      "answers": {
+        "regras": [
+          "H0"
+        ],
+        "bayesiano": "H0",
+        "neurosimbolico": "H0",
+        "llm": "H0",
+        "neurosimbolico_relato": "H0"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H0"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_BASELINE_001"
+          ],
+          "answer": [
+            "H0"
+          ],
+          "top1": "H0"
+        },
+        "bayesiano": {
+          "H0": 0.64,
+          "H2": 0.1822,
+          "H3": 0.0883,
+          "H4": 0.0861,
+          "H1": 0.0034
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H0": 0.694,
+            "H2": 0.1549,
+            "H3": 0.0751,
+            "H4": 0.0732,
+            "H1": 0.0029
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H0-1"
+          ],
+          "justification": "Nenhum critério de estresse dos protocolos foi considerado atendido neste caso."
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-02",
+      "category": "facil",
+      "accepted": [
+        "H1"
+      ],
+      "answers": {
+        "regras": [
+          "H1"
+        ],
+        "bayesiano": "H1",
+        "neurosimbolico": "H1",
+        "llm": "H0",
+        "neurosimbolico_relato": "H1"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": false,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [
+        "regras x llm",
+        "bayesiano x llm",
+        "neurosimbolico x llm",
+        "llm x neurosimbolico_relato"
+      ],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H1"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_WATER_001"
+          ],
+          "answer": [
+            "H1"
+          ],
+          "top1": "H1"
+        },
+        "bayesiano": {
+          "H1": 0.9601,
+          "H2": 0.0244,
+          "H4": 0.0085,
+          "H0": 0.0061,
+          "H3": 0.0009
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H1": 0.972,
+            "H2": 0.0171,
+            "H4": 0.0059,
+            "H0": 0.0043,
+            "H3": 0.0006
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H0-1"
+          ],
+          "justification": "Nenhum critério de estresse dos protocolos foi considerado atendido neste caso."
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-03",
+      "category": "facil",
+      "accepted": [
+        "H2"
+      ],
+      "answers": {
+        "regras": [
+          "H2"
+        ],
+        "bayesiano": "H2",
+        "neurosimbolico": "H2",
+        "llm": "H2",
+        "neurosimbolico_relato": "H2"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H2"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_THERMAL_001"
+          ],
+          "answer": [
+            "H2"
+          ],
+          "top1": "H2"
+        },
+        "bayesiano": {
+          "H2": 0.9506,
+          "H0": 0.0202,
+          "H3": 0.0147,
+          "H4": 0.0143,
+          "H1": 0.0001
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H2": 0.9655,
+            "H0": 0.0142,
+            "H3": 0.0103,
+            "H4": 0.01,
+            "H1": 0.0001
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H2-1"
+          ],
+          "justification": "A temperatura está acima de 35 °C"
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-04",
+      "category": "facil",
+      "accepted": [
+        "H3"
+      ],
+      "answers": {
+        "regras": [
+          "H3"
+        ],
+        "bayesiano": "H3",
+        "neurosimbolico": "H3",
+        "llm": "H3",
+        "neurosimbolico_relato": "H3"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H3"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_NUTRITION_001"
+          ],
+          "answer": [
+            "H3"
+          ],
+          "top1": "H3"
+        },
+        "bayesiano": {
+          "H3": 0.7594,
+          "H0": 0.1402,
+          "H2": 0.0768,
+          "H4": 0.0231,
+          "H1": 0.0005
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H3": 0.8316,
+            "H0": 0.0981,
+            "H2": 0.0537,
+            "H4": 0.0162,
+            "H1": 0.0003
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H3-1",
+            "C-H2-1"
+          ],
+          "justification": "O indicador nutricional está baixo"
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-05",
+      "category": "facil",
+      "accepted": [
+        "H4"
+      ],
+      "answers": {
+        "regras": [
+          "H4"
+        ],
+        "bayesiano": "H4",
+        "neurosimbolico": "H4",
+        "llm": "H4",
+        "neurosimbolico_relato": "H4"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H4"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_BIOTIC_001"
+          ],
+          "answer": [
+            "H4"
+          ],
+          "top1": "H4"
+        },
+        "bayesiano": {
+          "H4": 0.8438,
+          "H2": 0.0694,
+          "H3": 0.0611,
+          "H0": 0.0249,
+          "H1": 0.0008
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H4": 0.8906,
+            "H2": 0.0486,
+            "H3": 0.0428,
+            "H0": 0.0174,
+            "H1": 0.0005
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H4-1"
+          ],
+          "justification": "Foram observados insetos ou manchas nas plantas"
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": true,
+              "extraido": null
+            }
+          },
+          "decisive_fields": []
+        }
+      }
+    },
+    {
+      "case_id": "CUR-06",
+      "category": "ambiguo",
+      "accepted": [
+        "H0"
+      ],
+      "answers": {
+        "regras": [
+          "H0"
+        ],
+        "bayesiano": "H0",
+        "neurosimbolico": "H0",
+        "llm": "H0",
+        "neurosimbolico_relato": "H1"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": false
+      },
+      "decisive_fields_match": true,
+      "disagreements": [
+        "regras x neurosimbolico_relato",
+        "bayesiano x neurosimbolico_relato",
+        "neurosimbolico x neurosimbolico_relato",
+        "llm x neurosimbolico_relato"
+      ],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H0"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_BASELINE_001"
+          ],
+          "answer": [
+            "H0"
+          ],
+          "top1": "H0"
+        },
+        "bayesiano": {
+          "H0": 0.3582,
+          "H1": 0.3558,
+          "H4": 0.1172,
+          "H2": 0.1098,
+          "H3": 0.059
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H0": 0.4545,
+            "H1": 0.3024,
+            "H4": 0.0996,
+            "H2": 0.0933,
+            "H3": 0.0502
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H0-1"
+          ],
+          "justification": "Nenhum critério de estresse dos protocolos foi considerado atendido neste caso."
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-07",
+      "category": "ambiguo",
+      "accepted": [
+        "H0"
+      ],
+      "answers": {
+        "regras": [
+          "H0"
+        ],
+        "bayesiano": "H0",
+        "neurosimbolico": "H0",
+        "llm": "H0",
+        "neurosimbolico_relato": "H0"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H0"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_BASELINE_001"
+          ],
+          "answer": [
+            "H0"
+          ],
+          "top1": "H0"
+        },
+        "bayesiano": {
+          "H0": 0.64,
+          "H2": 0.1822,
+          "H3": 0.0883,
+          "H4": 0.0861,
+          "H1": 0.0034
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H0": 0.694,
+            "H2": 0.1549,
+            "H3": 0.0751,
+            "H4": 0.0732,
+            "H1": 0.0029
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H0-1"
+          ],
+          "justification": "Nenhum critério de estresse dos protocolos foi considerado atendido neste caso."
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-08",
+      "category": "ambiguo",
+      "accepted": [
+        "H1",
+        "H2"
+      ],
+      "answers": {
+        "regras": [
+          "H1",
+          "H2"
+        ],
+        "bayesiano": "H2",
+        "neurosimbolico": "H2",
+        "llm": "H1",
+        "neurosimbolico_relato": "H2"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [
+        "bayesiano x llm",
+        "neurosimbolico x llm",
+        "llm x neurosimbolico_relato"
+      ],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H1",
+            "H2"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_WATER_001",
+            "RULE_THERMAL_001"
+          ],
+          "answer": [
+            "H1",
+            "H2"
+          ],
+          "top1": "H1"
+        },
+        "bayesiano": {
+          "H2": 0.7986,
+          "H1": 0.1904,
+          "H4": 0.0088,
+          "H0": 0.0012,
+          "H3": 0.0009
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H2": 0.7091,
+            "H1": 0.2832,
+            "H4": 0.0062,
+            "H0": 0.0009,
+            "H3": 0.0007
+          },
+          "agreement": "partial_agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H1-1",
+            "C-H2-1"
+          ],
+          "justification": "A umidade do solo está abaixo de 30% e a última irrigação ocorreu há 3 dias ou mais"
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-09",
+      "category": "ambiguo",
+      "accepted": [
+        "H3",
+        "H4"
+      ],
+      "answers": {
+        "regras": [
+          "H3",
+          "H4"
+        ],
+        "bayesiano": "H3",
+        "neurosimbolico": "H3",
+        "llm": "H3",
+        "neurosimbolico_relato": "H3"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H3",
+            "H4"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_NUTRITION_001",
+            "RULE_BIOTIC_001"
+          ],
+          "answer": [
+            "H3",
+            "H4"
+          ],
+          "top1": "H3"
+        },
+        "bayesiano": {
+          "H3": 0.5624,
+          "H4": 0.3498,
+          "H2": 0.0452,
+          "H0": 0.0422,
+          "H1": 0.0004
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H3": 0.5437,
+            "H4": 0.3948,
+            "H2": 0.0317,
+            "H0": 0.0295,
+            "H1": 0.0003
+          },
+          "agreement": "partial_agreement",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H3-1"
+          ],
+          "justification": "O indicador nutricional está baixo"
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 6,
+          "facts_total": 6,
+          "wrong_facts": {},
+          "decisive_fields": []
+        }
+      }
+    },
+    {
+      "case_id": "CUR-10",
+      "category": "ambiguo",
+      "accepted": [
+        "H0"
+      ],
+      "answers": {
+        "regras": [
+          "H0"
+        ],
+        "bayesiano": "H1",
+        "neurosimbolico": "H0",
+        "llm": "H0",
+        "neurosimbolico_relato": "H1"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": false,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": false
+      },
+      "decisive_fields_match": true,
+      "disagreements": [
+        "regras x bayesiano",
+        "regras x neurosimbolico_relato",
+        "bayesiano x neurosimbolico",
+        "bayesiano x llm",
+        "neurosimbolico x neurosimbolico_relato",
+        "llm x neurosimbolico_relato"
+      ],
+      "expected_disagreement": [
+        "regras",
+        "bayesiano"
+      ],
+      "details": {
+        "regras": {
+          "fired": [
+            "H0"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_BASELINE_001"
+          ],
+          "answer": [
+            "H0"
+          ],
+          "top1": "H0"
+        },
+        "bayesiano": {
+          "H1": 0.3605,
+          "H0": 0.3497,
+          "H3": 0.2432,
+          "H4": 0.0401,
+          "H2": 0.0066
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H0": 0.4473,
+            "H1": 0.3064,
+            "H3": 0.2067,
+            "H4": 0.034,
+            "H2": 0.0056
+          },
+          "agreement": "divergence",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H0-1"
+          ],
+          "justification": "Nenhum critério de estresse dos protocolos foi considerado atendido neste caso."
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 4,
+          "facts_total": 6,
+          "wrong_facts": {
+            "days_since_last_irrigation": {
+              "esperado": 0,
+              "extraido": null
+            },
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "days_since_last_irrigation",
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-11",
+      "category": "ambiguo",
+      "accepted": [
+        "H2"
+      ],
+      "answers": {
+        "regras": [
+          "H2"
+        ],
+        "bayesiano": "H3",
+        "neurosimbolico": "H2",
+        "llm": "H2",
+        "neurosimbolico_relato": "H2"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": false,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [
+        "regras x bayesiano",
+        "bayesiano x neurosimbolico",
+        "bayesiano x llm",
+        "bayesiano x neurosimbolico_relato"
+      ],
+      "expected_disagreement": [
+        "regras",
+        "bayesiano"
+      ],
+      "details": {
+        "regras": {
+          "fired": [
+            "H2"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_THERMAL_001"
+          ],
+          "answer": [
+            "H2"
+          ],
+          "top1": "H2"
+        },
+        "bayesiano": {
+          "H3": 0.3897,
+          "H2": 0.3298,
+          "H1": 0.1098,
+          "H0": 0.1065,
+          "H4": 0.0642
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H2": 0.5309,
+            "H3": 0.2728,
+            "H1": 0.0769,
+            "H0": 0.0746,
+            "H4": 0.0449
+          },
+          "agreement": "divergence",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H2-1"
+          ],
+          "justification": "A temperatura está acima de 35 °C"
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-12",
+      "category": "ambiguo",
+      "accepted": [
+        "H4"
+      ],
+      "answers": {
+        "regras": [
+          "H4"
+        ],
+        "bayesiano": "H3",
+        "neurosimbolico": "H4",
+        "llm": "H4",
+        "neurosimbolico_relato": "H4"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": false,
+        "neurosimbolico": true,
+        "llm": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [
+        "regras x bayesiano",
+        "bayesiano x neurosimbolico",
+        "bayesiano x llm",
+        "bayesiano x neurosimbolico_relato"
+      ],
+      "expected_disagreement": [
+        "regras",
+        "bayesiano"
+      ],
+      "details": {
+        "regras": {
+          "fired": [
+            "H4"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_BIOTIC_001"
+          ],
+          "answer": [
+            "H4"
+          ],
+          "top1": "H4"
+        },
+        "bayesiano": {
+          "H3": 0.537,
+          "H4": 0.273,
+          "H0": 0.1658,
+          "H2": 0.022,
+          "H1": 0.0022
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H4": 0.4911,
+            "H3": 0.3759,
+            "H0": 0.1161,
+            "H2": 0.0154,
+            "H1": 0.0015
+          },
+          "agreement": "divergence",
+          "decisive_fields": []
+        },
+        "llm": {
+          "criteria_cited": [
+            "C-H4-1"
+          ],
+          "justification": "Foram observados insetos nas plantas"
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 6,
+          "facts_total": 6,
+          "wrong_facts": {},
+          "decisive_fields": []
+        }
+      }
+    },
+    {
+      "case_id": "CUR-13",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H1"
+      ],
+      "answers": {
+        "regras": [
+          "H1"
+        ],
+        "bayesiano": "H1",
+        "neurosimbolico": "H1",
+        "llm": "n/a",
+        "neurosimbolico_relato": "H1"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H1"
+          ],
+          "undetermined": [
+            "H2"
+          ],
+          "rules": [
+            "RULE_WATER_001"
+          ],
+          "answer": [
+            "H1"
+          ],
+          "top1": "H1"
+        },
+        "bayesiano": {
+          "H1": 0.915,
+          "H2": 0.0698,
+          "H4": 0.0085,
+          "H0": 0.0058,
+          "H3": 0.0009
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H1": 0.9405,
+            "H2": 0.0489,
+            "H4": 0.0059,
+            "H0": 0.0041,
+            "H3": 0.0006
+          },
+          "agreement": "agreement",
+          "decisive_fields": [
+            "temperature"
+          ]
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "temperature",
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-14",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H0",
+        "H3"
+      ],
+      "answers": {
+        "regras": [
+          "H0",
+          "H3"
+        ],
+        "bayesiano": "H0",
+        "neurosimbolico": "H0",
+        "llm": "n/a",
+        "neurosimbolico_relato": "H0"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [],
+          "undetermined": [
+            "H3",
+            "H0"
+          ],
+          "rules": [],
+          "answer": [
+            "H0",
+            "H3"
+          ],
+          "top1": null
+        },
+        "bayesiano": {
+          "H0": 0.485,
+          "H3": 0.3133,
+          "H2": 0.1381,
+          "H4": 0.0611,
+          "H1": 0.0025
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H0": 0.485,
+            "H3": 0.3133,
+            "H2": 0.1381,
+            "H4": 0.0611,
+            "H1": 0.0025
+          },
+          "agreement": null,
+          "decisive_fields": [
+            "nutritional_indicator"
+          ]
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 6,
+          "facts_total": 6,
+          "wrong_facts": {},
+          "decisive_fields": [
+            "nutritional_indicator"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-15",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H0"
+      ],
+      "answers": {
+        "regras": [
+          "H0"
+        ],
+        "bayesiano": "H0",
+        "neurosimbolico": "H0",
+        "llm": "n/a",
+        "neurosimbolico_relato": "H0"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H0"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_BASELINE_001"
+          ],
+          "answer": [
+            "H0"
+          ],
+          "top1": "H0"
+        },
+        "bayesiano": {
+          "H0": 0.6169,
+          "H2": 0.1771,
+          "H4": 0.091,
+          "H3": 0.0888,
+          "H1": 0.0263
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H0": 0.6744,
+            "H2": 0.1505,
+            "H4": 0.0773,
+            "H3": 0.0754,
+            "H1": 0.0224
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "spots_observed": {
+              "esperado": false,
+              "extraido": null
+            }
+          },
+          "decisive_fields": [
+            "soil_moisture",
+            "spots_observed"
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "CUR-16",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H4"
+      ],
+      "answers": {
+        "regras": [
+          "H4"
+        ],
+        "bayesiano": "H4",
+        "neurosimbolico": "H4",
+        "llm": "n/a",
+        "neurosimbolico_relato": "H4"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [
+            "H4"
+          ],
+          "undetermined": [],
+          "rules": [
+            "RULE_BIOTIC_001"
+          ],
+          "answer": [
+            "H4"
+          ],
+          "top1": "H4"
+        },
+        "bayesiano": {
+          "H4": 0.8105,
+          "H0": 0.0718,
+          "H2": 0.0667,
+          "H3": 0.0497,
+          "H1": 0.0013
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H4": 0.8673,
+            "H0": 0.0503,
+            "H2": 0.0467,
+            "H3": 0.0348,
+            "H1": 0.0009
+          },
+          "agreement": "agreement",
+          "decisive_fields": []
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 5,
+          "facts_total": 6,
+          "wrong_facts": {
+            "insects_observed": {
+              "esperado": null,
+              "extraido": false
+            }
+          },
+          "decisive_fields": []
+        }
+      }
+    },
+    {
+      "case_id": "CUR-17",
+      "category": "dados_faltantes",
+      "accepted": [
+        "H0",
+        "H1"
+      ],
+      "answers": {
+        "regras": [
+          "H0",
+          "H1"
+        ],
+        "bayesiano": "H0",
+        "neurosimbolico": "H0",
+        "llm": "n/a",
+        "neurosimbolico_relato": "H0"
+      },
+      "correct": {
+        "regras": true,
+        "bayesiano": true,
+        "neurosimbolico": true,
+        "neurosimbolico_relato": true
+      },
+      "decisive_fields_match": true,
+      "disagreements": [],
+      "expected_disagreement": null,
+      "details": {
+        "regras": {
+          "fired": [],
+          "undetermined": [
+            "H1",
+            "H0"
+          ],
+          "rules": [],
+          "answer": [
+            "H0",
+            "H1"
+          ],
+          "top1": null
+        },
+        "bayesiano": {
+          "H0": 0.3924,
+          "H1": 0.3514,
+          "H2": 0.1203,
+          "H4": 0.0776,
+          "H3": 0.0583
+        },
+        "neurosimbolico": {
+          "scores": {
+            "H0": 0.3924,
+            "H1": 0.3514,
+            "H2": 0.1203,
+            "H4": 0.0776,
+            "H3": 0.0583
+          },
+          "agreement": null,
+          "decisive_fields": [
+            "soil_moisture",
+            "days_since_last_irrigation"
+          ]
+        },
+        "neurosimbolico_relato": {
+          "facts_correct": 6,
+          "facts_total": 6,
+          "wrong_facts": {},
+          "decisive_fields": [
+            "soil_moisture",
+            "days_since_last_irrigation"
+          ]
+        }
+      }
+    }
+  ]
+}
