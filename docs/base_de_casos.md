@@ -15,7 +15,7 @@ Base pequena, escrita à mão, para conferir o comportamento dos quatro agentes 
 
 O gabarito vem de [`data/protocols/tomato_protocols.json`](../data/protocols/tomato_protocols.json), os mesmos protocolos consultados pelo agente LLM.
 
-Os protocolos são **sintéticos e de autoria própria**. Cada critério reproduz em linguagem natural uma regra da seção 8 da [especificação técnica](AgroDecision_Especificacao_Tecnica_v1.pdf), com os limiares artificiais definidos em `app/agents/symbolic/thresholds.py`. **Nenhuma fonte agronômica externa foi usada**, e os limiares não são parâmetros validados. A fonte também está registrada em `metadata.source`, no próprio arquivo.
+Os protocolos são **sintéticos e de autoria própria**. Cada critério reproduz em linguagem natural uma regra do agente simbólico, com os limiares artificiais definidos em `app/agents/symbolic/thresholds.py`. **Nenhuma fonte agronômica externa foi usada**, e os limiares não são parâmetros validados. A fonte também está registrada em `metadata.source`, no próprio arquivo.
 
 | Critério | Hipótese | Texto do protocolo |
 |---|---|---|

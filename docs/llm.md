@@ -46,7 +46,7 @@ Sem LangChain, LlamaIndex ou frameworks de agentes. A única dependência nova d
 `POST /cases/analyze/llm` recebe um `AgriculturalCase`. O agente (`app/agents/llm/`) compara o caso com os protocolos fictícios de `data/protocols/tomato_protocols.json` e justifica sua conclusão.
 
 > [!IMPORTANT]
-> **Fonte dos protocolos.** Os protocolos são **sintéticos**: foram escritos pelo autor para o experimento, não vêm de manuais técnicos nem de literatura agronômica. Cada critério reproduz em linguagem natural uma regra da seção 8 da [especificação técnica](AgroDecision_Especificacao_Tecnica_v1.pdf), com os mesmos limiares artificiais de `app/agents/symbolic/thresholds.py`. A fonte também está registrada no campo `metadata.source` do arquivo.
+> **Fonte dos protocolos.** Os protocolos são **sintéticos**: foram escritos pelo autor para o experimento, não vêm de manuais técnicos nem de literatura agronômica. Cada critério reproduz em linguagem natural uma regra do agente simbólico, com os mesmos limiares artificiais de `app/agents/symbolic/thresholds.py`. A fonte também está registrada no campo `metadata.source` do arquivo.
 
 1. O modelo avalia cada critério de estresse, escrevendo primeiro a comparação e depois se o critério foi atendido.
 2. A hipótese é **derivada do critério atendido**, nunca declarada pelo modelo. Sem nenhum critério atendido, a hipótese é H0.

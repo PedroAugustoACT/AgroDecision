@@ -5,7 +5,7 @@
     "synthetic": true,
     "protocols_file": "data/protocols/tomato_protocols.json",
     "protocols_version": "1.0.0",
-    "protocols_source": "Protocolos sintéticos, de autoria do grupo. Reproduzem as regras e os limiares artificiais da seção 8 da especificação técnica (docs/AgroDecision_Especificacao_Tecnica_v1.pdf). Nenhuma fonte agronômica externa foi usada.",
+    "protocols_source": "Protocolos sintéticos, de autoria própria. Reproduzem as regras e os limiares artificiais do agente simbólico (app/agents/symbolic/thresholds.py). Nenhuma fonte agronômica externa foi usada.",
     "gabarito_method": "Para cada caso, cada critério dos protocolos foi lido contra os dados informados: atendido, não atendido ou indeterminado (depende de um dado que falta). As hipóteses aceitas são as dos critérios atendidos; se nenhum puder ser decidido, são as que dependem dos dados que faltam. O gabarito não usa a resposta de nenhum agente.",
     "disclaimer": "Casos escritos à mão para o experimento acadêmico. Não são observações de campo; o gabarito reflete os protocolos sintéticos, não uma verdade agronômica."
   },

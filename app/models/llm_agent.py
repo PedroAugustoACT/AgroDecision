@@ -30,7 +30,7 @@ class ProtocolMetadata(BaseModel):
     version: str
     synthetic: bool
     description: str
-    # De onde vêm os critérios. Os protocolos são sintéticos: a fonte é a especificação.
+    # De onde vêm os critérios. Os protocolos são sintéticos: a fonte são as regras do agente simbólico.
     source: str
 
 

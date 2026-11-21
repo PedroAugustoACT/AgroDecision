@@ -1,8 +1,7 @@
 """Conversão determinística do resultado simbólico (multi-hipótese) em top-1.
 
-O agente simbólico pode ativar várias regras no mesmo caso, e a especificação
-técnica v1.0 **não define prioridade entre elas**: apenas afirma que "mais de uma
-regra pode ser ativada". Portanto, nenhuma ordem aqui expressa superioridade de
+O agente simbólico pode ativar várias regras no mesmo caso, e o projeto **não
+define prioridade entre elas**. Portanto, nenhuma ordem aqui expressa superioridade de
 uma hipótese sobre outra. A conversão serve apenas para permitir a comparação
 multiclasse com os demais agentes.
 
@@ -12,8 +11,8 @@ Estratégias (todas dependem somente do resultado do agente, nunca do rótulo):
     Escolhe a hipótese da primeira regra ativada na ordem de avaliação já existente
     em ``ALL_RULES`` (``RULE_WATER_001`` > ``RULE_THERMAL_001`` >
     ``RULE_NUTRITION_001`` > ``RULE_BIOTIC_001``, isto é, H1 > H2 > H3 > H4). É
-    apenas um critério de desempate determinístico baseado na ordem de listagem da
-    especificação. Se só a baseline foi ativada, o resultado é H0.
+    apenas um critério de desempate determinístico baseado na ordem de listagem das
+    regras. Se só a baseline foi ativada, o resultado é H0.
 
 ``reverse_rule_order`` (análise de sensibilidade)
     Mesma ideia, com a ordem invertida (H4 > H3 > H2 > H1). Existe para mostrar o

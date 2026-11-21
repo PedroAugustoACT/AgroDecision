@@ -39,7 +39,7 @@ Frequência observada com a semente padrão (limiares usados apenas para ilustra
 | `nutritional_indicator` = baixo | 7% | 5% | 15% | 68% | 10% |
 | insetos ou manchas | 7% | 20% | 15% | 33% | 82% |
 
-Os parâmetros são independentes dos limiares planejados para o agente simbólico (especificação técnica, seção 8), para que o dataset não seja apenas uma cópia dessas regras.
+Os parâmetros são independentes dos limiares do agente simbólico (`app/agents/symbolic/thresholds.py`), para que o dataset não seja apenas uma cópia dessas regras.
 
 ## Separação entre atributos e rótulo
 
@@ -55,8 +55,4 @@ Os parâmetros são independentes dos limiares planejados para o agente simbóli
 ## Reprodutibilidade
 
 A mesma semente, a mesma versão do gerador e a mesma versão do Python produzem exatamente o mesmo arquivo (mesmos registros, ordem e valores). O gerador usa uma instância local de `random.Random` e não altera o estado global. Alterar qualquer parâmetro acima muda o dataset e deve vir com um novo valor de `DATASET_VERSION`.
-
-## Divergências em relação à especificação técnica v1.0
-
-A especificação (seção 6) descreve um esquema aninhado em português (`ambiente`, `historico`, `observacoes`, `rotulo_esperado`, `indicador_nutricional` ∈ {adequado, baixo, desconhecido}, temperatura de −20 a 60 °C). A Sprint 1 adotou um modelo plano em inglês (`AgriculturalCase`, temperatura de −10 a 60 °C, indicador ∈ {baixo, normal, alto, desconhecido}), e este dataset o preserva, com `expected_class` no lugar de `rotulo_esperado`. A especificação também prevê `backend/datasets/`; o projeto usa `app/data/` e `data/`. A reconciliação do esquema fica para uma decisão futura.
 

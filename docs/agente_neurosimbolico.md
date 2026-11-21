@@ -29,7 +29,7 @@ A fusão é uma **combinação explícita e determinística** do agente simbóli
 | Rede neural + regras | Um classificador neural aprendido do dataset, com validação simbólica | Não implementada |
 
 > [!NOTE]
-> A especificação técnica v1.0 prevê um `MLPClassifier` (scikit-learn) seguido de validação simbólica. O projeto usou o LLM como componente neural, para extrair fatos de texto livre, em vez de um classificador aprendido do dataset sintético.
+> Uma alternativa seria um `MLPClassifier` (scikit-learn) seguido de validação simbólica. O projeto usou o LLM como componente neural, para extrair fatos de texto livre, em vez de um classificador aprendido do dataset sintético.
 
 ## Fluxo pelo formulário (`NeuroSymbolicAgent`)
 
@@ -93,7 +93,7 @@ Definidos em [`fusion.py`](../app/agents/neurosymbolic/fusion.py) (`FusionConfig
 
 - $w = 0{,}3$: a rede combina todos os atributos e foi estimada do dataset, enquanto cada regra é binária, usa um limiar único e olha poucos atributos; por isso o simbólico pesa menos. Ainda assim 0,3 permite que uma evidência explícita eleve de forma relevante uma hipótese que a rede considerou pouco provável, sem anulá-la.
 - $f = 0{,}5$: a baseline expressa **ausência** de evidências, informação mais fraca que a presença de uma regra. Por isso reforça H0 com metade do peso. Com $f = 0$ a baseline seria ignorada.
-- Relevância igual: nada no dataset ou na especificação ordena a importância das regras. A configuração existe para experimentos.
+- Relevância igual: nada no dataset ou nas regras ordena a importância das regras. A configuração existe para experimentos.
 - `tie_margin = 0,10`: limiar de relatório; não altera nenhuma pontuação.
 
 Esses valores **não foram otimizados nem validados** com dados independentes. A tabela de sensibilidade abaixo ilustra o efeito de $w$, sem selecionar um "melhor" valor.

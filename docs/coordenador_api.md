@@ -274,8 +274,8 @@ Mensagens devolvidas ao cliente:
 
 ## Decisões e limitações
 
-- **Sem resultado parcial.** A especificação técnica v1.0 prevê preservar os resultados dos agentes que funcionaram e marcar a análise como parcial. Esta sprint seguiu a definição da tarefa, em que a resposta consolidada contém os três resultados e a falha de um agente é um erro HTTP. Assim, uma falha na análise completa retorna `500` sem resultados, e a análise parcial continua uma decisão em aberto.
-- **Rotas.** A especificação cita `POST /analyze` e `GET /dataset/summary`. Esta sprint definiu `POST /cases/analyze` e não incluiu o resumo do dataset.
+- **Sem resultado parcial.** A resposta consolidada contém os três resultados, e a falha de um agente é um erro HTTP. Assim, uma falha na análise completa retorna `500` sem resultados. Preservar os resultados dos agentes que funcionaram e marcar a análise como parcial continua uma decisão em aberto.
+- **Rotas.** A análise completa fica em `POST /cases/analyze`. Não há rota de resumo do dataset.
 - **Reinicialização.** Não há nova tentativa automática após uma falha de inicialização.
 - **Treinamento em memória.** A rede não é persistida; é refeita a cada início da aplicação.
 - **Sem autenticação nem limite de requisições.** A API é um protótipo para execução local.

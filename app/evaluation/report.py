@@ -65,7 +65,7 @@ LIMITATIONS: Final[tuple[str, ...]] = (
     "As regras simbólicas refletem hipóteses e limiares definidos previamente (artificiais), e leem os mesmos atributos que a rede Bayesiana.",
     "Com 200 casos (40 por classe, 8 por classe em cada fold), as estimativas têm grande incerteza; diferenças pequenas entre agentes não são conclusivas.",
     "As predições dos cinco folds não são avaliações independentes: os conjuntos de treino se sobrepõem em 75% dos casos, e média e desvio-padrão entre folds são apenas descritivos.",
-    "A conversão do resultado simbólico para top-1 é uma convenção de desempate (a especificação não define prioridade entre regras) e descarta hipóteses.",
+    "A conversão do resultado simbólico para top-1 é uma convenção de desempate (o projeto não define prioridade entre regras) e descarta hipóteses.",
     "Os pesos do agente neuro-simbólico são os valores padrão da Sprint 5 (julgamento documentado, não ajustados nesta avaliação); outros pesos poderiam produzir resultados diferentes.",
 )
 
@@ -232,7 +232,7 @@ def _top1_sensitivity(run: EvaluationRun, multilabel_overall_pooled: Mapping[str
         "primary_strategy_description": (
             "primeira regra de estresse ativada na ordem de ALL_RULES "
             "(H1 > H2 > H3 > H4); H0 se só a baseline foi ativada. É um critério "
-            "de desempate, não uma prioridade definida pela especificação."
+            "de desempate, não uma prioridade agronômica entre regras."
         ),
         "rule_order": classification_metrics(y_true, primary),
         REVERSE_RULE_ORDER: classification_metrics(y_true, reverse),

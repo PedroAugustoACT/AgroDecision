@@ -71,7 +71,7 @@ Além de precisão, revocação, F1 e especificidade por hipótese, são calcula
 Para comparar os três agentes sob a mesma estrutura multiclasse $5 \times 5$, [`app/evaluation/symbolic_top1.py`](../app/evaluation/symbolic_top1.py) converte `AgentResult` em uma única hipótese predita:
 
 - **Estratégia principal (`rule_order`):** seleciona a hipótese da primeira regra de estresse ativada na ordem canônica de `ALL_RULES` (`RULE_WATER_001` / `H1` $\succ$ `RULE_THERMAL_001` / `H2` $\succ$ `RULE_NUTRITION_001` / `H3` $\succ$ `RULE_BIOTIC_001` / `H4`), ou `H0` se apenas a baseline foi ativada.
-- **Fundamentação e transparência:** a Especificação Técnica v1.0 **não define hierarquia agronômica entre regras**. Portanto, `rule_order` é documentada explicitamente como uma **convenção determinística de desempate** baseada na ordem de declaração das regras no código e na especificação.
+- **Fundamentação e transparência:** o projeto **não define hierarquia agronômica entre regras**. Portanto, `rule_order` é documentada explicitamente como uma **convenção determinística de desempate** baseada na ordem de declaração das regras no código.
 - **Análise de sensibilidade (`reverse_rule_order` e desempate uniforme):** para quantificar o impacto dessa convenção nos 30 casos (15%) em que mais de uma regra é ativada, o relatório também calcula o desempenho sob a ordem inversa (`H4` $\succ$ `H3` $\succ$ `H2` $\succ$ `H1`) e a acurácia analítica esperada sob escolha uniforme entre as hipóteses ativadas ($\sum \frac{1}{|S_i|} \mathbb{I}(y_i \in S_i) / N$).
 
 ---

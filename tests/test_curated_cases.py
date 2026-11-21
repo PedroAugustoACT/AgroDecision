@@ -46,7 +46,7 @@ def test_base_is_synthetic_and_points_to_the_protocols(base, protocols) -> None:
     assert base.metadata.protocols_version == protocols.metadata.version
     assert protocols.metadata.synthetic is True
     assert "sintéticos" in protocols.metadata.description.lower()
-    assert "especificação" in protocols.metadata.source.lower()
+    assert "thresholds.py" in protocols.metadata.source
 
 
 def test_every_stress_hypothesis_is_expected_in_some_easy_case(base) -> None:
