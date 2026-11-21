@@ -453,7 +453,7 @@ Resultados em `data/ablation/` e análise em [docs/ablacao.md](docs/ablacao.md).
 
 ## Base de casos curados
 
-`data/curated_cases.json` traz 17 casos escritos à mão, separados em fáceis, ambíguos e com dados faltantes. Cada caso vem com o gabarito tirado dos protocolos e com um relato em texto livre. Três casos têm discordância prevista entre os agentes. Os protocolos usados são **sintéticos**: foram escritos pelo grupo a partir da seção 8 da especificação técnica e não têm fonte agronômica externa.
+`data/curated_cases.json` traz 17 casos escritos à mão, separados em fáceis, ambíguos e com dados faltantes. Cada caso vem com o gabarito tirado dos protocolos e com um relato em texto livre. Três casos têm discordância prevista entre os agentes. Os protocolos usados são **sintéticos**: foram escritos pelo autor a partir da seção 8 da especificação técnica e não têm fonte agronômica externa.
 
 ```powershell
 python -m app.evaluation.curated_cases          # regras, rede e neuro-simbólico

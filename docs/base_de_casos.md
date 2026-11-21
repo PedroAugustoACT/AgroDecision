@@ -15,7 +15,7 @@ Base pequena, escrita à mão, para conferir o comportamento dos quatro agentes 
 
 O gabarito vem de [`data/protocols/tomato_protocols.json`](../data/protocols/tomato_protocols.json), os mesmos protocolos consultados pelo agente LLM.
 
-Os protocolos são **sintéticos e de autoria do grupo**. Cada critério reproduz em linguagem natural uma regra da seção 8 da [especificação técnica](AgroDecision_Especificacao_Tecnica_v1.pdf), com os limiares artificiais definidos em `app/agents/symbolic/thresholds.py`. **Nenhuma fonte agronômica externa foi usada**, e os limiares não são parâmetros validados. A fonte também está registrada em `metadata.source`, no próprio arquivo.
+Os protocolos são **sintéticos e de autoria própria**. Cada critério reproduz em linguagem natural uma regra da seção 8 da [especificação técnica](AgroDecision_Especificacao_Tecnica_v1.pdf), com os limiares artificiais definidos em `app/agents/symbolic/thresholds.py`. **Nenhuma fonte agronômica externa foi usada**, e os limiares não são parâmetros validados. A fonte também está registrada em `metadata.source`, no próprio arquivo.
 
 | Critério | Hipótese | Texto do protocolo |
 |---|---|---|
@@ -137,7 +137,7 @@ O agente LLM recebe um `AgriculturalCase` completo, por isso não se aplica aos 
 
 - Base pequena (17 casos) e uma execução do LLM por caso. Com temperatura 0, os resultados podem variar entre execuções.
 - O gabarito segue os mesmos critérios das regras, então o agente de regras não é avaliado de forma independente.
-- Os relatos foram escritos pelo grupo e são mais simples que relatos reais.
+- Os relatos foram escritos pelo autor e são mais simples que relatos reais.
 - Os casos de discordância foram escolhidos depois de observar a rede. Eles mostram que a discordância existe e como cada agente a trata, não com que frequência ela ocorre. A frequência está na [avaliação experimental](avaliacao_experimental.md).
 
 ## Ablação nesta base
